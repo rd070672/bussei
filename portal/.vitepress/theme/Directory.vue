@@ -2,32 +2,41 @@
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
+
 const sections = [
-  {name:'Review', color:'#2563EB', verb:'論文を読む', intro:'arXiv の新着論文を中心に、研究の問い、手法、結果を日本語で読み解きます。',items:review},
-  {name:'Notes', color:'#0D9488', verb:'原理を学ぶ', intro:'物性の基礎から試料作製、計測、シミュレーション、データ解析までを分野別に学べます。',items:notes},
-  {name:'Tools', color:'#7C3AED', verb:'計算する', intro:'単位の換算、物性値の検索、回折図形の計算や結晶構造の可視化をブラウザで行えます。',items:tools}
-].map(s=>({...s, url:'https://'+s.name.toLowerCase()+'.bussei.jp'}))
+  {name:'Review', tint:'#2563EB', verb:'論文を読む', intro:'arXiv の新着論文から、研究の問いと成果を日本語で読み解きます。', items:review,
+    icon:'M4 4h12v16H4z M16 7h4v13h-4 M7 8h6 M7 12h6 M7 16h3'},
+  {name:'Notes', tint:'#0D9488', verb:'原理を学ぶ', intro:'物性の基礎から実験・計算・データ解析まで、分野別に学べます。',items:notes,
+    icon:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14 M5 9l4 1 M15 10l4-1'},
+  {name:'Tools', tint:'#7C3AED', verb:'計算する', intro:'単位換算、物性値の検索や結晶構造の可視化をブラウザで行えます。',items:tools,
+    icon:'M3 3v18h18 M6 16l4-6 4 3 6-9 M16 4h4v4'}
+].map(s=>({...s,url:'https://'+s.name.toLowerCase()+'.bussei.jp'}))
+function detail(text) {
+  return text.replace(/^(\d{4})年(\d{1,2})月(\d{1,2})日/,(_,y,m,d)=>[y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'))
+}
 </script>
 <template>
-  <main class="portal">
-    <header>
-      <div>
-        <p>CONDENSED MATTER &amp; MATERIALS SCIENCE</p>
-        <h1>Bussei</h1>
-        <h2>物性物理と材料科学を、<span>論文・原理・計算から。</span></h2>
-      </div>
-    </header>
-    <div class="directory">
-      <section v-for="s in sections" :key="s.name" :style="{'--tint': s.color}">
-        <a class="landing" :href="s.url+'/'">
-          <div><h2>{{s.name}}</h2><span aria-hidden="true">↗</span></div>
-          <strong>{{s.verb}}</strong>
-          <p>{{s.intro}}</p>
-        </a>
-        <h3>{{s.name==='Tools'?'主なツール':'新着記事'}}</h3>
+  <main class="portal bussei-frame">
+    <nav aria-label="分野別サイト" class="gateways">
+      <a v-for="s in sections" :key="s.name" class="landing" :href="s.url+'/'" :style="{'--tint':s.tint}">
+        <div class="name">
+          <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path :d="s.icon"/></svg>
+          <h2>{{ s.name }}</h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </div>
+        <strong>{{ s.verb }}</strong>
+        <p :title="s.intro">{{ s.intro }}</p>
+      </a>
+    </nav>
+    <div class="digest">
+      <section v-for="s in sections" :key="s.name" :style="{'--tint':s.tint}">
+        <h2><span>{{ s.name }}</span>{{ s.name==='Tools'?'主なツール':'新着記事' }}</h2>
         <ul>
           <li v-for="item in s.items" :key="item.path">
-            <a :href="s.url+item.path"><small>{{item.detail}}</small>{{item.title}}</a>
+            <a class="entry" :href="s.url+item.path" :title="item.title">
+              <small>{{ detail(item.detail) }}</small>
+              <span>{{ item.title }}</span>
+            </a>
           </li>
         </ul>
       </section>
@@ -35,32 +44,46 @@ const sections = [
   </main>
 </template>
 <style scoped>
-.portal { --edge:clamp(22px,5vw,72px); padding-bottom:64px }
-header { color:white; background:linear-gradient(90deg,#07182d 4%,#0a203ad9 42%,#0e244333),url('/images/crystal.jpg') center 62%/cover; padding:clamp(44px,6vw,86px) var(--edge) clamp(74px,8vw,106px) }
-header div,.directory {max-width:1112px;margin:auto}
-header p {font-size:clamp(10px,1.3vw,13px);letter-spacing:.15em;color:#b4d8ff;font-weight:600}
-h1 {font-weight:700;letter-spacing:-.055em;font-size:clamp(52px,6.6vw,90px);line-height:1.18;margin:12px 0 18px}
-header h2 {font-size:clamp(17px,2vw,23px);line-height:1.7;word-break:keep-all;letter-spacing:.04em}
-.directory {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);margin-top:-36px;width:calc(100% - var(--edge) * 2)}
-.landing {display:block;background:var(--vp-c-bg);border:1px solid var(--vp-c-divider);border-top:4px solid var(--tint);border-radius:14px;padding:clamp(18px,2vw,28px);box-shadow:0 10px 30px #0a23450b;transition:box-shadow .2s}
-.landing div {display:flex;align-items:center;justify-content:space-between}
-.landing h2 {font-size:32px;line-height:1.35;letter-spacing:-.035em;font-weight:680}
-.landing span {color:var(--tint);font-size:24px;background:color-mix(in srgb,var(--tint) 9%,var(--vp-c-bg));border-radius:50%;width:40px;line-height:40px;text-align:center}
-.landing:hover {box-shadow:0 8px 24px color-mix(in srgb,var(--tint) 16%,transparent)}
-.landing:hover span {background:var(--tint);color:white}
-strong {display:block;margin:9px 0;font-size:16px}
-.landing p {font-size:14px;line-height:1.85;color:var(--vp-c-text-2)}
-h3 {font-size:16px;font-weight:650;margin:32px 0 0;display:flex;align-items:center;gap:9px}
-h3::before {content:'';width:8px;height:8px;border-radius:50%;background:var(--tint)}
-li {border-bottom:1px solid var(--vp-c-divider)}
-li a {display:block;line-height:1.65;font-weight:550;font-size:15px;padding:16px 0;overflow-wrap:anywhere}
-small {display:block;color:var(--vp-c-text-2);font-size:12px;margin-bottom:5px;font-weight:450}
-li a:hover {text-decoration:underline;text-decoration-color:var(--tint);text-underline-offset:4px}
-@media(min-width:801px){.landing {min-height:196px}section{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}}
-@media(max-width:800px){.directory{display:flex;flex-direction:column;gap:36px}h3{margin-top:20px}li a{padding:12px 0}header h2 span{display:block}
-section{display:contents}.landing{order:-1;padding:14px 18px}.landing h2{font-size:24px}.landing div{float:right;flex-direction:row-reverse;gap:6px}.landing span{font-size:16px;width:26px;line-height:26px}
-.landing strong{margin:4px 0 12px}.landing p{clear:both}
-.directory{gap:12px}
-section:nth-child(1)>*{--tint:#2563eb}section:nth-child(2)>*{--tint:#0d9488}section:nth-child(3)>*{--tint:#7c3aed}
-section:nth-child(1) h3::after{content:"・Review"}section:nth-child(2) h3::after{content:"・Notes"}}
+.portal { position:relative; margin-top:-64px; --gap:clamp(16px,1.8vw,24px) }
+.gateways,.digest { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) }
+.digest {margin-top:40px}
+section,li,.landing,.entry {min-width:0}
+.landing,.entry {
+  display:block; overflow:hidden; border:1px solid var(--vp-c-divider);
+  background:var(--vp-c-bg); color:var(--vp-c-text-1); text-decoration:none;
+  transition:box-shadow .18s,border-color .18s;
+}
+.landing { padding:clamp(18px,1.8vw,26px); border-radius:18px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 6%,transparent),transparent 78%),var(--vp-c-bg);
+  border-color:color-mix(in srgb,var(--tint) 22%,var(--vp-c-bg));box-shadow:0 8px 26px #13284e10 }
+.name {display:flex;gap:12px;align-items:center}
+.name h2 {font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.035em}
+svg {fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.symbol {background:var(--tint);color:#fff;width:42px;height:42px;padding:9px;border-radius:12px}
+.arrow {margin-left:auto;width:19px;color:var(--vp-c-text-2)}
+strong {display:block;margin:16px 0 7px;line-height:1.5;font-size:18px;font-weight:700}
+.landing p,.entry span {display:-webkit-box;-webkit-box-orient:vertical;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis}
+.landing p {font-size:15px;color:var(--vp-c-text-2);line-height:1.7;height:3lh;-webkit-line-clamp:3}
+.digest h2 {display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650;line-height:1.6;margin-bottom:14px}
+.digest h2 span {display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--vp-c-text-2)}
+.digest h2 span::before {content:"";width:4px;height:17px;border-radius:2px;background:var(--tint)}
+ul { display:grid; gap:12px; margin:0; padding:0;list-style:none }
+.entry {padding:16px 19px;border-radius:13px}
+.entry small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--vp-c-text-2);font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;margin-bottom:7px}
+.entry span {font-size:16px;line-height:1.6;font-weight:600;height:2lh;-webkit-line-clamp:2}
+a:is(:hover,:focus-visible) {border-color:var(--tint);box-shadow:0 5px 20px color-mix(in srgb,var(--tint) 12%,transparent)}
+a:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+a:hover .arrow {color:var(--tint)}
+@media(min-width:1120px){.landing p {height:2lh;-webkit-line-clamp:2}}
+@media(max-width:899px){
+  .gateways,.digest {grid-template-columns:1fr;gap:12px}
+  .digest{gap:28px;margin-top:32px}
+  .portal{margin-top:-40px}
+  .landing{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:8px 12px;padding:16px}
+  .name{gap:9px}.name h2{font-size:22px}.symbol{width:34px;height:34px;padding:7px;border-radius:10px}
+  .arrow{position:absolute;right:18px;width:15px}
+  strong {font-size:15px;margin:0}
+  .landing p {grid-column:1/-1;height:2lh;-webkit-line-clamp:2;font-size:14px}
+}
+@media(max-width:359px){.arrow{display:none}.entry{padding:14px}}
 </style>

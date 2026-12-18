@@ -1,14 +1,18 @@
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 const origin = 'https://bussei.jp'
 const description = '物性物理と材料科学の論文レビュー、体系的な解説、計算ツールを提供します。'
+const cover = existsSync(new URL('../src/public/images/top27.png', import.meta.url))
+  ? '/images/top27.png' : '/images/crystal.jpg'
 export default defineConfig({
   title:'Bussei', lang:'ja-JP', description, srcDir:'src', cleanUrls:true,
   sitemap:{hostname:origin},
   head:[
+    ['style', {}, ':root{--cover:url("' + cover + '")}'],
     ['link',{rel:'icon',type:'image/svg+xml',href:'/bussei.svg'}],
     ['meta',{property:'og:site_name',content:'Bussei'}],
     ['meta',{property:'og:type',content:'website'}],
-    ['meta',{property:'og:image',content:origin+'/images/crystal.jpg'}]
+    ['meta',{property:'og:image',content:origin+cover}]
   ],
   transformHead({pageData}) {
     if(pageData.isNotFound) return [['meta',{name:'robots',content:'noindex'}]]
