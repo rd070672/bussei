@@ -4,11 +4,11 @@ import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
 
 const sections = [
-  {name:'Review', tint:'#2563EB', verb:'論文を読む', intro:'arXiv の新着論文から、研究の問いと成果を日本語で読み解きます。', items:review,
+  {name:'Review', tint:'#2563EB', verb:'論文を読む', intro:'arXiv の新着論文を、研究の問いから結論を支える図表まで読み解きます。', items:review,
     icon:'M4 4h12v16H4z M16 7h4v13h-4 M7 8h6 M7 12h6 M7 16h3'},
-  {name:'Notes', tint:'#0D9488', verb:'原理を学ぶ', intro:'物性の基礎から実験・計算・データ解析まで、分野別に学べます。',items:notes,
+  {name:'Notes', tint:'#0D9488', verb:'原理を学ぶ', intro:'物質の性質を決める仕組みと、その測定法を図や数式、演習を通して学べます。',items:notes,
     icon:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14 M5 9l4 1 M15 10l4-1'},
-  {name:'Tools', tint:'#7C3AED', verb:'計算する', intro:'単位換算、物性値の検索や結晶構造の可視化をブラウザで行えます。',items:tools,
+  {name:'Tools', tint:'#7C3AED', verb:'計算する', intro:'結晶構造の可視化から回折パターンの計算まで、ブラウザで条件を変えて試せます。',items:tools,
     icon:'M3 3v18h18 M6 16l4-6 4 3 6-9 M16 4h4v4'}
 ].map(s=>({...s,url:'https://'+s.name.toLowerCase()+'.bussei.jp'}))
 function detail(text) {

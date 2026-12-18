@@ -10,7 +10,7 @@ export default defineConfig({
   head:[
     ['style', {}, ':root{--cover:url("' + cover + '")}'],
     ['link',{rel:'icon',type:'image/svg+xml',href:'/bussei.svg'}],
-    ['meta',{property:'og:site_name',content:'Bussei'}],
+    ['meta',{property:'og:site_name',content:'Bussei.jp'}],
     ['meta',{property:'og:type',content:'website'}],
     ['meta',{property:'og:image',content:origin+cover}]
   ],
