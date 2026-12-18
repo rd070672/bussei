@@ -1,0 +1,7 @@
+:root { --accent: #1E3A5F; }
+@media(min-width:768px){
+  :root { --vp-layout-top-height: 0px }
+  .VPNavBar .VPNavBarTitle { visibility:hidden }
+  :root .bussei-strip { height:var(--vp-nav-height); right:auto; background:var(--vp-c-bg); border:0 }
+  .bussei-strip div { padding-right:0 }
+}

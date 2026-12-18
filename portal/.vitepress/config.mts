@@ -1,0 +1,31 @@
+import { defineConfig } from 'vitepress'
+const origin = 'https://bussei.jp'
+const description = '物性物理と材料科学の論文レビュー、体系的な解説、計算ツールを提供します。'
+export default defineConfig({
+  title:'Bussei', lang:'ja-JP', description, srcDir:'src', cleanUrls:true,
+  sitemap:{hostname:origin},
+  head:[
+    ['link',{rel:'icon',type:'image/svg+xml',href:'/bussei.svg'}],
+    ['meta',{property:'og:site_name',content:'Bussei'}],
+    ['meta',{property:'og:type',content:'website'}],
+    ['meta',{property:'og:image',content:origin+'/images/crystal.jpg'}]
+  ],
+  transformHead({pageData}) {
+    if(pageData.isNotFound) return [['meta',{name:'robots',content:'noindex'}]]
+    const url=origin+'/'+pageData.relativePath.replace(/^(index)?\.md$|\.md$/,'')
+    return [
+      ['link',{rel:'canonical',href:url}],
+      ['meta',{property:'og:url',content:url}],
+      ['meta',{property:'og:title',content:pageData.title || 'Bussei'}],
+      ['meta',{property:'og:description',content:pageData.description || description}]
+    ]
+  },
+  themeConfig:{
+    siteTitle:'Bussei.jp',
+    nav:[{text:'About',link:'/about'},{text:'お問い合わせ',link:'/contact'}],
+    footer:{
+      message:'<a href="/about">運営情報</a> <a href="/privacy">プライバシーポリシー</a> <a href="/contact">お問い合わせ</a>',
+      copyright:'© 2026 - Bussei.jp'
+    }
+  }
+})
