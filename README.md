@@ -9,14 +9,14 @@
 ## ポータルの管理
 
 - 公開対象はこのリポジトリの `portal/` のみ。旧論文サイトのコードと履歴は別リポジトリ rd070672/bussei.jp に保管しています。旧 arxiv-review から送信しないでください。
-- トップの説明は `portal/.vitepress/theme/Directory.vue`、固定ページは `portal/src/` にあります。各サイトの digest.json を push 時、手動実行時と6時間ごとに取得します。取得失敗時は同梱の一覧に戻ります。
+- 表紙のタイトルと説明は `portal/src/index.md`、固定ページは `portal/src/` にあります。各サイトの digest.json を push 時、手動実行時と6時間ごとに取得します。取得失敗時は同梱の一覧に戻ります。
 - 各サイトのデザインを同時に変更するには、portal/.vitepress/theme の Bussei.vue と brand.css を編集し、`node migration/sync.mjs` で差分を確認します。配布時は `node migration/sync.mjs --write` を実行し、各サイトで個別に確認して公開してください。
 - 移行先の一覧は [対応表](migration/urls.csv) を参照してください。旧記事の静的転送ページは portal/src/public 以下です。GitHub Pages のため HTTP 301 ではなく、canonical・JavaScript・meta refresh を併用します。
 - 公開順は Review、Notes、Tools の動作と HTTPS を確認してからポータル、最後に旧 wiki の転送です。復旧手順と計測設定は [移行記録](migration/README.md) に記載しています。
 
 ## 日常の更新
 
-見出しとキャッチコピーは `portal/src/index.md`、入口カードの説明や新着カードの表示は `portal/.vitepress/theme/Directory.vue` にあります。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各欄の先頭3件は公開先の `/digest.json` から取り込みます。
+トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、3点の線画は同じフォルダの `Plate.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から3件ずつ取得します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
 
 ポータルだけを更新するときは、このフォルダで `.\up` を実行します。変更がなく再取得だけを行う場合は GitHub の Actions でデプロイのワークフローを選び、Run workflow を実行できます。
 

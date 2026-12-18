@@ -1,29 +1,61 @@
 :root { --accent:#1E3A5F; }
+
+.series-entrance {
+  --display:Georgia, "Times New Roman", serif;
+  --paper:#fbfbf8;
+  --ink:#122438;
+  --muted:#586371;
+  --vp-c-bg:var(--paper);
+  background:var(--paper);
+}
+.dark .series-entrance {
+  --paper:#111922;
+  --ink:#eef1f3;
+  --muted:#aab7c3;
+  --vp-nav-bg-color:var(--paper);
+}
 .series-entrance .VPNavBar.home.top:not(.screen-open) {
-  background:linear-gradient(180deg,#02091980,transparent);
+  background:linear-gradient(180deg,#000719b8,transparent);
   text-shadow:0 1px 5px #020919;
 }
-.series-entrance .VPHome .VPHero { padding-bottom:164px }
+/* トップにいる間は表紙と重複するサイト名だけを隠す。 */
+.series-entrance .VPNavBar.home.top:not(.screen-open) .VPNavBarTitle {visibility:hidden}
+.series-entrance .VPHome .VPHero.VPHomeHero {
+  padding-block:clamp(172px,14vw,220px) clamp(115px,10vw,168px);
+  background:linear-gradient(180deg,#010820a3,transparent 34%),
+             linear-gradient(90deg,#020a1f99,transparent 72%),
+             #000820 var(--cover) center 48%/cover no-repeat;
+}
+.series-entrance .VPHome .VPHero.VPHomeHero .heading .text {
+  margin:0 0 0 -.035em;
+  max-width:none;
+  font:normal clamp(72px,7.9vw,124px)/1 var(--display);
+  letter-spacing:-.043em;
+}
 .series-entrance .VPHome .VPHero .tagline {
   max-width:none;
   padding-top:20px;
-  font-size:clamp(18px,1.75vw,24px);
+  font-size:clamp(16px,1.4vw,20px);
   font-weight:400;
-  letter-spacing:.075em;
+  letter-spacing:.105em;
   line-height:1.65;
-  color:#e1eaff;
+  color:#f1f5ff;
 }
-@media(max-width:899px) {
-  .series-entrance .VPHome .VPHero {
-    background-position:center,center,36% center;
-    box-shadow:inset 0 -170px 160px -80px #000820b0;
-  }
+.series-entrance .VPHome {margin-bottom:76px}
+.series-entrance .VPFooter {background-color:var(--paper)}
+@media(max-width:959px) {
+  .series-entrance .VPHome .VPHero.VPHomeHero {background-position:center,center,35% center}
 }
 @media(max-width:639px) {
-  .series-entrance .VPHome .VPHero { padding-bottom:112px }
-  .series-entrance .VPHome .VPHero .tagline {
-    padding-top:14px;
-    font-size:clamp(15px,4.65vw,19px);
-    letter-spacing:.045em;
+  .series-entrance .VPHome .VPHero.VPHomeHero {
+    padding-block:150px 104px;
+    background-position:center,center,35% center;
   }
+  .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(57px,15.5vw,76px)}
+  .series-entrance .VPHome .VPHero .tagline {
+    padding-top:16px;
+    font-size:clamp(14px,3.8vw,17px);
+    letter-spacing:.05em;
+  }
+  .series-entrance .VPHome {margin-bottom:56px}
 }
