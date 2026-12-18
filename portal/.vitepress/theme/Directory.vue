@@ -73,7 +73,7 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
       <aside>
       <section class="instruments Tools" aria-labelledby="instruments">
         <header>
-          <h2 id="instruments">主なツール</h2>
+          <h2 id="instruments">物性計算ツール</h2>
         </header>
         <ul>
           <li v-for="item in tools" :key="item.path">
