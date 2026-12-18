@@ -14,14 +14,39 @@ const targets = [
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
 const args = process.argv.slice(2)
-if (args.length > 1 || (args.length && !['--check','--build'].includes(args[0]))) {
-  console.error('使い方  .\\up-all [--check | --build]')
+if (args.length > 1 || (args.length && !['--check','--build','--status'].includes(args[0]))) {
+  console.error('使い方  .\\up-all [--check | --build | --status]')
   process.exit(2)
 }
 const mode = args[0] || 'publish'
 const git = (cwd,...args) => execFileSync('git',['-c','core.quotepath=false',...args],
   { cwd, encoding:'utf8',windowsHide:true }).trimEnd()
 const run = (cwd,cmd,args) => execFileSync(cmd,args,{cwd,stdio:'inherit',windowsHide:true})
+// GitHub の main と実際の HTTPS 配信を比較する。ローカルの追跡ブランチやファイルは更新しない。
+async function checkDeployment([name,repo]){
+  const cwd=join(base,name)
+  const host=repo+'.jp'
+  const actions='https://github.com/rd070672/'+repo+'/actions'
+  try{
+    const local=git(cwd,'rev-parse','HEAD')
+    const remote=git(cwd,'ls-remote','--exit-code','--heads','origin','main').split(/\s+/)[0]
+    const dirty=git(cwd,'status','--porcelain','--untracked-files=normal')!==''
+    const response=await fetch('https://'+host+'/revision.txt?ref='+remote,{
+      redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)
+    })
+    if(!response.ok) throw Error('HTTP '+response.status)
+    const live=(await response.text()).trim()
+    if(!/^[0-9a-f]{40}$/.test(live)) throw Error('公開版の識別子を確認できません。')
+    const state=[live===remote?'公開済み':'反映待ち・要確認']
+    if(local!==remote)state.push('手元と GitHub に差分あり')
+    if(dirty)state.push('未コミットの変更あり')
+    const ok=live===remote&&local===remote&&!dirty
+    const versions='手元 '+local.slice(0,7)+' / GitHub '+remote.slice(0,7)+' / 公開 '+live.slice(0,7)
+    return {ok,text:host+'  '+state.join('、')+'  '+versions+(live===remote?'':'\n  '+actions)}
+  }catch(error){
+    return {ok:false,text:host+'  確認できませんでした。'+error.message+'\n  '+actions}
+  }
+}
 let folder
 try {
   // 一つでも公開先が違うときは最初の push より前に停止する。
@@ -40,12 +65,21 @@ try {
       run(folder,'git',['merge-base','--is-ancestor','origin/main','HEAD'])
     }
   }
-  if (process.platform === 'win32') {
+  if (mode==='--status') {
+    const results=await Promise.all(targets.map(checkDeployment))
+    console.log('\n'+results.map(r=>r.text).join('\n'))
+    const complete=results.filter(r=>r.ok).length
+    console.log('\n手元・GitHub・公開版が一致し、未コミットの変更もないサイト　'+complete+'/'+targets.length)
+    if(complete<targets.length){
+      console.log('各サイトの詳細を確認してください。Actions の実行中は、再送せずに完了後にもう一度確認できます。')
+      process.exitCode=1
+    }
+  } else if (process.platform === 'win32') {
     run(base,'powershell.exe',['-NoProfile','-ExecutionPolicy','RemoteSigned','-File',
       join(base,'bussei/migration/backgrounds.ps1'),...(mode==='--check'?['-Check']:[])])
   }
   if (mode==='--check') console.log('\n確認のみ。コミット・送信は行っていません。')
-  else for (const [name,repo] of targets) {
+  else if (mode!=='--status') for (const [name,repo] of targets) {
     folder = join(base,name)
     console.log('\n['+repo+'] '+mode)
     if (mode==='--build') {
@@ -63,7 +97,7 @@ try {
       if(rest) console.warn('このサイトの up 対象外の変更が残っています。\n'+rest)
     }
   }
-  if(mode==='publish') console.log('\n送信処理が終わりました。Pages の反映状況は各 Actions で確認できます。')
+  if(mode==='publish') console.log('\n送信処理が終わりました。Pages の反映状況は .\\up-all --status または各 Actions で確認できます。')
 } catch(error) {
   console.error('\n停止したフォルダ  '+folder+'\n'+error.message)
   process.exitCode=1

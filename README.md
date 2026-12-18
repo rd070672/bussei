@@ -14,7 +14,7 @@
 - 表紙のタイトルと説明は `portal/src/index.md`、固定ページは `portal/src/` にあります。各サイトの digest.json を push 時、手動実行時と6時間ごとに取得します。取得失敗時は同梱の一覧に戻ります。
 - 各サイトのデザインを同時に変更するには、portal/.vitepress/theme の Bussei.vue と brand.css を編集し、`node migration/sync.mjs` で差分を確認します。配布時は `node migration/sync.mjs --write` を実行し、各サイトで個別に確認して公開してください。
 - 移行先の一覧は [対応表](migration/urls.csv) を参照してください。旧記事の静的転送ページは portal/src/public 以下です。GitHub Pages のため HTTP 301 ではなく、canonical・JavaScript・meta refresh を併用します。
-- 公開順は Review、Notes、Tools、AI の動作と HTTPS を確認してからポータル、旧サイトの転送は既存のまま維持します。復旧手順と計測設定は [移行記録](migration/README.md) に記載しています。
+- Review、Notes、Tools、AI の動作と HTTPS を確認してからポータルを公開します。旧サイトの転送は既存のまま維持します。復旧手順と計測設定は [移行記録](migration/README.md) に記載しています。
 
 ## 日常の更新
 
@@ -29,6 +29,7 @@
 | コマンド | 実行内容 |
 | --- | --- |
 | `.\up-all --check` | 5か所のブランチ・送信先を検査し、未追跡を含む変更一覧を表示します。送信しません。 |
+| `.\up-all --status` | 送信せず、手元・GitHub の main・独自ドメインの公開版を照合します。未コミットの変更や差分が残る場合も明示します。 |
 | `.\up-all --build` | 各サイトの依存関係をインストール済みの状態で、テスト・一覧生成・本番ビルドを行います。送信しません。 |
 | `.\up-all` | 5か所の送信先・リモートの進み・ステージ済み変更を事前確認し、Review → Notes → Tools → AI → Bussei 順に各 `up.cmd` を実行します。 |
 
