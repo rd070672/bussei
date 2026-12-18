@@ -20,7 +20,7 @@
 /* トップにいる間は表紙と重複するサイト名だけを隠す。 */
 .series-entrance .VPNavBar.home.top:not(.screen-open) .VPNavBarTitle {visibility:hidden}
 .series-entrance .VPHome .VPHero.VPHomeHero {
-  padding-block:clamp(172px,14vw,220px) clamp(115px,10vw,168px);
+  padding-block:clamp(172px,14vw,220px) clamp(172.5px,15vw,252px);
   background:linear-gradient(180deg,#010820a3,transparent 34%),
              linear-gradient(90deg,#020a1f99,transparent 72%),
              #000820 var(--cover) center 48%/cover no-repeat;
@@ -58,7 +58,7 @@
 }
 @media(max-width:639px) {
   .series-entrance .VPHome .VPHero.VPHomeHero {
-    padding-block:150px 104px;
+    padding-block:150px 156px;
     background-position:center,center,35% center;
   }
   .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(39px,11.6vw,54px)}

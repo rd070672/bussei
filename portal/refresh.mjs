@@ -6,7 +6,7 @@ await Promise.all(['review','notes','tools','ai'].map(async name => {
     if (!response.ok) throw Error('HTTP '+response.status)
     const items = await response.json()
     if (!Array.isArray(items) || !items.length || !items.every(x =>
-      typeof x.title==='string' && typeof x.detail==='string' && /^\/[A-Za-z0-9_./-]+(?:#[a-z0-9-]+)?$/.test(x.path)
+      typeof x.title==='string' && typeof x.detail==='string' && /^\/(?:[A-Za-z0-9_-][A-Za-z0-9_./-]*)?(?:#[a-z0-9-]+)?$/.test(x.path) && !x.path.includes('..')
     )) throw Error('不正な形式')
     writeFileSync('src/feed-'+name+'.json',JSON.stringify(items.slice(0,3),null,2)+'\n')
   } catch (e) { console.warn('::warning::'+name+' の新着を取得できません。'+e.message) }

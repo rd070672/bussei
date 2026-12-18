@@ -1,7 +1,17 @@
 [
   {
-    "title": "無機結晶の弾性特性",
-    "path": "/#database",
-    "detail": "第一原理計算・1,181件"
+    "title": "arXiv 論文マップ",
+    "path": "/papers",
+    "detail": "2026-12-17 までの 5,000件"
+  },
+  {
+    "title": "二元系状態図",
+    "path": "/phase",
+    "detail": "熱力学計算 ・ 2,717件"
+  },
+  {
+    "title": "三元合金の非晶質形成",
+    "path": "/glass",
+    "detail": "実験データと組成ごとの推定"
   }
 ]

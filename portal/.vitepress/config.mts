@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 const origin = 'https://bussei.jp'
-const description = '物性物理と材料科学の論文紹介、実験や計算の解説、物性計算ツールを掲載しています。'
+const description = '物性物理と材料科学の論文紹介、実験や計算の解説、物性計算ツール、論文と材料データの可視化を提供しています。'
 const cover = existsSync(new URL('../src/public/images/top27.png', import.meta.url))
   ? '/images/top27.png' : '/images/crystal.jpg'
 export default defineConfig({

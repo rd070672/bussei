@@ -9,7 +9,7 @@ const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
   { name:'Tools', label:'物性計算と可視化', url:'https://tools.bussei.jp/' },
-  { name:'AI', label:'材料データベース', url:'https://ai.bussei.jp/' }
+  { name:'AI', label:'論文・材料データ', url:'https://ai.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -84,16 +84,19 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
         </nav>
       </section>
       <section class="instruments AI" aria-labelledby="datasets">
-        <header><h2 id="datasets">材料データベース</h2></header>
+        <header><h2 id="datasets">論文・材料データ</h2></header>
         <ul>
           <li v-for="item in datasets" :key="item.path">
             <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
               <div class="meta">{{ item.detail }}</div>
               <span class="headline">{{ item.title }}</span>
-              <span class="more">データを比較する <span aria-hidden="true">→</span></span>
+              <span class="more">グラフを見る <span aria-hidden="true">→</span></span>
             </a>
           </li>
         </ul>
+        <nav class="archives" aria-label="すべてのデータ">
+          <a :href="sites[3].url">データ一覧へ <span aria-hidden="true">→</span></a>
+        </nav>
       </section>
       </aside>
     </div>

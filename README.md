@@ -6,17 +6,19 @@
 
 ローカルフォルダ bussei
 
+5サイトの構成、更新コマンド、公開時の確認と共通の作業指示は [運用ガイド](migration/OPERATIONS.md) にまとめています。
+
 ## ポータルの管理
 
 - 公開対象はこのリポジトリの `portal/` のみ。旧論文サイトのコードと履歴は別リポジトリ rd070672/bussei.jp に保管しています。旧 arxiv-review から送信しないでください。
 - 表紙のタイトルと説明は `portal/src/index.md`、固定ページは `portal/src/` にあります。各サイトの digest.json を push 時、手動実行時と6時間ごとに取得します。取得失敗時は同梱の一覧に戻ります。
 - 各サイトのデザインを同時に変更するには、portal/.vitepress/theme の Bussei.vue と brand.css を編集し、`node migration/sync.mjs` で差分を確認します。配布時は `node migration/sync.mjs --write` を実行し、各サイトで個別に確認して公開してください。
 - 移行先の一覧は [対応表](migration/urls.csv) を参照してください。旧記事の静的転送ページは portal/src/public 以下です。GitHub Pages のため HTTP 301 ではなく、canonical・JavaScript・meta refresh を併用します。
-- 公開順は Review、Notes、Tools の動作と HTTPS を確認してからポータル、最後に旧 wiki の転送です。復旧手順と計測設定は [移行記録](migration/README.md) に記載しています。
+- 公開順は Review、Notes、Tools、AI の動作と HTTPS を確認してからポータル、旧サイトの転送は既存のまま維持します。復旧手順と計測設定は [移行記録](migration/README.md) に記載しています。
 
 ## 日常の更新
 
-トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から最大3件ずつ取得します。AI のデータセットはデータベース欄に掲載します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
+トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から最大3件ずつ取得します。AI のデータセットは「論文・材料データ」欄に掲載します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
 
 ポータルだけを更新するときは、このフォルダで `.\up` を実行します。変更がなく再取得だけを行う場合は GitHub の Actions でデプロイのワークフローを選び、Run workflow を実行できます。
 
@@ -36,7 +38,7 @@
 
 AI の表紙は `../ai-bussei/src/public/images/top21.png` です。データ取得と機械学習の手順は [AI の README](https://github.com/rd070672/ai.bussei#readme) にあります。
 
-ポータルは `portal/src/public/images/top27.png`、Tools は `../tools-bussei/src/public/images/top26.png` を背景と共有画像に使用します。各ファイルがなければ従来の画像を使用します。Windows で `.\up-all --build` または `.\up-all` を実行すると、未配置の画像だけを親の GitHub フォルダと同じ階層の `website/docs/img/` から複製します。OneDrive の同期が完了していない場合は警告してスキップします。既存の画像を差し替えるときは公開先の同名 PNG を直接更新してください。
+ポータルは `portal/src/public/images/top27.png`、Tools は `../tools-bussei/src/public/images/top26.png` を背景と共有画像に使用します。各ファイルがなければ従来の画像を使用します。Windows で `.\up-all --build` または `.\up-all` を実行すると、AI の未配置画像を親の GitHub フォルダから、ポータルと Tools の未配置画像をその親の `website/docs/img/` から複製します。OneDrive の同期が完了していない場合は警告してスキップします。既存の画像を差し替えるときは公開先の同名 PNG を直接更新してください。
 
 ## ビルドと公開
 

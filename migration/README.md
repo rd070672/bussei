@@ -1,6 +1,6 @@
 # Bussei 移行記録
 
-2026年12月19日。旧サイトのURLは [urls.csv](urls.csv) に記載しています。Bussei、Review、Notes、Tools の公開リポジトリはそれぞれ rd070672 の bussei、review.bussei、notes.bussei、tools.bussei です。
+2026年12月19日。旧サイトのURLは [urls.csv](urls.csv) に記載しています。Bussei、Review、Notes、Tools、AI の公開リポジトリはそれぞれ rd070672 の bussei、review.bussei、notes.bussei、tools.bussei、ai.bussei です。AI は新設のため旧 URL の移行はありません。[5サイトの更新手順](OPERATIONS.md) も参照してください。
 
 ## 移行範囲
 
@@ -24,8 +24,8 @@
 
 ## 管理画面で確認する項目
 
-1. Tag Manager の GTM-M9BP5Z66（Review）と GTM-P94M7K39（Notes）のホスト条件と GA4 の送信先をプレビューで確認します。GA4 の測定 ID はソースから断定できません。Bussei と Tools には計測タグを追加していません。
+1. Tag Manager の GTM-M9BP5Z66（Review）と GTM-P94M7K39（Notes）のホスト条件と GA4 の送信先をプレビューで確認します。GA4 の測定 ID はソースから断定できません。Bussei、Tools、AI には計測タグを追加していません。
 2. AdSense の「サイト」で bussei.jp の承認と ads.txt の状態を確認します。既存の pub-7426633673243107 を継承しました。Review と Notes のみ広告スクリプトを配置しています。GTM からの二重配信にも注意してください。
-3. Search Console で bussei.jp のドメインプロパティを確認し、4サイトの /sitemap.xml をそれぞれ送信します。bussei.wiki の旧 URL の推移も確認します。
+3. Search Console で bussei.jp のドメインプロパティを確認し、5サイトの /sitemap.xml をそれぞれ送信します。bussei.wiki の旧 URL の推移も確認します。
 4. Slack 通知を利用する場合は review.bussei に SLACK_WEBHOOK_URL を再登録します。旧サイトのシークレットはコピーしていません。
 5. 定時投稿は review-bussei の Start-Arxiv.cmd を使用し、旧フォルダの監視処理と二重で起動しないでください。
