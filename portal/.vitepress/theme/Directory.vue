@@ -23,6 +23,7 @@ function articles(items, site) {
 // 同日の記事は各サイトの掲載順を保って交互に並べる。
 const latest = [...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
   b.date.localeCompare(a.date) || a.index-b.index)
+const actions = { '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
 const filter = ref('すべて')
 const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filter.value===a.source))
 </script>
@@ -44,6 +45,10 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
                     :aria-pressed="filter===name" @click="filter=name">{{ name }}</button>
           </div>
         </header>
+        <div v-if="filter !== 'すべて'" class="list-state">
+          <span role="status">{{ filter }} の新着記事 {{ visible.length }} 件</span>
+          <button type="button" @click="filter='すべて'">初期表示に戻す</button>
+        </div>
         <ul aria-live="polite">
           <li v-for="a in visible" :key="a.url">
             <a class="entry" :class="a.source" :href="a.url" :title="a.title">
@@ -90,7 +95,7 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
             <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
               <div class="meta">{{ item.detail }}</div>
               <span class="headline">{{ item.title }}</span>
-              <span class="more">グラフを見る <span aria-hidden="true">→</span></span>
+              <span class="more">{{ actions[item.path] || 'データを見る' }} <span aria-hidden="true">→</span></span>
             </a>
           </li>
         </ul>
@@ -104,6 +109,9 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
 </template>
 
 <style scoped>
+.list-state {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--vp-c-text-2);font-size:14px}
+.list-state button {padding:6px 12px;min-height:40px;border-radius:8px;color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft);font-weight:600}
+.list-state button:hover {text-decoration:underline;text-underline-offset:4px}
 .portal {
   --gap:clamp(30px,5vw,80px);
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
