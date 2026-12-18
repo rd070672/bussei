@@ -5,9 +5,9 @@ import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
 
 const sites = [
-  { name:'Review', label:'論文レビュー', archive:'#articles', url:'https://review.bussei.jp/' },
-  { name:'Notes', label:'基礎と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'計算と可視化', url:'https://tools.bussei.jp/' }
+  { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
+  { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
+  { name:'Tools', label:'物性計算と可視化', url:'https://tools.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -110,8 +110,8 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
   border-left:1px solid var(--rule)
 }
 .landing h2 {
-  font:normal clamp(30px,3.1vw,43px)/1.1 var(--display);
-  letter-spacing:-.035em;
+  font-size:clamp(26px,2.5vw,34px);font-weight:650;line-height:1.25;
+  letter-spacing:-.025em;
 }
 .landing p {font-size:15px;line-height:1.55;letter-spacing:.035em;white-space:nowrap}
 .digest {grid-template-columns:minmax(0,1fr) calc((100% - 2 * var(--gap)) / 3);margin-top:clamp(32px,3vw,50px)}
@@ -180,7 +180,7 @@ header button:hover {color:var(--ink)}
   .directory {gap:0;margin-inline:-12px}
   .landing + .landing::before {left:0}
   .landing {padding:23px 0;gap:7px}
-  .landing h2 {font-size:clamp(23px,6.65vw,30px)}
+  .landing h2 {font-size:clamp(20px,5.8vw,26px)}
   .landing p {font-size:clamp(11px,2.85vw,13px);letter-spacing:0;white-space:normal;text-align:center}
 }
 @media(max-width:370px){

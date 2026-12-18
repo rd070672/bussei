@@ -1,7 +1,6 @@
 :root { --accent:#1E3A5F; }
 
 .series-entrance {
-  --display:Georgia, "Times New Roman", serif;
   --paper:#fbfbf8;
   --ink:#122438;
   --muted:#586371;
@@ -27,17 +26,19 @@
              #000820 var(--cover) center 48%/cover no-repeat;
 }
 .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {
-  margin:0 0 0 -.035em;
+  margin:0;
   max-width:none;
-  font:normal clamp(72px,7.9vw,124px)/1 var(--display);
-  letter-spacing:-.043em;
+  font-family:var(--vp-font-family-base);
+  font-weight:700;
+  font-size:clamp(54px,5vw,76px);
+  line-height:1.15;
 }
 .series-entrance .VPHome .VPHero .tagline {
   max-width:none;
-  padding-top:20px;
-  font-size:clamp(16px,1.4vw,20px);
-  font-weight:400;
-  letter-spacing:.105em;
+  padding-top:14px;
+  font-size:clamp(19px,1.65vw,24px);
+  font-weight:500;
+  letter-spacing:.025em;
   line-height:1.65;
   color:#f1f5ff;
 }
@@ -51,11 +52,10 @@
     padding-block:150px 104px;
     background-position:center,center,35% center;
   }
-  .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(57px,15.5vw,76px)}
+  .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(39px,11.6vw,54px)}
   .series-entrance .VPHome .VPHero .tagline {
-    padding-top:16px;
-    font-size:clamp(14px,3.8vw,17px);
-    letter-spacing:.05em;
+    padding-top:10px;
+    font-size:clamp(16px,4.5vw,19px);
   }
   .series-entrance .VPHome {margin-bottom:56px}
 }

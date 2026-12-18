@@ -1,17 +1,17 @@
 [
   {
-    "title": "磁化・磁場単位変換",
+    "title": "磁化・磁場の単位換算",
     "path": "/tools/magnetic-units",
-    "detail": "単位換算・物性計算"
+    "detail": "磁性・電磁気"
   },
   {
-    "title": "X線吸収端・蛍光X線",
+    "title": "X線吸収端と蛍光X線",
     "path": "/tools/xray",
-    "detail": "物性データ検索"
+    "detail": "X線分光・光電子分光"
   },
   {
     "title": "結晶構造ビューア",
     "path": "/tools/crystal/",
-    "detail": "材料解析・実験設計"
+    "detail": "結晶構造・回折"
   }
 ]

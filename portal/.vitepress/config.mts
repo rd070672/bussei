@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 const origin = 'https://bussei.jp'
-const description = '物性物理と材料科学の論文レビュー、体系的な解説、計算ツールを提供します。'
+const description = '物性物理と材料科学の論文紹介、実験や計算の解説、物性計算ツールを掲載しています。'
 const cover = existsSync(new URL('../src/public/images/top27.png', import.meta.url))
   ? '/images/top27.png' : '/images/crystal.jpg'
 export default defineConfig({
@@ -26,10 +26,10 @@ export default defineConfig({
   },
   themeConfig:{
     siteTitle:'Bussei.jp',
-    nav:[{text:'About',link:'/about'},{text:'お問い合わせ',link:'/contact'}],
+    nav:[{text:'このサイトについて',link:'/about'},{text:'お問い合わせ',link:'/contact'}],
     footer:{
       message:'<a href="/about">運営情報</a> <a href="/privacy">プライバシーポリシー</a> <a href="/contact">お問い合わせ</a>',
-      copyright:'© 2026 - Bussei.jp'
+      copyright:'© 2026– Bussei.jp. All rights reserved.'
     }
   }
 })
