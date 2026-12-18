@@ -3,10 +3,13 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 
+// Windows 版の同梱 Git に less がなくても、子プロセスが端末で停止しないようにする。
+process.env.GIT_PAGER='cat'
 const targets = [
   ['review-bussei','review.bussei'],
   ['notes-bussei','notes.bussei'],
   ['tools-bussei','tools.bussei'],
+  ['ai-bussei','ai.bussei'],
   ['bussei','bussei']
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
@@ -32,6 +35,7 @@ try {
     console.log('\n['+repo+']\n'+git(folder,'status','--short','--branch','--untracked-files=all'))
     if (mode==='publish') {
       if (git(folder,'diff','--cached','--name-only')) throw Error('ステージ済みの変更があります。個別に確認してください。')
+      if (name==='ai-bussei' && !git(folder,'ls-remote','--heads','origin','main')) continue
       run(folder,'git',['fetch','--quiet','--no-tags','origin','main'])
       run(folder,'git',['merge-base','--is-ancestor','origin/main','HEAD'])
     }

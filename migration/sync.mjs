@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 for(const file of ['Bussei.vue','brand.css']){
   const source=readFileSync('portal/.vitepress/theme/'+file)
-  for(const site of ['notes','review','tools']){
+  for(const site of ['notes','review','tools','ai']){
     const path='../'+site+'-bussei/.vitepress/theme/'+file
     if(!readFileSync(path).equals(source)){
       console.log(path)

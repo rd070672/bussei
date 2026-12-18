@@ -3,11 +3,13 @@ import { computed, ref } from 'vue'
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
+import datasets from '../../src/feed-ai.json'
 
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'物性計算と可視化', url:'https://tools.bussei.jp/' }
+  { name:'Tools', label:'物性計算と可視化', url:'https://tools.bussei.jp/' },
+  { name:'AI', label:'材料データベース', url:'https://ai.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -63,6 +65,7 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
           </template>
         </nav>
       </section>
+      <aside>
       <section class="instruments Tools" aria-labelledby="instruments">
         <header>
           <h2 id="instruments">主なツール</h2>
@@ -80,6 +83,19 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
           <a :href="sites[2].url">ツール一覧へ <span aria-hidden="true">→</span></a>
         </nav>
       </section>
+      <section class="instruments AI" aria-labelledby="datasets">
+        <header><h2 id="datasets">材料データベース</h2></header>
+        <ul>
+          <li v-for="item in datasets" :key="item.path">
+            <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
+              <div class="meta">{{ item.detail }}</div>
+              <span class="headline">{{ item.title }}</span>
+              <span class="more">データを比較する <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      </aside>
     </div>
   </main>
 </template>
@@ -93,17 +109,21 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
 .Tools  { --tone:#7044ae }
+.AI { --tone:#b94709 }
+aside {min-width:0}
+aside .AI {margin-top:24px}
+:global(.dark .portal .AI) { --tone:#ffaf79 }
 :global(.dark .portal .Review) { --tone:#96bfff }
 :global(.dark .portal .Notes)  { --tone:#78d9c5 }
 :global(.dark .portal .Tools)  { --tone:#c0a6ff }
 .directory,.digest { display:grid; gap:var(--gap) }
 .directory {
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;
   border-bottom:1px solid var(--rule);
 }
 .landing {
-  position:relative;display:flex;align-items:baseline;justify-content:center;
-  padding:clamp(32px,3vw,46px) 0;gap:clamp(14px,1.5vw,24px);min-width:0;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(32px,3vw,46px) 0;gap:8px;min-width:0;
 }
 .landing + .landing::before {
   content:"";position:absolute;inset:25% auto 25% calc(-.5 * var(--gap));
@@ -139,9 +159,6 @@ time {font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .archives {display:flex;gap:8px 28px;flex-wrap:wrap;padding-top:13px}
 .archives a {display:inline-block;font-size:14px;padding:10px 0}
 .archives a:hover,.entry:hover .more {text-decoration:underline;text-underline-offset:4px}
-@media(min-width:760px) and (min-height:730px) {
-  .instruments {position:sticky;align-self:start;top:calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 22px)}
-}
 a:focus-visible,button:focus-visible {outline:2px solid currentColor;outline-offset:4px}
 .landing:is(:hover,:focus-visible) h2,.entry:is(:hover,:focus-visible) .headline {color:var(--tone)}
 header button:hover {color:var(--ink)}
@@ -149,9 +166,11 @@ header button:hover {color:var(--ink)}
   .more span,.archives span {transition:transform .2s ease}
   .entry:hover .more span,.archives a:hover span {transform:translateX(4px)}
 }
-@media(max-width:1080px){
+@media(max-width:1300px){
   .landing {flex-direction:column;align-items:center;gap:8px;padding:26px 0}
   .landing p {font-size:14px}
+}
+@media(max-width:1080px){
   .headline {
     display:-webkit-box;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;
     font-size:16px;line-height:1.55;overflow-wrap:anywhere;
@@ -177,11 +196,13 @@ header button:hover {color:var(--ink)}
   .archives a {font-size:13px}
 }
 @media(max-width:639px){
-  .directory {gap:0;margin-inline:-12px}
+  .directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .landing + .landing::before {left:0}
+  .landing:nth-child(odd)::before {display:none}
+  .landing:nth-child(n+3) {border-top:1px solid var(--rule)}
   .landing {padding:23px 0;gap:7px}
   .landing h2 {font-size:clamp(20px,5.8vw,26px)}
-  .landing p {font-size:clamp(11px,2.85vw,13px);letter-spacing:0;white-space:normal;text-align:center}
+  .landing p {font-size:clamp(12px,3.25vw,14px);letter-spacing:0;white-space:normal;text-align:center}
 }
 @media(max-width:370px){
   header div {gap:12px}

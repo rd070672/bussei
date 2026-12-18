@@ -9,5 +9,6 @@
 - [Review](https://review.bussei.jp/privacy)
 - [Notes](https://notes.bussei.jp/privacy)
 - [Tools](https://tools.bussei.jp/privacy)
+- [AI](https://ai.bussei.jp/privacy)
 
 ご質問は[運営者](/contact)までお寄せください。

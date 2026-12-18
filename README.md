@@ -16,23 +16,25 @@
 
 ## 日常の更新
 
-トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から3件ずつ取得します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
+トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から最大3件ずつ取得します。AI のデータセットはデータベース欄に掲載します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
 
 ポータルだけを更新するときは、このフォルダで `.\up` を実行します。変更がなく再取得だけを行う場合は GitHub の Actions でデプロイのワークフローを選び、Run workflow を実行できます。
 
-## 4サイトをまとめて更新
+## 5サイトをまとめて更新
 
-このフォルダと同じ階層に `review-bussei`、`notes-bussei`、`tools-bussei` を置きます。PowerShell でこのフォルダから実行できます。このPCでは親の GitHub フォルダでも同じコマンドを使えます。
+このフォルダと同じ階層に `review-bussei`、`notes-bussei`、`tools-bussei`、`ai-bussei` を置きます。PowerShell でこのフォルダから実行できます。このPCでは親の GitHub フォルダでも同じコマンドを使えます。
 
 | コマンド | 実行内容 |
 | --- | --- |
-| `.\up-all --check` | 4か所のブランチ・送信先を検査し、未追跡を含む変更一覧を表示します。送信しません。 |
+| `.\up-all --check` | 5か所のブランチ・送信先を検査し、未追跡を含む変更一覧を表示します。送信しません。 |
 | `.\up-all --build` | 各サイトの依存関係をインストール済みの状態で、テスト・一覧生成・本番ビルドを行います。送信しません。 |
-| `.\up-all` | 4か所の送信先・リモートの進み・ステージ済み変更を事前確認し、Review → Notes → Tools → Bussei 順に各 `up.cmd` を実行します。 |
+| `.\up-all` | 5か所の送信先・リモートの進み・ステージ済み変更を事前確認し、Review → Notes → Tools → AI → Bussei 順に各 `up.cmd` を実行します。 |
 
 公開前に必ず変更一覧を確認し、公開対象のフォルダに下書きや個人用ファイルを残さないでください。一括更新では新しい記事の生成を行いません。途中で失敗した場合はそこで停止します。送信済みのサイトには変更が残るので、停止したフォルダを確認して再実行してください。デプロイは非同期です。各 Actions の完了前にポータルが以前の一覧を取得した場合、次の定期実行で反映されます。
 
 ### 背景画像
+
+AI の表紙は `../ai-bussei/src/public/images/top21.png` です。データ取得と機械学習の手順は [AI の README](https://github.com/rd070672/ai.bussei#readme) にあります。
 
 ポータルは `portal/src/public/images/top27.png`、Tools は `../tools-bussei/src/public/images/top26.png` を背景と共有画像に使用します。各ファイルがなければ従来の画像を使用します。Windows で `.\up-all --build` または `.\up-all` を実行すると、未配置の画像だけを親の GitHub フォルダと同じ階層の `website/docs/img/` から複製します。OneDrive の同期が完了していない場合は警告してスキップします。既存の画像を差し替えるときは公開先の同名 PNG を直接更新してください。
 
