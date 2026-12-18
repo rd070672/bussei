@@ -2,7 +2,15 @@
 
 このポータルは GitHub Pages から配信されます。GitHub はセキュリティのために閲覧者の IP アドレスを記録します。[GitHub のプライバシーに関する声明](https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement)をご確認ください。
 
-表示テーマの選択はブラウザに保存されます。新着情報はサイトの構築時に取得しています。ポータルには広告やアクセス解析用のタグを設置していません。
+表示テーマの選択はブラウザに保存されます。新着情報はサイトの構築時に取得しています。ポータルに広告は掲載していません。
+
+## アクセス解析
+
+Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサイト間の移動の把握に Google アナリティクスを共同で利用しています。Google タグ マネージャーを通じて、閲覧したページの URL、参照元、端末・ブラウザの情報、スクロールやリンクのクリックなどの操作に関する情報が Google に送信されます。集計には Cookie が使われることがあります。
+
+詳しくは [Google による情報の利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。対応ブラウザでは [Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を利用できます。
+
+## 関連サイト
 
 リンク先のサービスについては、それぞれの方針をご確認ください。
 

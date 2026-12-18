@@ -24,7 +24,7 @@
 
 ## 管理画面で確認する項目
 
-1. Tag Manager の GTM-M9BP5Z66（Review）と GTM-P94M7K39（Notes）のホスト条件と GA4 の送信先をプレビューで確認します。2026年12月19日に公開ページで確認した page_view の送信先は Review が G-Z2W81MLMKJ、Notes が G-QNTW8WR749 です。管理画面で受信を確認してください。Bussei、Tools、AI には計測タグを追加していません。
+1. Google タグ マネージャーの GTM-M9BP5Z66 を5サイトで共有します。Google アナリティクスの測定 ID は G-Z2W81MLMKJ です。GTM 内で配信先を管理し、各サイトに別の計測コードを重ねないでください。以前の Notes 用コンテナは履歴の参照用に残します。
 2. AdSense の「サイト」で bussei.jp の承認と ads.txt の状態を確認します。既存の pub-7426633673243107 を継承しました。Review と Notes のみ広告スクリプトを配置しています。GTM からの二重配信にも注意してください。
 3. Search Console で bussei.jp のドメインプロパティを確認し、5サイトの /sitemap.xml をそれぞれ送信します。bussei.wiki の旧 URL の推移も確認します。
 4. Slack 通知を利用する場合は review.bussei に SLACK_WEBHOOK_URL を再登録します。旧サイトのシークレットはコピーしていません。

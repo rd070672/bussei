@@ -1,3 +1,4 @@
+import { analyticsScript } from './theme/analytics.mjs'
 import { existsSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 const origin = 'https://bussei.jp'
@@ -8,6 +9,7 @@ export default defineConfig({
   title:'Bussei', lang:'ja-JP', description, srcDir:'src', cleanUrls:true,
   sitemap:{hostname:origin},
   head:[
+    ['script', {}, analyticsScript(origin)],
     ['style', {}, ':root{--cover:url("' + cover + '")}'],
     ['link',{rel:'icon',type:'image/svg+xml',href:'/bussei.svg'}],
     ['meta',{property:'og:site_name',content:'Bussei.jp'}],

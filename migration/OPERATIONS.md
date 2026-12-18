@@ -12,6 +12,12 @@
 | [Tools](https://tools.bussei.jp/) | tools.bussei | tools-bussei | src/tool-ID.md の解説・演習、.vitepress/theme/tools/ の計算処理とメニュー |
 | [AI](https://ai.bussei.jp/) | ai.bussei | ai-bussei | src/ の検索・可視化ページ、scripts/ の収集・解析、data/ の公開用データ、tests/ の検証 |
 
+## アクセス解析
+
+各サイトの `.vitepress/config.mts` が `.vitepress/theme/analytics.mjs` を読み込みます。指定した本番の HTTPS オリジンでのみ Google タグ マネージャーの `GTM-M9BP5Z66` を起動します。コンテナ内の Google タグは5サイト共通の `G-Z2W81MLMKJ` に送信します。既存の広告コードは Review と Notes に限っています。コンテナを編集すると5サイトすべてに影響するため、広告やサイト固有のイベントを追加する場合は対象ホストを限定します。
+
+GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「表示回数」「アクティブ ユーザー」を設定します。全体の人数は合計行で確認します。拡張計測の履歴変更が有効な場合は手動で page_view を追加せず、サイト内の遷移とブラウザの戻る操作を DebugView で確認します。
+
 ## 更新の流れ
 
 1. 編集前に親の GitHub フォルダで `.\up-all --check` を実行します。M は変更、?? は未追跡です。送信済みかは各フォルダで `git status -sb` と `git log -1 --oneline` を確認します。
