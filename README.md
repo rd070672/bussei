@@ -16,7 +16,7 @@
 
 ## 日常の更新
 
-トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、3点の線画は同じフォルダの `Plate.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から3件ずつ取得します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
+トップの入口と記事の絞り込みは `portal/.vitepress/theme/Directory.vue`、表紙の文字組みと配色は `accent.css` で管理します。各記事の本文や演習は Review、Notes、Tools 側で更新します。ポータルに同じ原稿を書く必要はありません。各サイトの `/digest.json` から3件ずつ取得します。Review と Notes の新着は日付の新しい順に並べ、同日の記事は交互に表示します。
 
 ポータルだけを更新するときは、このフォルダで `.\up` を実行します。変更がなく再取得だけを行う場合は GitHub の Actions でデプロイのワークフローを選び、Run workflow を実行できます。
 
