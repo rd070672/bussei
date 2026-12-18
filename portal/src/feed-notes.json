@@ -1,5 +1,10 @@
 [
   {
+    "title": "平衡状態図の読み方",
+    "path": "/calc/phase-diagram",
+    "detail": "2026-12-19 ・ 理論・計算"
+  },
+  {
     "title": "GA4とGTMによるアクセス解析",
     "path": "/sys/access-analysis",
     "detail": "2026-12-18 ・ 情報基盤"
@@ -7,11 +12,6 @@
   {
     "title": "AdSenseとAmazonアソシエイトの導入",
     "path": "/sys/github-pages-ads",
-    "detail": "2026-12-18 ・ 情報基盤"
-  },
-  {
-    "title": "独自ドメインの取得とDNS設定",
-    "path": "/sys/website-domain",
     "detail": "2026-12-18 ・ 情報基盤"
   }
 ]

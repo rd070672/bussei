@@ -16,15 +16,15 @@
 
 1. 編集前に親の GitHub フォルダで `.\up-all --check` を実行します。M は変更、?? は未追跡です。送信済みかは各フォルダで `git status -sb` と `git log -1 --oneline` を確認します。
 2. 下表の方法で更新し、原著・出典、数式、単位、図と演習の答えを確認します。個別の README に詳細があります。
-3. 一括検証は `.\up-all --build` です。5サイトの Node.js 24 と各フォルダの npm.cmd ci が必要です。ポータルの npm コマンドだけは bussei/portal で実行します。
+3. 親フォルダの `.\test` または `.\test-all` で Review・Notes・Tools・AI の単体テストを実行します。Tools と AI は各フォルダの `.\test` でも実行できます。5サイトの一括ビルドは `.\up-all --build` です。通常の `.\up-all` ではローカルのテストとビルドを省き、送信先と差分を確認します。5サイトの Node.js 24 と各フォルダの npm.cmd ci が必要です。ポータルの npm コマンドだけは bussei/portal で実行します。
 4. 個別公開は各リポジトリの直下から `.\up`、一括公開は親フォルダまたは bussei 直下から `.\up-all` を1回実行します。編集中のファイルや下書きが混じらないよう、実行中は別の端末から重ねて実行しないでください。
 5. GitHub Actions の Deploy が成功したら、親フォルダで `.\up-all --status` を実行します。各サイトの手元のコミット、GitHub の main と /revision.txt を比較し、5/5 なら全て一致しています。定期実行で同一コミットのデータだけを再生成した場合は Actions の実行結果とデータの日付も確認します。ポータルの新着は各サイトの /digest.json から取得します。反映に時間差があるときは各サイトの公開完了後に bussei の Actions を手動実行するか、6時間ごとの定期更新を待ちます。
 
 | サイト | 個別の更新 |
 | --- | --- |
-| Review | 手書き原稿は日付と slug のファイルを作り、一覧とサイドバーを確認。実行環境の点検は `.\Start-Arxiv.cmd --check-source`。即時投稿を行うときだけ `.\Start-Arxiv.cmd --now`。既存記事だけの月別更新は例として `.\up 2612`。 |
+| Review | 手書き原稿は日付と slug のファイルを作り、一覧とサイドバーを確認。実行環境の点検は `.\Start-Arxiv.cmd --check-source`。即時投稿を行うときだけ `.\Start-Arxiv.cmd --now`。`.\up 2612 --check` で 2026 年 12 月の編集済み記事を確認し、`.\up 2612` で送信。対象は src/topic/2612/ 内の既存の日付付き Markdown の変更のみ。新規・削除・画像・テーマ変更は含みません。 |
 | Notes | `.\article "交換相互作用"` で原稿を作成。演習は該当記事に条件と設問を追記し、解答例を details に記載。 |
-| Tools | 関連する分野の menu.mjs、説明文、演習とテストを確認。追加・削除時は表紙の件数も変更。 |
+| Tools | 関連する分野の menu.mjs、説明文、演習とテストを確認。件数は自動集計。動作確認は `.\test`。 |
 | AI | 手動の再取得は AI の Actions で論文再取得を選択。ローカルは `python scripts/papers.py`。その他の固定版は `python scripts/experiments.py --check` と `python scripts/collect.py --check` で照合。自動公開後のデータと追跡ファイルの違いは AI の README を参照。 |
 | Bussei | 各サイトの記事を複写せず、表紙、固定ページ、入口とダイジェストの配置を調整。共通部は bussei で `node migration/sync.mjs` により比較し、差分を確認してから必要な場合のみ --write を指定。 |
 

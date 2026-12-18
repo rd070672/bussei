@@ -86,7 +86,6 @@ try {
       process.env.MATH_CACHE = 'disk'
       const cwd = name==='bussei' ? join(folder,'portal') : folder
       if (name!=='bussei') {
-        run(cwd,process.execPath,['--test','tests/*.test.mjs'])
         run(cwd,process.execPath,['.vitepress/digest.mjs'])
       }
       run(cwd,process.execPath,['--max-old-space-size=12288','node_modules/vitepress/bin/vitepress.js','build'])
