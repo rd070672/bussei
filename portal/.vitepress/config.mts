@@ -32,9 +32,8 @@ export default defineConfig({
       { icon: 'x', link: 'https://x.com/antimeron' },
       { icon: 'github', link: 'https://github.com/rd070672/bussei' }
     ],
-    nav:[{text:'このサイトについて',link:'/about'},{text:'お問い合わせ',link:'/contact'}],
+    nav:[{text:'このサイトについて',link:'/about'},{text:'プライバシーポリシー',link:'/privacy'},{text:'お問い合わせ',link:'/contact'}],
     footer:{
-      message:'<a href="/about">このサイトについて</a> <a href="/privacy">プライバシーポリシー</a> <a href="/contact">お問い合わせ</a>',
       copyright:'© 2026– Bussei.jp. All rights reserved.'
     }
   }

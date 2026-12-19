@@ -1,19 +1,15 @@
 # このサイトについて
 
-Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データをつなぐ日本語サイトです。トップページの新着記事には Review と Notes の更新が並びます。サイト名を選ぶと、論文紹介と解説を切り替えられます。
+Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データを紹介します。[新着記事](/)には Review と Notes の記事を更新日順に掲載しています。
 
-例えば、XAFS 測定の準備には、Notes の「[X線吸収微細構造（XAFS）の原理](https://notes.bussei.jp/exp/sr-xafs)」と Tools の「[X線吸収端と蛍光X線](https://tools.bussei.jp/tools/xray)」が役立ちます。測定する元素と吸収端が決まったら、[試料の厚さと秤量値](https://tools.bussei.jp/tools/xafs)を見積もれます。
-
-## 目的から選ぶ
-
-- [Review](https://review.bussei.jp/) では、arXiv の新着論文から研究の背景や主な結果を紹介します。査読前の論文も含まれます。
-- [Notes](https://notes.bussei.jp/) では、理論、試料作製、測定法、データ解析について分野別に解説します。
-- [Tools](https://tools.bussei.jp/) では、物性値の検索、単位換算、結晶構造の可視化などをブラウザで行えます。
-- [AI](https://ai.bussei.jp/) では、[論文マップ](https://ai.bussei.jp/papers)で研究動向を調べ、[二元系状態図](https://ai.bussei.jp/phase)や非晶質合金、軟磁性材料、無機結晶のデータを比較できます。絞り込んだ結果は CSV で保存できます。
+- [Bussei Review](https://review.bussei.jp/)　arXiv の新着論文から、研究の背景と主な結果を読む。
+- [Bussei Notes](https://notes.bussei.jp/)　理論の基礎、測定原理、解析の手順を学ぶ。
+- [Bussei Tools](https://tools.bussei.jp/)　物性値を調べ、条件を変えて計算・可視化する。
+- [Bussei AI](https://ai.bussei.jp/)　公開データを比較し、組成と物性の関係を分析する。
 
 ## 出典の確認と引用
 
-トップページの見出しから各記事やツールに移ると、原論文やデータの出典、計算条件を確認できます。研究発表では、論文の結果には原論文を、公開データには配布元の指定する論文やデータセットの版と DOI を示してください。Bussei.jp で行った計算や加工については、使用したページ、実行日、入力条件も記録すると結果をたどれます。
+各サイトの記事や計算画面に原論文・配布元を示しています。研究に利用する際は、原典の著者名、論文名またはデータセット名、版、DOI を記載し、計算結果には入力条件を添えてください。
 
 ## 運営者
 
