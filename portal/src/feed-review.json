@@ -1,5 +1,15 @@
 [
   {
+    "title": "鉄硫黄クラスターの電子状態計算を変えるスピン射影と軌道最適化",
+    "path": "/topic/2612/2026-12-19_spin-projected-orbital-optimized-configuration-interaction",
+    "detail": "2026年12月19日 ・ 量子物性"
+  },
+  {
+    "title": "析出物の界面はなぜ特定の向きを選ぶのか",
+    "path": "/topic/2612/2026-12-19_precipitate-interface-orientation-selection",
+    "detail": "2026年12月19日 ・ 材料科学"
+  },
+  {
     "title": "スピンを傾けずにマグノンを閉じ込める実空間の量子幾何",
     "path": "/topic/2612/2026-12-19_magnon-trapping-real-space-quantum-geometry",
     "detail": "2026年12月19日 ・ 磁性"
@@ -138,15 +148,5 @@
     "title": "格子熱伝導率の機械学習予測",
     "path": "/topic/2606/2026-06-01_kappa-surrogate",
     "detail": "2026年6月1日 ・ 熱・輸送"
-  },
-  {
-    "title": "リチウム拡散の機械学習ポテンシャル",
-    "path": "/topic/2606/2026-06-01_NMC-MACE",
-    "detail": "2026年6月1日 ・ 熱・輸送"
-  },
-  {
-    "title": "粉末X線回折による第一原理的結晶構造の決定",
-    "path": "/topic/2605/2026-05-30_ab-initio-PXRD-crystal-structure",
-    "detail": "2026年5月30日 ・ 計測"
   }
 ]
