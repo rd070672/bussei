@@ -5,13 +5,13 @@
     "detail": "2026-12-17 までの 5,000件"
   },
   {
-    "title": "二元系状態図",
-    "path": "/phase",
-    "detail": "熱力学計算 ・ 2,717件"
+    "title": "軟磁性材料の鉄損とB–H曲線",
+    "path": "/core",
+    "detail": "15材種の実測値と鉄損予測"
   },
   {
-    "title": "三元合金の非晶質形成",
-    "path": "/glass",
-    "detail": "実験データと組成ごとの推定"
+    "title": "Fe・Mn K端のXANES",
+    "path": "/xanes",
+    "detail": "標準試料と手元の測定を比較"
   }
 ]
