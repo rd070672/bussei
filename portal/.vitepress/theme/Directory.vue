@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, nextTick } from 'vue'
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
@@ -23,9 +23,26 @@ function articles(items, site) {
 // 同日の記事は各サイトの掲載順を保って交互に並べる。
 const latest = [...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
   b.date.localeCompare(a.date) || a.index-b.index)
-const actions = { '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
+const actions = { '/ml':'解析を始める', '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
+const featured = [{title:'材料データの機械学習',path:'/ml',detail:'物性予測・SHAP・低次元化'},...datasets.filter(d=>d.path!=='/ml')].slice(0,5)
 const filter = ref('すべて')
-const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filter.value===a.source))
+const step = 10
+const limit = ref(step)
+const articleList = ref(null)
+const filtered = computed(()=> latest.filter(a=>filter.value==='すべて'||filter.value===a.source))
+const visible = computed(()=> filtered.value.slice(0,limit.value))
+const remaining = computed(()=> filtered.value.length-visible.value.length)
+function select(name){
+  filter.value=name
+  limit.value=step
+}
+async function more(event){
+  const first=visible.value.length
+  const keyboard=event.detail===0
+  limit.value+=step
+  await nextTick()
+  if(keyboard)articleList.value?.querySelectorAll('a')[first]?.focus({preventScroll:true})
+}
 </script>
 
 <template>
@@ -42,14 +59,14 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
           <h2 id="latest">新着記事</h2>
           <div role="group" aria-label="掲載サイトで絞り込む">
             <button v-for="name in ['すべて','Review','Notes']" :key="name" type="button"
-                    :aria-pressed="filter===name" @click="filter=name">{{ name }}</button>
+                    :aria-pressed="filter===name" @click="select(name)">{{ name }}</button>
           </div>
         </header>
-        <div v-if="filter !== 'すべて'" class="list-state">
-          <span role="status">{{ filter }} の新着記事 {{ visible.length }} 件</span>
-          <button type="button" @click="filter='すべて'">初期表示に戻す</button>
+        <div v-if="filter !== 'すべて'||limit>step" class="list-state">
+          <span role="status">{{ filter }} の新着記事　{{ visible.length }} / {{ filtered.length }} 件</span>
+          <button type="button" @click="select('すべて')">初期表示に戻す</button>
         </div>
-        <ul aria-live="polite">
+        <ul id="recent-articles" ref="articleList">
           <li v-for="a in visible" :key="a.url">
             <a class="entry" :class="a.source" :href="a.url" :title="a.title">
               <div class="meta">
@@ -62,7 +79,10 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
             </a>
           </li>
         </ul>
-        <nav class="archives" aria-label="さらに読む">
+        <button v-if="remaining" type="button" class="load-more" aria-controls="recent-articles" @click="more">
+          さらに読む<span>次の{{ Math.min(step,remaining) }}件</span><span aria-hidden="true">↓</span>
+        </button>
+        <nav class="archives" aria-label="各サイトの記事一覧">
           <template v-for="s in sites.slice(0,2)" :key="s.name">
             <a v-if="filter==='すべて' || filter===s.name" :class="s.name" :href="s.url+s.archive">
               {{ s.name }} の記事一覧へ <span aria-hidden="true">→</span>
@@ -91,7 +111,7 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
       <section class="instruments AI" aria-labelledby="datasets">
         <header><h2 id="datasets">論文・材料データ</h2></header>
         <ul>
-          <li v-for="item in datasets" :key="item.path">
+          <li v-for="item in featured" :key="item.path">
             <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
               <div class="meta">{{ item.detail }}</div>
               <span class="headline">{{ item.title }}</span>
@@ -110,7 +130,10 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
 
 <style scoped>
 .list-state {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--vp-c-text-2);font-size:14px}
-.list-state button {padding:6px 12px;min-height:40px;border-radius:8px;color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft);font-weight:600}
+.list-state button {padding:5px 0;min-height:36px;color:var(--ink);font-weight:500}
+.load-more {display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:14px;border:1px solid var(--rule);border-radius:8px;font-size:15px;font-weight:600}
+.load-more span {font-size:13px;font-weight:400;color:var(--muted)}
+.load-more:hover {border-color:var(--ink);background:var(--vp-c-bg-soft)}
 .list-state button:hover {text-decoration:underline;text-underline-offset:4px}
 .portal {
   --gap:clamp(30px,5vw,80px);
@@ -122,7 +145,7 @@ const visible = computed(()=> latest.filter(a=>filter.value==='すべて'||filte
 .Tools  { --tone:#7044ae }
 .AI { --tone:#b94709 }
 aside {min-width:0}
-aside .AI {margin-top:24px}
+aside .AI {margin-top:16px}
 :global(.dark .portal .AI) { --tone:#ffaf79 }
 :global(.dark .portal .Review) { --tone:#96bfff }
 :global(.dark .portal .Notes)  { --tone:#78d9c5 }
@@ -155,19 +178,20 @@ button[aria-pressed="true"] {color:var(--ink);font-weight:600}
 button[aria-pressed="true"]::after {content:"";position:absolute;bottom:-2px;left:0;right:0;border-bottom:3px solid}
 ul {margin:0;padding:0;list-style:none}
 li {border-bottom:1px solid var(--rule)}
-.entry {display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:126px;position:relative}
+.entry {display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 0;position:relative}
+.instruments .entry {padding:8px 0}
 .meta {display:flex;align-items:baseline;gap:15px;line-height:1.5;font-size:13px;color:var(--muted)}
 .field,.instruments .meta {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .source {color:var(--tone);font-weight:600}
 time {font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .headline {
-  font-size:17px;font-weight:500;line-height:1.7;letter-spacing:.015em;
+  font-size:17px;font-weight:500;line-height:1.5;letter-spacing:.015em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .more,.archives a {color:var(--tone);font-size:13px;line-height:1.5;font-weight:500}
 .more {align-self:flex-start}
 .more span,.archives span {display:inline-block;margin-left:4px}
-.archives {display:flex;gap:8px 28px;flex-wrap:wrap;padding-top:13px}
+.archives {display:flex;gap:6px 28px;flex-wrap:wrap;padding-top:3px}
 .archives a {display:inline-block;font-size:14px;padding:10px 0}
 .archives a:hover,.entry:hover .more {text-decoration:underline;text-underline-offset:4px}
 a:focus-visible,button:focus-visible {outline:2px solid currentColor;outline-offset:4px}
@@ -186,7 +210,6 @@ header button:hover {color:var(--ink)}
     display:-webkit-box;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;
     font-size:16px;line-height:1.55;overflow-wrap:anywhere;
   }
-  .entry {min-height:148px}
 }
 @media(max-width:899px){
   .directory {gap:32px}
@@ -202,7 +225,7 @@ header button:hover {color:var(--ink)}
 @media(max-width:759px){
   .digest {grid-template-columns:minmax(0,1fr);gap:36px;margin-top:26px}
   .meta {font-size:12px;gap:12px}
-  .instruments .entry {min-height:118px}
+  .instruments .entry {padding:10px 0}
   .archives {gap:6px 18px}
   .archives a {font-size:13px}
 }

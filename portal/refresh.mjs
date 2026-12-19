@@ -8,6 +8,10 @@ await Promise.all(['review','notes','tools','ai'].map(async name => {
     if (!Array.isArray(items) || !items.length || !items.every(x =>
       typeof x.title==='string' && typeof x.detail==='string' && /^\/(?:[A-Za-z0-9_-][A-Za-z0-9_./-]*)?(?:#[a-z0-9-]+)?$/.test(x.path) && !x.path.includes('..')
     )) throw Error('不正な形式')
-    writeFileSync('src/feed-'+name+'.json',JSON.stringify(items.slice(0,3),null,2)+'\n')
+    const limit = ['review','notes'].includes(name) ? 30 : 5
+    const unique = [...new Map(items.map(item=>[item.path,item])).values()]
+    // 公開切替時に旧版（3件）がキャッシュから返っても、同梱した一覧を縮めない。
+    if (unique.length < Math.min(limit,20)) throw Error('配信件数不足のため同梱版を使用')
+    writeFileSync('src/feed-'+name+'.json',JSON.stringify(unique.slice(0,limit),null,2)+'\n')
   } catch (e) { console.warn('::warning::'+name+' の新着を取得できません。'+e.message) }
 }))

@@ -13,5 +13,15 @@
     "title": "結晶構造ビューア",
     "path": "/tools/crystal/",
     "detail": "結晶構造・回折"
+  },
+  {
+    "title": "結晶界面のモデリング",
+    "path": "/tools/interface",
+    "detail": "薄膜・界面"
+  },
+  {
+    "title": "元素の物性データベース",
+    "path": "/tools/elements",
+    "detail": "元素・組成・熱力学"
   }
 ]
