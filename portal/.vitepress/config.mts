@@ -30,7 +30,7 @@ export default defineConfig({
     siteTitle:'Bussei.jp',
     nav:[{text:'このサイトについて',link:'/about'},{text:'お問い合わせ',link:'/contact'}],
     footer:{
-      message:'<a href="/about">運営情報</a> <a href="/privacy">プライバシーポリシー</a> <a href="/contact">お問い合わせ</a>',
+      message:'<a href="/about">このサイトについて</a> <a href="/privacy">プライバシーポリシー</a> <a href="/contact">お問い合わせ</a>',
       copyright:'© 2026– Bussei.jp. All rights reserved.'
     }
   }
