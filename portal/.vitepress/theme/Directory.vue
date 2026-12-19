@@ -8,8 +8,8 @@ import datasets from '../../src/feed-ai.json'
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'物性計算と可視化', url:'https://tools.bussei.jp/' },
-  { name:'AI', label:'論文・材料データ', url:'https://ai.bussei.jp/' }
+  { name:'Tools', label:'物性データと計算', url:'https://tools.bussei.jp/' },
+  { name:'AI', label:'論文・材料データベース', url:'https://ai.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -26,6 +26,13 @@ const latest = [...articles(review,sites[0]), ...articles(notes,sites[1])].sort(
 const actions = { '/ml':'解析を始める', '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
 const featured = [{title:'材料データの機械学習',path:'/ml',detail:'物性予測・SHAP・低次元化'},...datasets.filter(d=>d.path!=='/ml')].slice(0,5)
 const filter = ref('すべて')
+const subjects = [
+  ['分子動力学', ['MD法の原理','calc/md'], ['原子の軌跡を解析','trajectory'], ['金属ガラスの局所構造','glassmd']],
+  ['結晶構造', ['X線回折の基礎','exp/xrd'], ['逆格子とk経路','brillouin'], ['無機結晶の弾性特性','elastic']],
+  ['磁性', ['スピンの基礎','calc/spin'], ['薄膜の磁化を計算','micromagnetics'], ['軟磁性材料の鉄損','core']],
+  ['層状物質', ['第一原理計算','calc/aimd'], ['層状物質を検索','layered'], ['材料と物性の知識グラフ','papers?view=graph']]
+]
+const selected = ref(0)
 const step = 10
 const limit = ref(step)
 const articleList = ref(null)
@@ -53,6 +60,16 @@ async function more(event){
         <p>{{ s.label }}</p>
       </a>
     </nav>
+    <section class="subjects" aria-label="テーマで探す">
+      <div class="subjects-bar"><h2>テーマで探す</h2>
+        <div><button v-for="([name],i) in subjects" :key="name" :aria-pressed="selected===i" @click="selected=i">{{name}}</button></div>
+      </div>
+      <div class="subject-links" aria-live="polite">
+        <a v-for="([label,path],i) in subjects[selected].slice(1)" :key="path" :class="sites[i+1].name" :href="sites[i+1].url+path">
+          <small>{{sites[i+1].name}}</small><span>{{label}}</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
     <div class="digest">
       <section aria-labelledby="latest">
         <header>
@@ -109,7 +126,7 @@ async function more(event){
         </nav>
       </section>
       <section class="instruments AI" aria-labelledby="datasets">
-        <header><h2 id="datasets">論文・材料データ</h2></header>
+        <header><h2 id="datasets">論文・材料データベース</h2></header>
         <ul>
           <li v-for="item in featured" :key="item.path">
             <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
@@ -129,6 +146,17 @@ async function more(event){
 </template>
 
 <style scoped>
+.subjects{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
+.subjects-bar,.subjects-bar div,.subject-links,.subject-links a{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.subjects-bar h2{font-weight:650;letter-spacing:.06em;font-size:18px}
+.subjects-bar button{font-size:14px;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+.subjects-bar button[aria-pressed=true]{border-color:currentColor;color:var(--ink);font-weight:600}
+.subject-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;gap:14px}
+.subject-links a{gap:6px 12px;font-weight:550;padding:14px 16px;border-left:3px solid var(--tone);background:color-mix(in srgb,var(--tone) 6%,var(--paper));font-size:15px}
+.subject-links a:hover{color:var(--tone)}
+.subject-links small{font-size:13px;color:var(--tone)}
+.subject-links span:last-child{margin-left:auto;color:var(--tone)}
+@media(max-width:970px){.subject-links{grid-template-columns:1fr;gap:6px}.subjects-bar div{gap:6px 16px}.subject-links a{font-size:14px;padding:10px 12px}}
 .list-state {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--vp-c-text-2);font-size:14px}
 .list-state button {padding:5px 0;min-height:36px;color:var(--ink);font-weight:500}
 .load-more {display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:14px;border:1px solid var(--rule);border-radius:8px;font-size:15px;font-weight:600}

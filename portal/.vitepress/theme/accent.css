@@ -42,10 +42,6 @@
   line-height:1.65;
   color:#f1f5ff;
 }
-.series-entrance .tagline .intro {
-  display:block; margin-top:12px; font-size:clamp(13px,1.22vw,17px);
-  font-weight:400; line-height:1.85; letter-spacing:.02em; color:#e4edff;
-}
 @media(max-width:639px) {
   .series-entrance .VPHome .VPHero.VPHomeHero {
     background-image:linear-gradient(180deg,#010820a3,transparent 34%),linear-gradient(90deg,#020a1fe6,#020a1f5c 80%,transparent),var(--cover);

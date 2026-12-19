@@ -15,12 +15,12 @@
     "detail": "結晶構造・回折"
   },
   {
-    "title": "結晶界面のモデリング",
-    "path": "/tools/interface",
+    "title": "層状物質の探索",
+    "path": "/tools/layered",
     "detail": "薄膜・界面"
   },
   {
-    "title": "元素の物性データベース",
+    "title": "各元素の物性データ",
     "path": "/tools/elements",
     "detail": "元素・組成・熱力学"
   }
