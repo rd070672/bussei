@@ -202,8 +202,8 @@ header h2 {font-size:21px;font-weight:600;letter-spacing:.08em}
 header div {display:flex;gap:24px}
 header button {font-size:14px;line-height:1.6;padding:14px 0;color:var(--muted)}
 header button {position:relative}
-button[aria-pressed="true"] {color:var(--ink);font-weight:600}
-button[aria-pressed="true"]::after {content:"";position:absolute;bottom:-2px;left:0;right:0;border-bottom:3px solid}
+header button[aria-pressed="true"] {color:var(--ink);font-weight:600}
+header button[aria-pressed="true"]::after {content:"";position:absolute;bottom:-2px;left:0;right:0;border-bottom:3px solid}
 ul {margin:0;padding:0;list-style:none}
 li {border-bottom:1px solid var(--rule)}
 .entry {display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 0;position:relative}
