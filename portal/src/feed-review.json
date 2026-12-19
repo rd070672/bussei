@@ -1,5 +1,10 @@
 [
   {
+    "title": "スピンを傾けずにマグノンを閉じ込める実空間の量子幾何",
+    "path": "/topic/2612/2026-12-19_magnon-trapping-real-space-quantum-geometry",
+    "detail": "2026年12月19日 ・ 磁性"
+  },
+  {
     "title": "ソフトガラスの塑性なだれを時系列から読み解く　予測できる確率方程式は一つに決まるか",
     "path": "/topic/2612/2026-12-19_soft-glass-stochastic-equation-recovery",
     "detail": "2026年12月19日 ・ 材料科学"
@@ -143,10 +148,5 @@
     "title": "粉末X線回折による第一原理的結晶構造の決定",
     "path": "/topic/2605/2026-05-30_ab-initio-PXRD-crystal-structure",
     "detail": "2026年5月30日 ・ 計測"
-  },
-  {
-    "title": "スピンと格子をつなぐ第一原理動力学",
-    "path": "/topic/2605/2026-05-30_ab-initio-sld-magnetic-mlip",
-    "detail": "2026年5月30日 ・ 磁性"
   }
 ]
