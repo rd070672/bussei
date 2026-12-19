@@ -1,5 +1,10 @@
 [
   {
+    "title": "金属Ce₂Zn₁₇の隠れた反強磁性と蜂の巣格子に残る量子揺らぎの環",
+    "path": "/topic/2612/2026-12-20_hidden-order-honeycomb-lifshitz-magnet",
+    "detail": "2026年12月20日 ・ 磁性"
+  },
+  {
     "title": "鉄硫黄クラスターの電子状態計算を変えるスピン射影と軌道最適化",
     "path": "/topic/2612/2026-12-19_spin-projected-orbital-optimized-configuration-interaction",
     "detail": "2026年12月19日 ・ 量子物性"
@@ -143,10 +148,5 @@
     "title": "機械学習ポテンシャルによる分子結晶の構造予測はDFTの精度にどこまで迫れるか",
     "path": "/topic/2606/2026-06-01_CSP-MACE",
     "detail": "2026年6月1日 ・ 材料科学"
-  },
-  {
-    "title": "格子熱伝導率の機械学習予測",
-    "path": "/topic/2606/2026-06-01_kappa-surrogate",
-    "detail": "2026年6月1日 ・ 熱・輸送"
   }
 ]
