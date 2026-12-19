@@ -15,8 +15,8 @@
     "detail": "結晶構造・回折"
   },
   {
-    "title": "層状物質の探索",
-    "path": "/tools/layered",
+    "title": "基板と薄膜の格子不整合の計算",
+    "path": "/tools/interface",
     "detail": "薄膜・界面"
   },
   {

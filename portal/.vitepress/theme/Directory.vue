@@ -64,7 +64,6 @@ async function more(event){
         </header>
         <div v-if="filter !== 'すべて'||limit>step" class="list-state">
           <span role="status">{{ filter }} の新着記事　{{ visible.length }} / {{ filtered.length }} 件</span>
-          <button type="button" @click="select('すべて')">初期表示に戻す</button>
         </div>
         <ul id="recent-articles" ref="articleList">
           <li v-for="a in visible" :key="a.url">
@@ -130,11 +129,9 @@ async function more(event){
 
 <style scoped>
 .list-state {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--vp-c-text-2);font-size:14px}
-.list-state button {padding:5px 0;min-height:36px;color:var(--ink);font-weight:500}
 .load-more {display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:14px;border:1px solid var(--rule);border-radius:8px;font-size:15px;font-weight:600}
 .load-more span {font-size:13px;font-weight:400;color:var(--muted)}
 .load-more:hover {border-color:var(--ink);background:var(--vp-c-bg-soft)}
-.list-state button:hover {text-decoration:underline;text-underline-offset:4px}
 .portal {
   --gap:clamp(30px,5vw,80px);
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);

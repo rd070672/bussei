@@ -56,8 +56,7 @@
   .series-entrance .VPHome .VPHero.VPHomeHero {
     padding-block:150px 156px;
     background-image:linear-gradient(180deg,#01082080,transparent 34%),
-      linear-gradient(90deg,#020a1fc9,#020a1f80 65%,#020a1f20),var(--cover);
-    background-position:center,center,right center;
+      linear-gradient(90deg,#020a1fd9,#020a1fa8 60%,#020a1f14),var(--cover);
   }
   .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(39px,11.6vw,54px)}
   .series-entrance .VPHome .VPHero .tagline {
@@ -65,4 +64,11 @@
     font-size:clamp(16px,4.5vw,19px);
   }
   .series-entrance .VPHome {margin-bottom:56px}
+}
+
+@media(max-width:767px){
+  .series-entrance .VPHome .VPHero.VPHomeHero {
+    --cover:url("/images/home-mobile.webp");
+    background-position:center,center,88% center;
+  }
 }
