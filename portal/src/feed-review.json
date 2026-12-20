@@ -1,5 +1,10 @@
 [
   {
+    "title": "ベンゼンは原子一層の表面をどう移動するか――ほぼ同じ活性化エネルギーの背後にある跳躍経路の違い",
+    "path": "/topic/2612/2026-12-20_benzene-diffusion-on-supported-monolayers",
+    "detail": "2026年12月20日 ・ 計測"
+  },
+  {
     "title": "金属Ce₂Zn₁₇の隠れた反強磁性と蜂の巣格子に残る量子揺らぎの環",
     "path": "/topic/2612/2026-12-20_hidden-order-honeycomb-lifshitz-magnet",
     "detail": "2026年12月20日 ・ 磁性"
@@ -143,10 +148,5 @@
     "title": "材料科学におけるニューラルスケーリング則の破綻",
     "path": "/topic/2606/2026-06-02_broken-scaling-laws-materials",
     "detail": "2026年6月2日 ・ 機械学習"
-  },
-  {
-    "title": "機械学習ポテンシャルによる分子結晶の構造予測はDFTの精度にどこまで迫れるか",
-    "path": "/topic/2606/2026-06-01_CSP-MACE",
-    "detail": "2026年6月1日 ・ 材料科学"
   }
 ]

@@ -42,21 +42,16 @@
   line-height:1.65;
   color:#f1f5ff;
 }
-@media(max-width:639px) {
-  .series-entrance .VPHome .VPHero.VPHomeHero {
-    background-image:linear-gradient(180deg,#010820a3,transparent 34%),linear-gradient(90deg,#020a1fe6,#020a1f5c 80%,transparent),var(--cover);
-  }
-}
 .series-entrance .VPHome {margin-bottom:76px}
 .series-entrance .VPFooter {background-color:var(--paper)}
 @media(max-width:959px) {
-  .series-entrance .VPHome .VPHero.VPHomeHero {background-position:center,center,35% center}
+  .series-entrance .VPHome .VPHero.VPHomeHero {background-position:center,center,60% center}
 }
 @media(max-width:639px) {
   .series-entrance .VPHome .VPHero.VPHomeHero {
     padding-block:150px 156px;
     background-image:linear-gradient(180deg,#01082080,transparent 34%),
-      linear-gradient(90deg,#020a1fd9,#020a1fa8 60%,#020a1f14),var(--cover);
+      linear-gradient(90deg,#020a1fd9,#020a1fba 71%,#020a1fa6 80%,#020a1f0d 93%),var(--cover);
   }
   .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {font-size:clamp(39px,11.6vw,54px)}
   .series-entrance .VPHome .VPHero .tagline {
@@ -69,6 +64,6 @@
 @media(max-width:767px){
   .series-entrance .VPHome .VPHero.VPHomeHero {
     --cover:url("/images/home-mobile.webp");
-    background-position:center,center,88% center;
+    background-position:center,center,67% center;
   }
 }
