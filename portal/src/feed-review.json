@@ -1,5 +1,10 @@
 [
   {
+    "title": "一次元フェルミ気体の強結合を対の揺らぎでどこまで記述できるか",
+    "path": "/topic/2612/2026-12-20_gaussian-pair-fluctuations-fermi-gas",
+    "detail": "2026年12月20日 ・ 統計物理"
+  },
+  {
     "title": "ベンゼンは原子一層の表面をどう移動するか――ほぼ同じ活性化エネルギーの背後にある跳躍経路の違い",
     "path": "/topic/2612/2026-12-20_benzene-diffusion-on-supported-monolayers",
     "detail": "2026年12月20日 ・ 計測"
@@ -142,11 +147,6 @@
   {
     "title": "HedgeNet：電子-フォノン相互作用の機械学習解析",
     "path": "/topic/2606/2026-06-02_MLEPI",
-    "detail": "2026年6月2日 ・ 機械学習"
-  },
-  {
-    "title": "材料科学におけるニューラルスケーリング則の破綻",
-    "path": "/topic/2606/2026-06-02_broken-scaling-laws-materials",
     "detail": "2026年6月2日 ・ 機械学習"
   }
 ]
