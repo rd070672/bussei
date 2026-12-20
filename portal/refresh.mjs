@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 // 一つのサイトの更新中にも他サイトの新着を取り込む。失敗時は同梱の一覧を残す。
 await Promise.all(['review','notes','tools','ai'].map(async name => {
   try {
@@ -15,3 +15,31 @@ await Promise.all(['review','notes','tools','ai'].map(async name => {
     writeFileSync('src/feed-'+name+'.json',JSON.stringify(unique.slice(0,limit),null,2)+'\n')
   } catch (e) { console.warn('::warning::'+name+' の新着を取得できません。'+e.message) }
 }))
+
+// Refresh the full title index independently of the much shorter news feed.
+const indexPath = 'src/public/search-index.json'
+const index = JSON.parse(readFileSync(indexPath,'utf8'))
+for (const name of ['review','notes','tools','ai']) {
+  try {
+    const response = await fetch('https://'+name+'.bussei.jp/catalog.json',{signal:AbortSignal.timeout(12000)})
+    if (!response.ok) throw Error('HTTP '+response.status)
+    const pages = await response.json()
+    if (!Array.isArray(pages) || pages.length < 10 || !pages.every(row => Array.isArray(row) &&
+      row.length === 3 && row.every(x => typeof x === 'string') &&
+      /^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)*\/?$/.test(row[0]) && !row[0].includes('..'))) throw Error('Invalid title index')
+    index[name] = pages
+  } catch (error) { console.warn('::warning::Using bundled search index for '+name, error.message) }
+}
+writeFileSync(indexPath,JSON.stringify(index)+'\n')
+
+const {mkdirSync}=await import('node:fs')
+mkdirSync('.vitepress/cache/federated',{recursive:true})
+for(const host of Object.keys(index)){
+ try{
+  const r=await fetch('https://'+host+'.bussei.jp/search-content.json',{signal:AbortSignal.timeout(30000)})
+  if(!r.ok)throw Error('HTTP '+r.status)
+  const docs=await r.json()
+  if(!Array.isArray(docs)||!docs.length||!docs.every(row=>Array.isArray(row)&&row.length===4&&row.every(v=>typeof v==='string')))throw Error('Invalid documents')
+  writeFileSync('.vitepress/cache/federated/'+host+'.json',JSON.stringify(docs))
+ }catch(e){console.warn('::warning::Title search only: '+host,e.message)}
+}

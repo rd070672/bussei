@@ -42,7 +42,7 @@ for(const site of process.argv.slice(2)){
    if(ja.test(document.title))res.attributes.add(document.title)
    while(walk.nextNode()){
     const n=walk.currentNode,el=n.parentElement
-    if(!el||el.closest('script,style,template')||!ja.test(n.nodeValue))continue
+    if(!el||el.closest('script,style,template,.word-index dl[lang=ja],.paper-index a[lang=ja],.paper-index div[lang=ja]')||!ja.test(n.nodeValue))continue
     res[el.closest('code,pre')?'code':(el.getClientRects().length||el.closest('select'))?'visible':'hidden'].add(n.nodeValue.trim())
    }
    for(const el of document.querySelectorAll('[aria-label],[title],[placeholder],[alt],meta[content]')){
@@ -54,7 +54,30 @@ for(const site of process.argv.slice(2)){
    return Object.fromEntries(Object.entries(res).map(([k,s])=>[k,[...s]]))
   })
  }
- const problems=Object.fromEntries(Object.entries(results).filter(([,r])=>Object.values(r).some(list=>list.length)))
+ // Code examples can deliberately contain Japanese input. Keep the source intact.
+ const problems=Object.fromEntries(Object.entries(results).filter(([,r])=>Object.entries(r).some(([key,list])=>key!=='code'&&list.length)))
+ const assets=path.join(root,'en/assets')
+ for(const file of fs.existsSync(assets)?fs.readdirSync(assets).filter(f=>f.endsWith('.svg')):[]){
+   await p.goto('http://localhost:38845/en/assets/'+file)
+   const collisions=await p.evaluate(async()=>{
+     await document.fonts.ready
+     const bounds=document.documentElement.getBoundingClientRect(),boxes=[],issues=[]
+     for(const text of document.querySelectorAll('text')){
+       const box=text.getBoundingClientRect()
+       if(!box.width||!box.height)continue
+       const label=text.textContent
+       if(/[ぁ-ヶ一-龯]/.test(label)||box.left<bounds.left-1||box.top<bounds.top-1||box.right>bounds.right+1||box.bottom>bounds.bottom+1)issues.push(label)
+       for(const prior of boxes){
+         const dx=Math.min(prior.box.right,box.right)-Math.max(prior.box.left,box.left)
+         const dy=Math.min(prior.box.bottom,box.bottom)-Math.max(prior.box.top,box.top)
+         if(dx>1&&dy>1)issues.push([label,prior.label])
+       }
+       boxes.push({box,label})
+     }
+     return issues
+   })
+   if(collisions.length)errors.push([file,collisions])
+ }
  const file=path.join(out,site.split('/')[0]+'.json')
  fs.writeFileSync(file,JSON.stringify(problems,null,2))
  if(Object.keys(problems).length){console.error(file);process.exitCode=1}

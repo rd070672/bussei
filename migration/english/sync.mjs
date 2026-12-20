@@ -87,7 +87,7 @@ for(const name of ['review','notes']){
  lists['https://'+name+'.bussei.jp']=urls
 }
 if(args.includes('--list'))process.exit(0)
-const shared=['social.mjs','preserve.mjs','browser.js','build.mjs','words.mjs','english.css','labels.json']
+const shared=['Glossary.vue','glossary.json','social.mjs','preserve.mjs','browser.js','build.mjs','words.mjs','english.css','labels.json']
 for(const name of selected.filter(x=>x!=='home').concat(selected.includes('home')?['home']:[])){
  const scope=name==='home'?[]:requested
  const root=path.join(home,roots[name])

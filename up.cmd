@@ -20,9 +20,9 @@ if not "%BUSSEI_JA_ONLY%"=="1" (
   cd ..
 )
 if "%BUSSEI_JA_ONLY%"=="1" (
-  git add -- portal migration en.cmd README.md up.cmd up-all.cmd up-ja.cmd test-all.cmd .github/workflows/deploy.yml ":(exclude)portal/.vitepress/theme/english" ":(exclude)migration/english" ":(exclude)en.cmd" || exit /b 1
+  git add -- portal migration contact en.cmd README.md up.cmd up-all.cmd up-ja.cmd test-all.cmd .github/workflows/deploy.yml ":(exclude)portal/.vitepress/theme/english" ":(exclude)migration/english" ":(exclude)en.cmd" || exit /b 1
 ) else (
-  git add -- portal migration en.cmd README.md up.cmd up-all.cmd up-ja.cmd test-all.cmd .github/workflows/deploy.yml || exit /b 1
+  git add -- portal migration contact en.cmd README.md up.cmd up-all.cmd up-ja.cmd test-all.cmd .github/workflows/deploy.yml || exit /b 1
 )
 git -c core.whitespace=cr-at-eol diff --cached --check || exit /b 1
 git diff --cached --quiet

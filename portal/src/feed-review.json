@@ -17,7 +17,7 @@
   {
     "title": "ベンゼンは原子一層の表面をどう移動するか――ほぼ同じ活性化エネルギーの背後にある跳躍経路の違い",
     "path": "/topic/2612/2026-12-20_benzene-diffusion-on-supported-monolayers",
-    "detail": "2026年12月20日 ・ 計測"
+    "detail": "2026年12月20日 ・ 熱・輸送"
   },
   {
     "title": "金属Ce₂Zn₁₇の隠れた反強磁性と蜂の巣格子に残る量子揺らぎの環",
@@ -42,7 +42,7 @@
   {
     "title": "ソフトガラスの塑性なだれを時系列から読み解く　予測できる確率方程式は一つに決まるか",
     "path": "/topic/2612/2026-12-19_soft-glass-stochastic-equation-recovery",
-    "detail": "2026年12月19日 ・ 材料科学"
+    "detail": "2026年12月19日 ・ 統計物理"
   },
   {
     "title": "柔らかい障害物が生む平均流と異常拡散",
@@ -52,7 +52,7 @@
   {
     "title": "水素で覆われたタングステンでは水素原子はどこで跳ね返るか",
     "path": "/topic/2612/2026-12-18_hydrogen-scattering-from-tungsten-surfaces",
-    "detail": "2026年12月18日 ・ 材料科学"
+    "detail": "2026年12月18日 ・ 計測"
   },
   {
     "title": "まれに長く続く外力がつくる定常分布のピーク・端・裾",
@@ -105,11 +105,6 @@
     "detail": "2026年12月16日 ・ 材料科学"
   },
   {
-    "title": "培地に酢酸がたまらなくても、細胞は酢酸を放出しているのか",
-    "path": "/topic/2612/2026-12-16_hidden-acetate-overflow-in-cell-populations",
-    "detail": "2026年12月16日 ・ 統計物理"
-  },
-  {
     "title": "交替磁性の多極子は引力模型でどのような電荷秩序と対秩序になるか",
     "path": "/topic/2612/2026-12-16_altermagnetic-multipoles-charge-and-pairing",
     "detail": "2026年12月16日 ・ 磁性"
@@ -148,5 +143,10 @@
     "title": "BiMat-ML：積層2次元材料のマルチモーダル学習",
     "path": "/topic/2606/2026-06-03_BiMat-ML",
     "detail": "2026年6月3日 ・ 機械学習"
+  },
+  {
+    "title": "固相合成の速度論的選択性をAIで解く",
+    "path": "/topic/2606/2026-06-03_KaranNatMat_solid-state-synthesis",
+    "detail": "2026年6月3日 ・ 材料科学"
   }
 ]

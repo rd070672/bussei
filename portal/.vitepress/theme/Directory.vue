@@ -1,4 +1,5 @@
 <script setup>
+import CrossSearch from './CrossSearch.vue'
 import { computed, ref } from 'vue'
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
@@ -8,7 +9,7 @@ import datasets from '../../src/feed-ai.json'
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'物性データと計算', url:'https://tools.bussei.jp/' },
+  { name:'Tools', label:'物性計算と​シミュレーション', url:'https://tools.bussei.jp/' },
   { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' }
 ]
 
@@ -46,6 +47,7 @@ const visible = computed(() => latest
 
 <template>
   <main class="portal bussei-frame">
+    <CrossSearch />
     <nav class="directory" aria-label="各サイトへの入口">
       <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
@@ -238,4 +240,6 @@ header button:hover {color:var(--ink)}
   header h2 {font-size:17px}
   .archives {column-gap:12px}
 }
+.directory .landing p{white-space:normal;text-align:center;text-wrap:balance;word-break:keep-all;max-width:100%}
+.directory .landing{justify-content:flex-start}
 </style>

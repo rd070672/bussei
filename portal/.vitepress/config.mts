@@ -1,3 +1,4 @@
+import { indexSites } from './search.mjs'
 import { withEnglish } from './theme/english/build.mjs'
 import { analyticsScript } from './theme/analytics.mjs'
 import { existsSync } from 'node:fs'
@@ -7,6 +8,7 @@ const description = '物性物理と材料科学の論文紹介、実験や計�
 const cover = existsSync(new URL('../src/public/images/top27.png', import.meta.url))
   ? '/images/top27.png' : '/images/crystal.jpg'
 export default defineConfig(withEnglish({
+  buildEnd: indexSites,
   title:'Bussei.jp', lang:'ja-JP', description, srcDir:'src', cleanUrls:true,
   lastUpdated: true,
   sitemap:{hostname:origin},
@@ -34,6 +36,6 @@ export default defineConfig(withEnglish({
       { icon: 'x', link: 'https://x.com/antimeron' },
       { icon: 'github', link: 'https://github.com/rd070672/bussei' }
     ],
-    nav:[{text:'このサイトについて',link:'/about'},{text:'プライバシーポリシー',link:'/privacy'},{text:'お問い合わせ',link:'/contact'}],
+    nav:[{text:'用語集',link:'/glossary'},{text:'このサイトについて',link:'/about'},{text:'プライバシーポリシー',link:'/privacy'},{text:'お問い合わせ',link:'/contact'}],
   }
 }))

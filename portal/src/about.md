@@ -1,6 +1,6 @@
 # このサイトについて
 
-Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データを紹介します。[新着記事](/)には Review と Notes の記事を更新日順に掲載しています。
+Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データを紹介します。[新着記事](/)には Review の記事公開日と Notes の記事更新日を基準に、新しい順に掲載しています。
 
 - [Bussei Review](https://review.bussei.jp/)　arXiv の新着論文から、研究の背景と主な結果を読む。
 - [Bussei Notes](https://notes.bussei.jp/)　理論の基礎、測定原理、解析の手順を学ぶ。

@@ -56,3 +56,37 @@ test('partial release updates just the selected article and the index',t=>{
  assert.equal(read('en/sys/b.html'),'old')
  assert.deepEqual(JSON.parse(read('en/search.json')).map(row=>row[1]),['new','new','old'])
 })
+
+import {editBlocks,localizeDiagram,checkEnglish} from '../portal/.vitepress/theme/english/build.mjs'
+test('paragraph editing keeps equations, code and actual link destinations',()=>{
+ const eq='<mjx-container><svg>1</svg></mjx-container>'
+ const input='<li><p>式'+eq+'は<a href="/a">資料</a>の<code>m</code>。</p></li>'
+ const key='式$は[資料]の~。'
+ const blocks=[],matched=new Set()
+ const result=editBlocks(input,{[key]:'See [the data] for ~ in $.'},blocks,matched)
+ assert.equal(result,'<li><p data-en-block="0">See <a href="/a">the data</a> for <code>m</code> in '+eq+'.</p></li>')
+ assert.equal(blocks.length,1)
+ assert.ok(matched.has(key))
+ assert.throws(()=>editBlocks(input,{[key]:'Lost the equation.'}),/Missing inline/)
+ assert.throws(()=>editBlocks(input,{[key]:'See [A] and [B].'}),/Extra a/)
+})
+test('English SVG reduces by typographic steps and preserves small labels',()=>{
+ const svg='<svg><style>text{font-size:25px}</style><text font-size="32">周期</text><text font-size="13">1 nm</text></svg>'
+ const out=localizeDiagram(svg,()=>'Period')
+ assert.equal(out,'<svg><style>text{font-size:20px}</style><text font-size="25">Period</text><text font-size="13">1 nm</text></svg>')
+ assert.equal(localizeDiagram(out,()=>''),out)
+})
+test('check for broken terminology, spacing and sentence fragments before publishing',()=>{
+ for(const sample of ['hexalateral boron nitride','It will be.','physical physics','DOI：10.1','See<a href="/">data</a>here.']){
+   assert.throws(()=>checkEnglish('<p>'+sample+'</p>','/article'))
+ }
+ checkEnglish('<p>See <a href="/">data</a> for hexagonal boron nitride.</p>','/article')
+})
+
+test('keep citation numbers with translated links next to math',()=>{
+ const ref='<sup><a href="#tool-ref-1" aria-label="出典 1">[1]</a></sup>'
+ const eq='<mjx-container>x</mjx-container>'
+ const input='<p>値は'+eq+'。<a href="/data">表</a>'+ref+'</p>'
+ const html=editBlocks(input,{'値は$。[表]':'The value is $. See [Table 1].'})
+ assert.ok(html.includes('The value is '+eq+'. See <a href="/data">Table 1</a>'+ref+'.'))
+})
