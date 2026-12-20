@@ -17,6 +17,6 @@ Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサ�
 - [Review](https://review.bussei.jp/privacy)
 - [Notes](https://notes.bussei.jp/privacy)
 - [Tools](https://tools.bussei.jp/privacy)
-- [AI](https://ai.bussei.jp/privacy)
+- [Data & AI](https://ai.bussei.jp/privacy)
 
 ご質問は[運営者](/contact)までお寄せください。

@@ -9,7 +9,7 @@ const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
   { name:'Tools', label:'物性データと計算', url:'https://tools.bussei.jp/' },
-  { name:'AI', label:'材料探索と物性予測', url:'https://ai.bussei.jp/' }
+  { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -47,7 +47,7 @@ const visible = computed(() => latest
 <template>
   <main class="portal bussei-frame">
     <nav class="directory" aria-label="各サイトへの入口">
-      <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name">
+      <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
         <p>{{ s.label }}</p>
       </a>
@@ -76,7 +76,7 @@ const visible = computed(() => latest
         </ul>
         <nav class="archives" aria-label="各サイトの記事一覧">
           <template v-for="s in sites.slice(0,2)" :key="s.name">
-            <a v-if="filter==='すべて' || filter===s.name" :class="s.name" :href="s.url+s.archive">
+            <a v-if="filter==='すべて' || filter===s.name" :class="s.name==='Data & AI'?'AI':s.name" :href="s.url+s.archive">
               {{ s.name }} の記事一覧へ <span aria-hidden="true">→</span>
             </a>
           </template>
@@ -101,7 +101,7 @@ const visible = computed(() => latest
         </nav>
       </section>
       <section class="instruments AI" aria-labelledby="datasets">
-        <header><h2 id="datasets">AIで材料探索・物性予測</h2></header>
+        <header><h2 id="datasets">材料データと機械学習</h2></header>
         <ul>
           <li v-for="item in featuredAI" :key="item.path">
             <a :href="sites[3].url.slice(0,-1) + item.path" class="entry" :title="item.title">
@@ -111,8 +111,8 @@ const visible = computed(() => latest
             </a>
           </li>
         </ul>
-        <nav class="archives" aria-label="Bussei AI">
-          <a :href="sites[3].url">Bussei AI へ <span aria-hidden="true">→</span></a>
+        <nav class="archives" aria-label="Bussei Data & AI">
+          <a :href="sites[3].url">Bussei Data & AI へ <span aria-hidden="true">→</span></a>
         </nav>
       </section>
       </aside>
