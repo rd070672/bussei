@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync,readFileSync,writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 
@@ -14,8 +14,11 @@ const targets = [
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
 const args = process.argv.slice(2)
+const jaOnly=args[0]==='--ja'
+if(jaOnly)args.shift()
+process.env.BUSSEI_JA_ONLY=jaOnly?'1':'0'
 if (args.length > 1 || (args.length && !['--check','--build','--status'].includes(args[0]))) {
-  console.error('使い方  .\\up-all [--check | --build | --status]')
+  console.error('使い方  .\\up-all [--ja] [--check | --build | --status]')
   process.exit(2)
 }
 const mode = args[0] || 'publish'
@@ -47,7 +50,40 @@ async function checkDeployment([name,repo]){
     return {ok:false,text:host+'  確認できませんでした。'+error.message+'\n  '+actions}
   }
 }
-let folder
+function syncRemote(folder,repo){
+  run(folder,'git',['fetch','--quiet','--no-tags','origin','main'])
+  const [ahead,behind]=git(folder,'rev-list','--left-right','--count','HEAD...origin/main').split(/\s+/).map(Number)
+  if(ahead&&behind)throw Error(repo+' は手元とGitHubの両方にコミットがあります。履歴を確認してください。上書きはしていません。')
+  if(behind){
+    console.log(repo+'  GitHubの更新 '+behind+' 件を取り込みます。')
+    try{run(folder,'git',['merge','--ff-only','origin/main'])}
+    catch{throw Error('ローカルの変更と競合するため、GitHubの更新を取り込めませんでした。')}
+  }
+  if(ahead&&jaOnly&&git(folder,'diff','--name-only','origin/main','HEAD','--',...englishPaths(repo)))throw Error(repo+' に未送信の英語版コミットがあります。日英の公開には .\\up-all を使ってください。')
+}
+function englishPaths(repo){
+  return repo==='bussei'?['portal/.vitepress/theme/english','migration/english','en.cmd']:['.vitepress/theme/english']
+}
+function pinEnglish(folder,repo,preview,feedsChanged){
+ const prefix=repo==='bussei'?'portal/':''
+ const revision=prefix+'.vitepress/theme/english-revision.mjs'
+ const paths=[prefix+'src',prefix+'.vitepress',...(repo==='ai.bussei'?['data']:[]),...englishPaths(repo).map(p=>':(exclude)'+p),':(exclude)'+revision]
+ const changes=git(folder,'status','--porcelain','--',...paths)
+ if(!changes&&!(repo==='bussei'&&feedsChanged)){console.log(repo+'  日本語の更新なし');return false}
+ const previous=JSON.parse(git(folder,'show','HEAD:'+revision).replace(/^export default /,''))
+ const pin=previous.revision&&!previous.selected.length?previous.revision:git(folder,'rev-parse','HEAD')
+ console.log(repo+'  日本語のみ。英語版の基準 '+pin.slice(0,7)+'\n'+changes)
+ if(!preview){
+   const file=join(folder,revision)
+   const original=readFileSync(file,'utf8')
+   const next='export default '+JSON.stringify({revision:pin,selected:[]})+'\n'
+   writeFileSync(file,next)
+   // Keep any unpublished choice of English articles in the working tree.
+   if(git(folder,'status','--porcelain','--',...englishPaths(repo))||JSON.stringify(JSON.parse(original.replace(/^export default /,'')))!==JSON.stringify(previous))return ()=>writeFileSync(file,original)
+ }
+ return true
+}
+let folder,feedsChanged=false
 try {
   // 一つでも公開先が違うときは最初の push より前に停止する。
   for (const [name,repo] of targets) {
@@ -58,11 +94,14 @@ try {
         git(folder,'remote','get-url','--all','origin')!==origin ||
         git(folder,'remote','get-url','--push','--all','origin')!==origin) throw Error('main または origin が想定と異なります。')
     console.log('\n['+repo+']\n'+git(folder,'status','--short','--branch','--untracked-files=all'))
+    if(jaOnly&&mode==='--check'){
+      const planned=pinEnglish(folder,repo,true,feedsChanged)
+      if(planned)feedsChanged=true
+    }
     if (mode==='publish') {
       if (git(folder,'diff','--cached','--name-only')) throw Error('ステージ済みの変更があります。個別に確認してください。')
       if (name==='ai-bussei' && !git(folder,'ls-remote','--heads','origin','main')) continue
-      run(folder,'git',['fetch','--quiet','--no-tags','origin','main'])
-      run(folder,'git',['merge-base','--is-ancestor','origin/main','HEAD'])
+      syncRemote(folder,repo)
     }
   }
   if (mode==='--status') {
@@ -90,7 +129,11 @@ try {
       }
       run(cwd,process.execPath,['--max-old-space-size=12288','node_modules/vitepress/bin/vitepress.js','build'])
     } else {
-      run(folder,process.env.ComSpec || 'cmd.exe',['/d','/c','up.cmd'])
+      const prepared=jaOnly?pinEnglish(folder,repo,false,feedsChanged):true
+      if(!prepared)continue
+      feedsChanged=true
+      try{run(folder,process.env.ComSpec || 'cmd.exe',['/d','/c','up.cmd'])}
+      finally{if(typeof prepared==='function')prepared()}
       console.log(repo+'  '+git(folder,'rev-parse','--short','HEAD')+'  https://github.com/rd070672/'+repo+'/actions')
       const rest=git(folder,'status','--short')
       if(rest) console.warn('このサイトの up 対象外の変更が残っています。\n'+rest)
