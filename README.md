@@ -57,3 +57,22 @@ Node.js 24 と npm を使用します。ルートから portal に移動して P
 
 .vitepress/theme の Bussei.vue と brand.css が共通部分、accent.css がサイト固有色、connections.json が関連リンクです。
 計測・広告を追加する前に既存のタグと GTM の配信設定を確認してください。認証情報や個人用の記録はコミットしないでください。
+
+## 英語版の更新
+
+GitHub フォルダーで日本語原稿を編集し、次の順で実行します。
+
+```powershell
+.\en
+.\up-all
+.\up-all --status
+```
+
+共通フォルダーに en.cmd がない場合は `.\bussei\en.cmd` が同じ処理を行います。英語生成だけではコミットや送信は行いません。`.\en ai tools` のように対象を指定できます。選択肢は home、review、notes、tools、ai です。記事が入れ替わる場合はサイト間のリンク先も変わるため、引数なしで実行します。
+`.\en --check` は未翻訳の検査、`.\en --force` は変更検知を省いた再ビルドです。翻訳は未登録の文だけ処理し、同一文の既存訳を使います。出力は各サイトの `.vitepress/dist/en/` です。
+
+Review と Notes は、新着一覧の先頭10記事ずつを翻訳します。英語版のない記事には JP を付けて日本語ページに案内します。日本語版の全記事は残ります。変更のないページのイラストや計算データは日英で共用し、翻訳可能な SVG のラベルはビルド時に処理します。画像に焼き込まれた文字は原図のままです。
+
+Node.js 24、各サイトの npm 依存関係、Python 3.12 と pip を使います。必要なら環境変数 BUSSEI_PYTHON に Python 実行ファイルを指定できます。初回の差分翻訳時に CTranslate2 と [QuickMT ja–en](https://huggingface.co/quickmt/quickmt-ja-en)（CC BY 4.0）の固定版を作業用の `.migration/en/` に取得します。原稿を翻訳 API に送信しません。GitHub Pages では各リポジトリに同梱した対訳を使用します。
+
+表記を固定する場合は `migration/english/labels.json` に日本語原文と英訳を登録します。各サイトの `.vitepress/theme/english/` にある配布用コピーはコマンドで同期します。専門用語、物性値、単位、式をまたぐ文章は原文と照合してから引用してください。
