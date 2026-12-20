@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, nextTick } from 'vue'
+import { computed, ref } from 'vue'
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
@@ -9,7 +9,7 @@ const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
   { name:'Tools', label:'物性データと計算', url:'https://tools.bussei.jp/' },
-  { name:'AI', label:'論文・材料データベース', url:'https://ai.bussei.jp/' }
+  { name:'AI', label:'材料探索と物性予測', url:'https://ai.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -23,26 +23,25 @@ function articles(items, site) {
 // 同日の記事は各サイトの掲載順を保って交互に並べる。
 const latest = [...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
   b.date.localeCompare(a.date) || a.index-b.index)
-const actions = { '/ml':'解析を始める', '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
-const featured = [{title:'材料データの機械学習',path:'/ml',detail:'物性予測・SHAP・低次元化'},...datasets.filter(d=>d.path!=='/ml')].slice(0,5)
+// 各サイトから届く項目と、ポータルで紹介したい機能を重複なく並べる。
+function highlights(picks, feed) {
+  const paths = new Set(picks.map(item => item.path))
+  return [...picks, ...feed.filter(item => !paths.has(item.path))].slice(0,7)
+}
+const featuredTools = highlights([
+  {title:'TEM像と電子回折図形',path:'/tools/tem',detail:'結晶構造・回折'},
+  {title:'フェーズフィールド法による凝固',path:'/tools/phase-field',detail:'材料シミュレーション'}
+], tools)
+const featuredAI = highlights([
+  {title:'材料データの機械学習',path:'/ml',detail:'物性予測・SHAP・次元削減',action:'解析を始める'},
+  {title:'磁歪・磁気弾性の文献と予測',path:'/magnetostriction',detail:'試料形態・測定法で文献値を比較',action:'文献値を調べる'},
+  {title:'多目的最適化と合金の逆設計',path:'/inverse',detail:'目標物性から候補組成を探索',action:'合金を探す'}
+], datasets)
+const actions = { '/papers':'論文マップを開く', '/phase':'状態図を開く', '/glass':'組成図を開く' }
 const filter = ref('すべて')
-const step = 10
-const limit = ref(step)
-const articleList = ref(null)
-const filtered = computed(()=> latest.filter(a=>filter.value==='すべて'||filter.value===a.source))
-const visible = computed(()=> filtered.value.slice(0,limit.value))
-const remaining = computed(()=> filtered.value.length-visible.value.length)
-function select(name){
-  filter.value=name
-  limit.value=step
-}
-async function more(event){
-  const first=visible.value.length
-  const keyboard=event.detail===0
-  limit.value+=step
-  await nextTick()
-  if(keyboard)articleList.value?.querySelectorAll('a')[first]?.focus({preventScroll:true})
-}
+const visible = computed(() => latest
+  .filter(a => filter.value === 'すべて' || filter.value === a.source)
+  .slice(0,15))
 </script>
 
 <template>
@@ -59,13 +58,10 @@ async function more(event){
           <h2 id="latest">新着記事</h2>
           <div role="group" aria-label="掲載サイトで絞り込む">
             <button v-for="name in ['すべて','Review','Notes']" :key="name" type="button"
-                    :aria-pressed="filter===name" @click="select(name)">{{ name }}</button>
+                    :aria-pressed="filter===name" @click="filter=name">{{ name }}</button>
           </div>
         </header>
-        <div v-if="filter !== 'すべて'||limit>step" class="list-state">
-          <span role="status">{{ filter }} の新着記事　{{ visible.length }} / {{ filtered.length }} 件</span>
-        </div>
-        <ul id="recent-articles" ref="articleList">
+        <ul id="recent-articles" aria-live="polite">
           <li v-for="a in visible" :key="a.url">
             <a class="entry" :class="a.source" :href="a.url" :title="a.title">
               <div class="meta">
@@ -78,9 +74,6 @@ async function more(event){
             </a>
           </li>
         </ul>
-        <button v-if="remaining" type="button" class="load-more" aria-controls="recent-articles" @click="more">
-          さらに読む<span>次の{{ Math.min(step,remaining) }}件</span><span aria-hidden="true">↓</span>
-        </button>
         <nav class="archives" aria-label="各サイトの記事一覧">
           <template v-for="s in sites.slice(0,2)" :key="s.name">
             <a v-if="filter==='すべて' || filter===s.name" :class="s.name" :href="s.url+s.archive">
@@ -95,7 +88,7 @@ async function more(event){
           <h2 id="instruments">物性計算ツール</h2>
         </header>
         <ul>
-          <li v-for="item in tools" :key="item.path">
+          <li v-for="item in featuredTools" :key="item.path">
             <a :href="sites[2].url.slice(0,-1) + item.path" class="entry" :title="item.title">
               <div class="meta">{{ item.detail }}</div>
               <span class="headline">{{ item.title }}</span>
@@ -108,18 +101,18 @@ async function more(event){
         </nav>
       </section>
       <section class="instruments AI" aria-labelledby="datasets">
-        <header><h2 id="datasets">論文・材料データベース</h2></header>
+        <header><h2 id="datasets">AIで材料探索・物性予測</h2></header>
         <ul>
-          <li v-for="item in featured" :key="item.path">
-            <a :href="sites[3].url.slice(0,-1) + item.path" class="entry">
+          <li v-for="item in featuredAI" :key="item.path">
+            <a :href="sites[3].url.slice(0,-1) + item.path" class="entry" :title="item.title">
               <div class="meta">{{ item.detail }}</div>
               <span class="headline">{{ item.title }}</span>
-              <span class="more">{{ actions[item.path] || 'データを見る' }} <span aria-hidden="true">→</span></span>
+              <span class="more">{{ item.action || actions[item.path] || 'データを見る' }} <span aria-hidden="true">→</span></span>
             </a>
           </li>
         </ul>
-        <nav class="archives" aria-label="すべてのデータ">
-          <a :href="sites[3].url">データ一覧へ <span aria-hidden="true">→</span></a>
+        <nav class="archives" aria-label="Bussei AI">
+          <a :href="sites[3].url">Bussei AI へ <span aria-hidden="true">→</span></a>
         </nav>
       </section>
       </aside>
@@ -128,10 +121,6 @@ async function more(event){
 </template>
 
 <style scoped>
-.list-state {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--vp-c-text-2);font-size:14px}
-.load-more {display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:14px;border:1px solid var(--rule);border-radius:8px;font-size:15px;font-weight:600}
-.load-more span {font-size:13px;font-weight:400;color:var(--muted)}
-.load-more:hover {border-color:var(--ink);background:var(--vp-c-bg-soft)}
 .portal {
   --gap:clamp(30px,5vw,80px);
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
@@ -143,6 +132,13 @@ async function more(event){
 .AI { --tone:#b94709 }
 aside {min-width:0}
 aside .AI {margin-top:16px}
+@media(min-width:760px){
+  /* 2列のときは折り返しで生じる高さの差を各行の余白に分配する。 */
+  .digest > section, aside, .instruments, .digest ul {display:flex;flex-direction:column}
+  .instruments, .digest ul {flex:1 0 auto}
+  .digest li {display:flex;flex:1 0 auto}
+  .digest .entry {flex:1;min-width:0}
+}
 :global(.dark .portal .AI) { --tone:#ffaf79 }
 :global(.dark .portal .Review) { --tone:#96bfff }
 :global(.dark .portal .Notes)  { --tone:#78d9c5 }
@@ -218,6 +214,9 @@ header button:hover {color:var(--ink)}
   .instruments header {gap:4px}
   .instruments header h2 {letter-spacing:.025em}
   header button {font-size:13px}
+}
+@media(min-width:760px) and (max-width:1050px){
+  .instruments header h2 {font-size:clamp(16px,2vw,20px);letter-spacing:.025em}
 }
 @media(max-width:759px){
   .digest {grid-template-columns:minmax(0,1fr);gap:36px;margin-top:26px}
