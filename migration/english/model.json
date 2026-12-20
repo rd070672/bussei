@@ -1,0 +1,11 @@
+{
+  "base": "https://huggingface.co/quickmt/quickmt-ja-en/resolve/e9ae594ff322d95254d730867c6166b25fd2c704/",
+  "files": {
+    "config.json": "66edc5d58ceb812a41b4b784497001f815c35400884f40984b19de29e1bc3d69",
+    "model.bin": "d11276f68986d951edc1e5b4b634e00f1f9c493eb14519598be975630965eb47",
+    "source_vocabulary.json": "991033d8ce6387bea59e2eb5baa1619a0fd7f0fdba00829d6b36de41664cfecd",
+    "src.spm.model": "438e5f7fd498d76b057ca8b6759470b82eb3855b81a67718face917407b31ff5",
+    "target_vocabulary.json": "ddf086241bf6d962dabbc1eb8cfb07dfdacc4dfb68864ff82d6ebe842959abf8",
+    "tgt.spm.model": "d2e58f48c0d030d6b4e6b183ebca7068704ef9cce640f090abfea4ac9ea11da0"
+  }
+}

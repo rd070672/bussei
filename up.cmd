@@ -17,7 +17,7 @@ git merge-base --is-ancestor origin/main HEAD || exit /b 1
 cd portal
 node refresh.mjs || exit /b 1
 cd ..
-git add -- portal migration README.md up.cmd up-all.cmd test-all.cmd .github/workflows/deploy.yml || exit /b 1
+git add -- portal migration en.cmd README.md up.cmd up-all.cmd test-all.cmd .github/workflows/deploy.yml || exit /b 1
 git -c core.whitespace=cr-at-eol diff --cached --check || exit /b 1
 git diff --cached --quiet
 if errorlevel 1 git commit -m "Update bussei"

@@ -1,11 +1,19 @@
-import { h } from 'vue'
+import { h, onBeforeMount, onMounted } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import Bussei from './Bussei.vue'
 import './brand.css'
+import './english/english.css'
 import './accent.css'
 
 export default {
   extends: DefaultTheme,
+  setup() {
+    if (typeof window === 'undefined') return
+    const locale = (window as any).__BUSSEI_EN__
+    if (!locale) return
+    onBeforeMount(() => locale.prepare())
+    onMounted(() => locale.finish())
+  },
   Layout: () => h(DefaultTheme.Layout, null, {
       'layout-top': () => h(Bussei, {area:'top'}),
       'not-found': () => h(Bussei, {area:'404'}),
