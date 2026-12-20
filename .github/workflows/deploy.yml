@@ -27,6 +27,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Install Japanese fonts for social cards
+        run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -39,6 +41,8 @@ jobs:
         run: npm ci
       - run: node refresh.mjs
       - run: npm run docs:build
+        env:
+          VITE_CONTACT_URL: ${{ vars.BUSSEI_CONTACT_URL }}
       - name: Record the deployed commit
         run: printf '%s\n' "$GITHUB_SHA" > .vitepress/dist/revision.txt
       - name: Upload artifact

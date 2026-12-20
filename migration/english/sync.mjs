@@ -59,7 +59,7 @@ for(const name of ['review','notes']){
  }
  const feed=JSON.parse(fs.readFileSync(path.join(root,'src/public/digest.json'),'utf8'))
  let urls=feed.slice(0,10).map(r=>r.path)
- if(!selected.includes(name)){
+ if(!requested.length||!selected.includes(name)){
     const saved=JSON.parse(fs.readFileSync(path.join(root,'.vitepress/theme/english/articles.mjs'),'utf8').slice('export default '.length))
     urls=saved['https://'+name+'.bussei.jp']
  }
@@ -74,14 +74,20 @@ for(const name of ['review','notes']){
    const previous=installed[host]
    if(name===sites[0]){
      for(const route of requested)if(!urls.includes(route))throw Error('新着10件にない記事です: '+route+'\n'+urls.join('\n'))
-     urls=[...new Set([...requested,...previous.filter(u=>urls.includes(u))])].sort((a,b)=>urls.indexOf(a)-urls.indexOf(b))
+     // Publishing a new English article is an editorial decision. Never
+     // rotate out a reviewed article as a side effect of refreshing UI text.
+     for(const route of requested){
+       const file=path.join(root,'.vitepress/theme/english/articles',path.basename(route)+'.json')
+       if(!fs.existsSync(file))throw Error('英語版の段落訳が必要です: '+file)
+     }
+     urls=[...new Set([...requested,...previous])]
    }else urls=previous
  }
- if(!requested.length&&selected.includes(name)&&new Set(urls).size!==10)throw Error('Expected ten distinct articles for '+name)
+ if(!requested.length&&selected.includes(name)&&(!urls.length||new Set(urls).size!==urls.length))throw Error('Missing or duplicate English article for '+name)
  lists['https://'+name+'.bussei.jp']=urls
 }
 if(args.includes('--list'))process.exit(0)
-const shared=['preserve.mjs','browser.js','build.mjs','words.mjs','english.css','labels.json']
+const shared=['social.mjs','preserve.mjs','browser.js','build.mjs','words.mjs','english.css','labels.json']
 for(const name of selected.filter(x=>x!=='home').concat(selected.includes('home')?['home']:[])){
  const scope=name==='home'?[]:requested
  const root=path.join(home,roots[name])

@@ -65,12 +65,11 @@ const visible = computed(() => latest
           <li v-for="a in visible" :key="a.url">
             <a class="entry" :class="a.source" :href="a.url" :title="a.title">
               <div class="meta">
-                <time :datetime="a.date">{{ a.date.replaceAll('-', '.') }}</time>
+                <time :datetime="a.date">{{ a.source==='Review'?'記事公開日':'記事更新日' }} {{ a.date }}</time>
                 <span class="source">{{ a.source }}</span>
                 <span class="field">{{ a.field }}</span>
               </div>
               <span class="headline">{{ a.title }}</span>
-              <span class="more">続きを読む <span aria-hidden="true">→</span></span>
             </a>
           </li>
         </ul>

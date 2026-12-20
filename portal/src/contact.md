@@ -1,4 +1,10 @@
+<script setup>
+import ContactForm from "../.vitepress/ContactForm.vue"
+</script>
+
 # お問い合わせ
+
+<ContactForm />
 
 記事の訂正やツールの不具合については、[運営者の X アカウント（@antimeron）](https://x.com/antimeron) へご連絡ください。
 

@@ -1,5 +1,10 @@
 [
   {
+    "title": "キラルな粒状梁で弾性波の伝わる速さが逆転する仕組み",
+    "path": "/topic/2612/2026-12-21_chiral-granular-beam-wave-dispersion",
+    "detail": "2026年12月21日 ・ 材料科学"
+  },
+  {
     "title": "高エントロピー合金の原子配置は電子の散乱と二次電子放出をどこまで変えるか",
     "path": "/topic/2612/2026-12-20_disorder-electron-transport-high-entropy-alloys",
     "detail": "2026年12月20日 ・ 材料科学"
@@ -143,10 +148,5 @@
     "title": "BiMat-ML：積層2次元材料のマルチモーダル学習",
     "path": "/topic/2606/2026-06-03_BiMat-ML",
     "detail": "2026年6月3日 ・ 機械学習"
-  },
-  {
-    "title": "固相合成の速度論的選択性をAIで解く",
-    "path": "/topic/2606/2026-06-03_KaranNatMat_solid-state-synthesis",
-    "detail": "2026年6月3日 ・ 材料科学"
   }
 ]
