@@ -11,6 +11,8 @@ test('dynamic labels preserve values',()=>{
  assert.equal(en('表示中の1,081件をCSVで保存'),'Export 1,081 rows as CSV')
  assert.equal(en('Fe の第1近接に Si がある確率 19.767%'),'P(Si | Fe, shell 1) = 19.767%')
  assert.equal(en('1位'),'#1')
+ assert.equal(en('投稿日：2026-12-16'),'Submitted 2026-12-16')
+ assert.equal(en('2026年12月20日 8:15 集計（日本時間）'),'Updated Dec 20, 2026 at 8:15 JST')
  assert.equal(en('Notes | Bussei.jp では'),'On Bussei Notes,')
  for(const translation of Object.values(labels))assert.doesNotMatch(translation,/[ぁ-ヶ一-龯]/)
 })
