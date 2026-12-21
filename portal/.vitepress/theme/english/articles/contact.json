@@ -1,4 +1,4 @@
 {
-  "記事の訂正やツールの不具合については、[運営者の X アカウント（@antimeron）] へご連絡ください。": "To suggest a correction or report a problem with a tool, contact [@antimeron on X].",
-  "該当ページの URL と、訂正箇所や再現手順をお知らせください。公開の投稿には個人情報や未公開の研究データを記載しないでください。": "Include the page URL and the passage to correct or the steps to reproduce the problem. Keep personal information and unpublished research data out of public posts."
+  "記事の訂正やツールの不具合については、該当箇所や再現手順をお知らせください。": "For corrections, please identify the passage in question. For problems with a tool, describe how to reproduce the issue.",
+  "[X（@antimeron）] でもご連絡いただけます。公開の投稿には個人情報を記載しないでください。": "You can also contact [@antimeron on X]. Please keep personal information out of public posts."
 }

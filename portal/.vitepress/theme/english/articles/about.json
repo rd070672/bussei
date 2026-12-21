@@ -5,5 +5,5 @@
   "[Bussei Tools]　物性値を調べ、条件を変えて計算・可視化する。": "[] lets you look up physical properties, vary parameters and plot results.",
   "[Bussei Data &amp; AI]　公開データを比較し、組成と物性の関係を分析する。": "[] helps you compare public datasets and explore how composition affects material properties.",
   "各サイトの記事や計算画面に原論文・配布元を示しています。研究に利用する際は、原典の著者名、論文名またはデータセット名、版、DOI を記載し、計算結果には入力条件を添えてください。": "Each article or calculator links to the original paper or data provider. Cite the authors, title, version and DOI of the paper or dataset. For calculations, include the input parameters.",
-  "Xの [@antimeron] が匿名で運営しています。掲載内容については[お問い合わせ]からご連絡ください。各論文・図表・データの権利はそれぞれの権利者に帰属します。": "Bussei.jp is run under the pseudonym [@antimeron on X]. Please [get in touch] with questions or corrections. Rights to papers, figures and data remain with their respective owners."
+  "Xの [@antimeron] が運営しています。掲載内容については[お問い合わせ]からご連絡ください。各論文・図表・データの権利はそれぞれの権利者に帰属します。": "[@antimeron on X] runs Bussei.jp. Please [get in touch] with questions or corrections. Rights to papers, figures and data remain with their respective owners."
 }

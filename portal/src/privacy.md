@@ -10,6 +10,10 @@ Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサ�
 
 詳しくは [Google による情報の利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。対応ブラウザでは [Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を利用できます。
 
+## お問い合わせ
+
+お問い合わせフォームに入力された内容と任意の返信先は、Google Apps Script を通じて運営者にメールで送信されます。お問い合わせの調査と回答にのみ使用します。
+
 ## 関連サイト
 
 リンク先のサービスについては、それぞれの方針をご確認ください。

@@ -5,8 +5,10 @@ import {runInNewContext} from 'node:vm'
 
 function receiver(quota=5) {
   const mail=[]
+  const logs=[]
   const cache=new Map()
   const app={
+    console:{log:(...args)=>logs.push(args)},
     HtmlService:{createHtmlOutput:html=>({addMetaTag:()=>html})},
     Session:{getEffectiveUser:()=>({getEmail:()=>'owner@example.com'})},
     MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:message=>mail.push(message)},
@@ -14,8 +16,14 @@ function receiver(quota=5) {
     LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})}
   }
   runInNewContext(readFileSync(new URL('Contact.gs',import.meta.url),'utf8'),app)
-  return {mail,send:input=>app.doPost({parameter:{topic:'correction',message:'Test',...input}})}
+  return {mail,logs,check:app.checkContact,send:input=>app.doPost({parameter:{topic:'correction',message:'Test',...input}})}
 }
+test('editor permission check reveals only mailbox availability and remaining quota',()=>{
+  const {logs,mail,check}=receiver()
+  check()
+  assert.deepEqual(logs,[['宛先を取得できるか',true],['本日の送信可能数',5]])
+  assert.equal(mail.length,0)
+})
 test('private report goes only to the executing account',()=>{
   const {mail,send}=receiver()
   const response=send({lang:'en',message:'<private>',to:'bad@example.com',reply:'reader@example.com'})

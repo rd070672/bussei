@@ -38,3 +38,9 @@ function doPost(event) {
     lock.releaseLock()
   }
 }
+
+// Run only from the script editor. Do not log an address or send mail.
+function checkContact() {
+  console.log('宛先を取得できるか', !!Session.getEffectiveUser().getEmail())
+  console.log('本日の送信可能数', MailApp.getRemainingDailyQuota())
+}

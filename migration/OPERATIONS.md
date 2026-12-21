@@ -80,7 +80,11 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 
 ## 日英対訳用語集
 
-Review の「キーワード解説」に対応する英訳を `migration/english/labels.json` に登録し、`node migration/glossary.mjs` で用語と出典を各サイトに反映します。数式や「ここでは」を含むため冒頭の一文だけで説明できない用語は、同スクリプトの `definitions` に独立した定義を書きます。英語の定義は `portal/.vitepress/theme/glossary-en.json` に日本語の見出しをキーとして追加します。`node --test migration/english.test.mjs` で定義の欠落、語の重複、対訳の不一致を確認できます。
+5サイトのリポジトリを同じ親フォルダに置き、bussei で次の順に実行します。
+
+1. `node migration/glossary.mjs --check` で Review の「キーワード解説」と各サイトの辞書を照合します。この操作はファイルを書き換えません。要確認の語と記事のパス、未反映のファイルを表示します。
+2. `migration/english/labels.json` に英語の用語名、`portal/.vitepress/theme/glossary-en.json` に英語の定義を登録します。どちらも日本語の見出しをキーにします。同じ語が再登場したときは最新の記事に出典が移るため、日英の意味が一致するか確認してください。文脈に依存する説明や数式を含む定義は `migration/glossary.mjs` の `definitions` に独立した日本語の説明を書きます。
+3. `node migration/glossary.mjs` で各サイトに用語集と対訳辞書を反映し、`node --test migration/english.test.mjs` で重複や定義の欠落を確認します。
 
 ## ポータルの本文検索
 
