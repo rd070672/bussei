@@ -1,5 +1,10 @@
 [
   {
+    "title": "原子間のスピン軌道結合がバンドのトポロジーを変える条件",
+    "path": "/topic/2612/2026-12-22_intersite-spin-orbit-band-topology",
+    "detail": "2026-12-22 ・ 量子物性"
+  },
+  {
     "title": "極低温ジスプロシウムの複雑な共鳴からハロー分子を読み解く",
     "path": "/topic/2612/2026-12-21_dysprosium-halo-states-feshbach-resonances",
     "detail": "2026-12-21 ・ 計測"
@@ -143,10 +148,5 @@
     "title": "金電極上の分子膜で励起子はどう消えるか―励起子同士の消滅と界面への拡散",
     "path": "/topic/2612/2026-12-15_exciton-decay-at-organic-metal-interfaces",
     "detail": "2026-12-15 ・ 量子物性"
-  },
-  {
-    "title": "平衡データなしで磁化の揺らぎを再現できるか――くりこみ群で学ぶ格子場の生成",
-    "path": "/topic/2612/2026-12-14_generative-sampling-with-functional-renormalization",
-    "detail": "2026-12-14 ・ 統計物理"
   }
 ]
