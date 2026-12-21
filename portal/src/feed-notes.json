@@ -1,5 +1,115 @@
 [
   {
+    "title": "時間依存密度汎関数理論（TDDFT）と光応答",
+    "path": "/calc/dft-td",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "キュリー・ワイス則と平均場理論",
+    "path": "/calc/curie-weiss-law",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "電子論に基づく弾性定数の導出",
+    "path": "/calc/elastic-constant",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "ASE と JAX-MD による分子動力学計算",
+    "path": "/calc/md-ase-jax",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "キネティックモンテカルロ（KMC）法",
+    "path": "/calc/mc-kinetic",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "ブラケット記法の体系",
+    "path": "/calc/bra-ket",
+    "detail": "2026-12-21 ・ 理論・計算"
+  },
+  {
+    "title": "直積・アダマール積",
+    "path": "/data/product",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "スペクトル解析",
+    "path": "/data/spectral",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "AI for Science（AI4S）",
+    "path": "/data/info-ai4science",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "ベイズ最適化（BO）",
+    "path": "/data/bo",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "情報理論入門",
+    "path": "/data/basis-information-theory",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "線形代数とデータサイエンス",
+    "path": "/data/linear-algebra-data-science",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "半教師あり学習",
+    "path": "/data/semi-learning",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "確率モデル・ベイズ推論による次元削減",
+    "path": "/data/dr-probabilistic-bayse",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
+    "title": "シリコン（Si）",
+    "path": "/elem/14-si",
+    "detail": "2026-12-21 ・ 周期表"
+  },
+  {
+    "title": "低ノイズ・高感度な電圧測定技術",
+    "path": "/exp/low-noise",
+    "detail": "2026-12-21 ・ 実験"
+  },
+  {
+    "title": "ノイズの種類・原因・対策",
+    "path": "/exp/noise",
+    "detail": "2026-12-21 ・ 実験"
+  },
+  {
+    "title": "コヒーレント回折イメージング（CDI）",
+    "path": "/exp/sr-cdi",
+    "detail": "2026-12-21 ・ 実験"
+  },
+  {
+    "title": "計算科学のための大規模数値解法",
+    "path": "/other/lecture-large-scale-computing",
+    "detail": "2026-12-21 ・ 基礎・講義資料"
+  },
+  {
+    "title": "フェーズフィールド法の基礎と数値計算",
+    "path": "/other/lecture-phase-field",
+    "detail": "2026-12-21 ・ 基礎・講義資料"
+  },
+  {
+    "title": "Linux基礎体系",
+    "path": "/sys/linux",
+    "detail": "2026-12-21 ・ 情報基盤"
+  },
+  {
+    "title": "自由エネルギー原理と情報理論",
+    "path": "/data/free-energy-principle",
+    "detail": "2026-12-21 ・ データサイエンス"
+  },
+  {
     "title": "リン（P）",
     "path": "/elem/15-p",
     "detail": "2026-12-21 ・ 周期表"
@@ -38,115 +148,5 @@
     "title": "磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門",
     "path": "/exp/moke",
     "detail": "2026-12-18 ・ 実験"
-  },
-  {
-    "title": "表面洗浄のためのイオンミリング",
-    "path": "/exp/ion-milling-bl25su",
-    "detail": "2026-12-18 ・ 実験"
-  },
-  {
-    "title": "AIMDによるアモルファスシリコンの作製と構造評価",
-    "path": "/calc/aimd-amorphous",
-    "detail": "2026-12-18 ・ 理論・計算"
-  },
-  {
-    "title": "第一原理分子動力学（AIMD）の基礎",
-    "path": "/calc/aimd",
-    "detail": "2026-12-18 ・ 理論・計算"
-  },
-  {
-    "title": "アモルファスの短距離秩序と中距離秩序",
-    "path": "/calc/amorphous",
-    "detail": "2026-12-18 ・ 理論・計算"
-  },
-  {
-    "title": "WIEN2k の計算例",
-    "path": "/calc/wien2k",
-    "detail": "2026-12-18 ・ 理論・計算"
-  },
-  {
-    "title": "ブロッホの定理",
-    "path": "/calc/bloch",
-    "detail": "2026-12-18 ・ 理論・計算"
-  },
-  {
-    "title": "自由エネルギー原理と情報理論",
-    "path": "/data/free-energy-principle",
-    "detail": "2026-12-18 ・ データサイエンス"
-  },
-  {
-    "title": "高周波計測の基礎と測定系の設計",
-    "path": "/exp/softmag-rf-phys",
-    "detail": "2026-12-18 ・ 実験"
-  },
-  {
-    "title": "良いコードを書くために",
-    "path": "/sys/good-code",
-    "detail": "2026-12-18 ・ 情報基盤"
-  },
-  {
-    "title": "Pythonのfor文を速くする",
-    "path": "/sys/python-for",
-    "detail": "2026-12-18 ・ 情報基盤"
-  },
-  {
-    "title": "マテリアルズ・インフォマティクスの最前線",
-    "path": "/data/materials-informatics-frontiers",
-    "detail": "2026-12-17 ・ データサイエンス"
-  },
-  {
-    "title": "マテリアルズ・インフォマティクスの基礎",
-    "path": "/data/materials-informatics",
-    "detail": "2026-12-17 ・ データサイエンス"
-  },
-  {
-    "title": "東北大学のスーパーコンピュータ MASAMUNE-弐の使い方",
-    "path": "/sys/masamune",
-    "detail": "2026-12-17 ・ 情報基盤"
-  },
-  {
-    "title": "大強度陽子加速器施設J-PARC",
-    "path": "/exp/j-parc",
-    "detail": "2026-12-16 ・ 実験"
-  },
-  {
-    "title": "2026年　不斉有機合成における非線形効果と自己触媒作用の発見",
-    "path": "/other/nobel2026-chem",
-    "detail": "2026-12-16 ・ ノーベル賞"
-  },
-  {
-    "title": "2026年　高エネルギーニュートリノの発見",
-    "path": "/other/nobel2026-phys",
-    "detail": "2026-12-16 ・ ノーベル賞"
-  },
-  {
-    "title": "磁気トルク測定による磁気異方性定数の決定",
-    "path": "/exp/magnetic-torque",
-    "detail": "2026-12-14 ・ 実験"
-  },
-  {
-    "title": "機械学習ポテンシャルの数理と汎用モデル",
-    "path": "/data/ml-potential-basis",
-    "detail": "2026-12-14 ・ データサイエンス"
-  },
-  {
-    "title": "破壊力学",
-    "path": "/data/fracture-mechanics",
-    "detail": "2026-12-14 ・ 理論・計算"
-  },
-  {
-    "title": "カルマンフィルター",
-    "path": "/data/kalman-filter",
-    "detail": "2026-12-14 ・ データサイエンス"
-  },
-  {
-    "title": "解析学",
-    "path": "/data/analysis",
-    "detail": "2026-06-02 ・ データサイエンス"
-  },
-  {
-    "title": "Neural Entropyによる深層学習モデル評価",
-    "path": "/data/neural-entropy",
-    "detail": "2026-03-03 ・ データサイエンス"
   }
 ]

@@ -1,152 +1,152 @@
 [
   {
+    "title": "静電極で電子の位相空間を描く――量子ホール転移を一電子から検証する",
+    "path": "/topic/2612/2026-12-21_quantum-phase-space-lithography",
+    "detail": "2026-12-21 ・ 量子物性"
+  },
+  {
+    "title": "単一電子の交換磁場は電荷が揺らぐとどう変わるか",
+    "path": "/topic/2612/2026-12-21_exchange-field-and-charge-fluctuations",
+    "detail": "2026-12-21 ・ 磁性"
+  },
+  {
+    "title": "単電子を強磁場へ運ぶと量子数を保ったまま位置の揺らぎが縮む",
+    "path": "/topic/2612/2026-12-21_single-electron-squeezing-and-upconversion",
+    "detail": "2026-12-21 ・ 量子物性"
+  },
+  {
     "title": "キラルな粒状梁で弾性波の伝わる速さが逆転する仕組み",
     "path": "/topic/2612/2026-12-21_chiral-granular-beam-wave-dispersion",
-    "detail": "2026年12月21日 ・ 材料科学"
+    "detail": "2026-12-21 ・ 材料科学"
   },
   {
     "title": "高エントロピー合金の原子配置は電子の散乱と二次電子放出をどこまで変えるか",
     "path": "/topic/2612/2026-12-20_disorder-electron-transport-high-entropy-alloys",
-    "detail": "2026年12月20日 ・ 材料科学"
+    "detail": "2026-12-20 ・ 材料科学"
   },
   {
     "title": "一次元フェルミ気体の強結合を対の揺らぎでどこまで記述できるか",
     "path": "/topic/2612/2026-12-20_gaussian-pair-fluctuations-fermi-gas",
-    "detail": "2026年12月20日 ・ 統計物理"
+    "detail": "2026-12-20 ・ 統計物理"
   },
   {
     "title": "ベンゼンは原子一層の表面をどう移動するか――ほぼ同じ活性化エネルギーの背後にある跳躍経路の違い",
     "path": "/topic/2612/2026-12-20_benzene-diffusion-on-supported-monolayers",
-    "detail": "2026年12月20日 ・ 熱・輸送"
+    "detail": "2026-12-20 ・ 熱・輸送"
   },
   {
     "title": "金属Ce₂Zn₁₇の隠れた反強磁性と蜂の巣格子に残る量子揺らぎの環",
     "path": "/topic/2612/2026-12-20_hidden-order-honeycomb-lifshitz-magnet",
-    "detail": "2026年12月20日 ・ 磁性"
+    "detail": "2026-12-20 ・ 磁性"
   },
   {
     "title": "鉄硫黄クラスターの電子状態計算を変えるスピン射影と軌道最適化",
     "path": "/topic/2612/2026-12-19_spin-projected-orbital-optimized-configuration-interaction",
-    "detail": "2026年12月19日 ・ 量子物性"
+    "detail": "2026-12-19 ・ 量子物性"
   },
   {
     "title": "析出物の界面はなぜ特定の向きを選ぶのか",
     "path": "/topic/2612/2026-12-19_precipitate-interface-orientation-selection",
-    "detail": "2026年12月19日 ・ 材料科学"
+    "detail": "2026-12-19 ・ 材料科学"
   },
   {
     "title": "スピンを傾けずにマグノンを閉じ込める実空間の量子幾何",
     "path": "/topic/2612/2026-12-19_magnon-trapping-real-space-quantum-geometry",
-    "detail": "2026年12月19日 ・ 磁性"
+    "detail": "2026-12-19 ・ 磁性"
   },
   {
-    "title": "ソフトガラスの塑性なだれを時系列から読み解く　予測できる確率方程式は一つに決まるか",
+    "title": "ソフトガラスの塑性なだれを時系列から読み解く――予測できる確率方程式は一つに決まるか",
     "path": "/topic/2612/2026-12-19_soft-glass-stochastic-equation-recovery",
-    "detail": "2026年12月19日 ・ 統計物理"
+    "detail": "2026-12-19 ・ 統計物理"
   },
   {
     "title": "柔らかい障害物が生む平均流と異常拡散",
     "path": "/topic/2612/2026-12-19_active-particle-transport-through-soft-obstacles",
-    "detail": "2026年12月19日 ・ 熱・輸送"
+    "detail": "2026-12-19 ・ 熱・輸送"
   },
   {
     "title": "水素で覆われたタングステンでは水素原子はどこで跳ね返るか",
     "path": "/topic/2612/2026-12-18_hydrogen-scattering-from-tungsten-surfaces",
-    "detail": "2026年12月18日 ・ 計測"
+    "detail": "2026-12-18 ・ 計測"
   },
   {
     "title": "まれに長く続く外力がつくる定常分布のピーク・端・裾",
     "path": "/topic/2612/2026-12-18_heavy-tailed-forcing-shapes-stationary-distributions",
-    "detail": "2026年12月18日 ・ 統計物理"
+    "detail": "2026-12-18 ・ 統計物理"
   },
   {
     "title": "スピンアイスの緩和のばらつきから磁気単極子を読む",
     "path": "/topic/2612/2026-12-18_spin-ice-monopole-fluctuation-spectroscopy",
-    "detail": "2026年12月18日 ・ 磁性"
+    "detail": "2026-12-18 ・ 磁性"
   },
   {
-    "title": "粒子を減らしても縮まない渦格子　高速回転する分子凝縮体の自己束縛",
+    "title": "粒子を減らしても縮まない渦格子――高速回転する分子凝縮体の自己束縛",
     "path": "/topic/2612/2026-12-18_self-bound-rotating-molecular-condensates",
-    "detail": "2026年12月18日 ・ 量子物性"
+    "detail": "2026-12-18 ・ 量子物性"
   },
   {
     "title": "力の予測を改善しても結晶構造がずれるのはなぜか",
     "path": "/topic/2612/2026-12-18_force-errors-and-crystal-relaxation",
-    "detail": "2026年12月18日 ・ 材料科学"
+    "detail": "2026-12-18 ・ 材料科学"
   },
   {
     "title": "温度応答から熱の通り道は何段まで分かるか",
     "path": "/topic/2612/2026-12-17_identifying-layers-in-thermal-networks",
-    "detail": "2026年12月17日 ・ 熱・輸送"
+    "detail": "2026-12-17 ・ 熱・輸送"
   },
   {
-    "title": "MatterGen2は高誘電率材料をどこまで設計できたか　260の候補と79の結晶構造型",
+    "title": "MatterGen2は高誘電率材料をどこまで設計できたか――260の候補と79の結晶構造型",
     "path": "/topic/2612/2026-12-17_mattergen2-high-k-dielectrics",
-    "detail": "2026年12月17日 ・ 材料科学"
+    "detail": "2026-12-17 ・ 材料科学"
   },
   {
     "title": "単層ヨウ化ニッケルの磁区を選ぶテラヘルツ格子振動",
     "path": "/topic/2612/2026-12-17_resonant-phonons-select-spiral-domains",
-    "detail": "2026年12月17日 ・ 熱・輸送"
+    "detail": "2026-12-17 ・ 熱・輸送"
   },
   {
     "title": "炭素ナノチューブ569種で調べる巻き方と電気の流れ",
     "path": "/topic/2612/2026-12-17_carbon-nanotube-chirality-and-transport",
-    "detail": "2026年12月17日 ・ 熱・輸送"
+    "detail": "2026-12-17 ・ 熱・輸送"
   },
   {
     "title": "二次元p波磁性体のZak位相と同じ向きに進む逆スピン端状態",
     "path": "/topic/2612/2026-12-17_zak-topology-in-p-wave-magnets",
-    "detail": "2026年12月17日 ・ 磁性"
+    "detail": "2026-12-17 ・ 磁性"
   },
   {
-    "title": "五角形を積む順序が光電流を変える　極性を持たないリン化ホウ素の結晶対称性",
+    "title": "五角形を積む順序が光電流を変える――極性を持たないリン化ホウ素の結晶対称性",
     "path": "/topic/2612/2026-12-16_chiral-boron-phosphide-nonlinear-optics",
-    "detail": "2026年12月16日 ・ 材料科学"
+    "detail": "2026-12-16 ・ 材料科学"
   },
   {
     "title": "交替磁性の多極子は引力模型でどのような電荷秩序と対秩序になるか",
     "path": "/topic/2612/2026-12-16_altermagnetic-multipoles-charge-and-pairing",
-    "detail": "2026年12月16日 ・ 磁性"
+    "detail": "2026-12-16 ・ 磁性"
   },
   {
     "title": "結晶生成モデルは未知の原子配列をどれだけ見つけられるか",
     "path": "/topic/2612/2026-12-16_benchmarking-new-crystal-prototype-discovery",
-    "detail": "2026年12月16日 ・ 機械学習"
+    "detail": "2026-12-16 ・ 機械学習"
   },
   {
     "title": "平坦バンド超伝導体のギャップ内光吸収を生む位相振動",
     "path": "/topic/2612/2026-12-16_flat-band-superconductors-subgap-phase-absorption",
-    "detail": "2026年12月16日 ・ 超伝導"
+    "detail": "2026-12-16 ・ 超伝導"
   },
   {
     "title": "金電極上の分子膜で励起子はどう消えるか―励起子同士の消滅と界面への拡散",
     "path": "/topic/2612/2026-12-15_exciton-decay-at-organic-metal-interfaces",
-    "detail": "2026年12月15日 ・ 量子物性"
+    "detail": "2026-12-15 ・ 量子物性"
   },
   {
-    "title": "平衡データなしで磁化の揺らぎを再現できるか　くりこみ群で学ぶ格子場の生成",
+    "title": "平衡データなしで磁化の揺らぎを再現できるか――くりこみ群で学ぶ格子場の生成",
     "path": "/topic/2612/2026-12-14_generative-sampling-with-functional-renormalization",
-    "detail": "2026年12月14日 ・ 統計物理"
+    "detail": "2026-12-14 ・ 統計物理"
   },
   {
     "title": "軽水素を吸蔵したNi–Cu多層膜の異常発熱をどう読むか",
     "path": "/topic/2612/2026-12-14_NiCu-hydrogen-excess-heat",
-    "detail": "2026年12月14日 ・ 材料科学"
-  },
-  {
-    "title": "機械学習原子間ポテンシャル（MLIP）の基盤モデルに残る6つの課題",
-    "path": "/topic/2606/2026-06-09_MLIP-foundation-models-open-questions",
-    "detail": "2026年6月9日 ・ 機械学習"
-  },
-  {
-    "title": "BiMat-ML：積層2次元材料のマルチモーダル学習",
-    "path": "/topic/2606/2026-06-03_BiMat-ML",
-    "detail": "2026年6月3日 ・ 機械学習"
-  },
-  {
-    "title": "固相合成の速度論的選択性をAIで解く",
-    "path": "/topic/2606/2026-06-03_KaranNatMat_solid-state-synthesis",
-    "detail": "2026年6月3日 ・ 材料科学"
+    "detail": "2026-12-14 ・ 材料科学"
   }
 ]
