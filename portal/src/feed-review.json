@@ -1,5 +1,10 @@
 [
   {
+    "title": "極低温ジスプロシウムの複雑な共鳴からハロー分子を読み解く",
+    "path": "/topic/2612/2026-12-21_dysprosium-halo-states-feshbach-resonances",
+    "detail": "2026-12-21 ・ 計測"
+  },
+  {
     "title": "静電極で電子の位相空間を描く――量子ホール転移を一電子から検証する",
     "path": "/topic/2612/2026-12-21_quantum-phase-space-lithography",
     "detail": "2026-12-21 ・ 量子物性"
@@ -143,10 +148,5 @@
     "title": "平衡データなしで磁化の揺らぎを再現できるか――くりこみ群で学ぶ格子場の生成",
     "path": "/topic/2612/2026-12-14_generative-sampling-with-functional-renormalization",
     "detail": "2026-12-14 ・ 統計物理"
-  },
-  {
-    "title": "軽水素を吸蔵したNi–Cu多層膜の異常発熱をどう読むか",
-    "path": "/topic/2612/2026-12-14_NiCu-hydrogen-excess-heat",
-    "detail": "2026-12-14 ・ 材料科学"
   }
 ]
