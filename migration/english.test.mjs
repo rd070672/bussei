@@ -57,7 +57,7 @@ test('partial release updates just the selected article and the index',t=>{
  assert.deepEqual(JSON.parse(read('en/search.json')).map(row=>row[1]),['new','new','old'])
 })
 
-import {editBlocks,localizeDiagram,checkEnglish} from '../portal/.vitepress/theme/english/build.mjs'
+import {editBlocks,localizeDiagram,localizeMathLabels,checkEnglish} from '../portal/.vitepress/theme/english/build.mjs'
 test('paragraph editing keeps equations, code and actual link destinations',()=>{
  const eq='<mjx-container><svg>1</svg></mjx-container>'
  const input='<li><p>式'+eq+'は<a href="/a">資料</a>の<code>m</code>。</p></li>'
@@ -89,4 +89,46 @@ test('keep citation numbers with translated links next to math',()=>{
  const input='<p>値は'+eq+'。<a href="/data">表</a>'+ref+'</p>'
  const html=editBlocks(input,{'値は$。[表]':'The value is $. See [Table 1].'})
  assert.ok(html.includes('The value is '+eq+'. See <a href="/data">Table 1</a>'+ref+'.'))
+})
+
+test('nested lists keep their hierarchy and translate every leaf exactly once',()=>{
+ const eq='<mjx-container>x</mjx-container>'
+ const input='<li>補足<ul><li>式'+eq+'</li><li><p>確認</p></li></ul></li><li>次</li>'
+ const edits={'式$':'Equation $','確認':'Check','次':'Next'}
+ const blocks=[],matched=new Set()
+ assert.equal(editBlocks(input,edits,blocks,matched),
+   '<li>補足<ul><li data-en-block="0">Equation '+eq+'</li><li><p data-en-block="1">Check</p></li></ul></li><li data-en-block="2">Next</li>')
+ assert.deepEqual([...matched],Object.keys(edits))
+ assert.deepEqual(blocks,['式<i data-equation></i>','確認','次'])
+})
+test('an English citation can be copyedited without changing the source URL',()=>{
+ const html='<li>Paper doi:10.1234/x<br><a href="/paper">Link</a></li>'
+ const edits={'Paper doi:10.1234/x<br>[Link]':'[Paper]. DOI: 10.1234/x.'}
+ assert.equal(editBlocks(html,edits),'<li data-en-block="0"><a href="/paper">Paper</a>. DOI: 10.1234/x.</li>')
+})
+test('MathJax labels are translated as phrases in SVG and assistive MathML',()=>{
+ const group='<g data-mml-node="mtext"><text>複</text><text>雑</text><text>さ</text></g>'
+ const input='<mjx-container><svg><path d="M1 2"/>'+group+'</svg><math><mi>q</mi><mtext>複雑さ</mtext></math></mjx-container>'
+ const localized=localizeMathLabels(input,makeEnglish({'複雑さ':'Complexity'}))
+ assert.match(localized,/<path d="M1 2"\/>/)
+ assert.match(localized,/x="1500" text-anchor="middle"[^>]*>Complexity<\/text>/)
+ assert.ok(localized.includes('<mi>q</mi><mtext>Complexity</mtext>'))
+ assert.equal(localizeMathLabels(localized,()=>{throw Error('unexpected retranslation')}),localized)
+ assert.equal(localizeMathLabels(input,x=>x),input)
+})
+
+test('glossary entries have source articles and definitions in both languages',()=>{
+ const terms=JSON.parse(fs.readFileSync(new URL('./english/glossary.json',import.meta.url)))
+ const notes=JSON.parse(fs.readFileSync(new URL('../portal/.vitepress/theme/glossary-en.json',import.meta.url)))
+ const words=new Set(terms.map(([word])=>word))
+ assert.equal(words.size,terms.length)
+ assert.deepEqual(new Set(Object.keys(notes)),words)
+ for(const [word,name,definition,slug] of terms){
+  assert.equal(labels[word],name)
+  assert.match(definition,/[ぁ-ヶ一-龯]/)
+  assert.match(slug,/^(topic|focus)\//)
+  assert.match(notes[word],/[a-z]/i)
+  assert.doesNotMatch(notes[word],/[ぁ-ヶ一-龯]/)
+ }
+ assert.equal(makeEnglish(labels)('日英対訳用語集'),'Glossary: Japanese–English')
 })

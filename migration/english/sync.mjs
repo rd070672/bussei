@@ -58,14 +58,14 @@ for(const name of ['review','notes']){
    run(process.execPath,['.vitepress/digest.mjs'],{cwd:root})
  }
  const feed=JSON.parse(fs.readFileSync(path.join(root,'src/public/digest.json'),'utf8'))
- let urls=feed.slice(0,10).map(r=>r.path)
+ let urls=feed.slice(0,30).map(r=>r.path)
  if(!requested.length||!selected.includes(name)){
     const saved=JSON.parse(fs.readFileSync(path.join(root,'.vitepress/theme/english/articles.mjs'),'utf8').slice('export default '.length))
     urls=saved['https://'+name+'.bussei.jp']
  }
  if(args.includes('--list')&&selected.includes(name)){
    console.log('\n'+name)
-   for(const {title,path} of feed.slice(0,10))console.log('  ./en '+name+' --article '+path+'   '+title)
+   for(const {title,path} of feed.slice(0,30))console.log('  ./en '+name+' --article '+path+'   '+title)
  }
  if(requested.length){
    // Preserve existing choices on other sites. Only the requested titles enter this batch.
@@ -73,7 +73,7 @@ for(const name of ['review','notes']){
    const host='https://'+name+'.bussei.jp'
    const previous=installed[host]
    if(name===sites[0]){
-     for(const route of requested)if(!urls.includes(route))throw Error('新着10件にない記事です: '+route+'\n'+urls.join('\n'))
+     for(const route of requested)if(!urls.includes(route))throw Error('新着30件にない記事です: '+route+'\n'+urls.join('\n'))
      // Publishing a new English article is an editorial decision. Never
      // rotate out a reviewed article as a side effect of refreshing UI text.
      for(const route of requested){

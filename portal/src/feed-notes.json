@@ -1,5 +1,10 @@
 [
   {
+    "title": "リン（P）",
+    "path": "/elem/15-p",
+    "detail": "2026-12-21 ・ 周期表"
+  },
+  {
     "title": "GA4とGTMによるアクセス解析",
     "path": "/sys/access-analysis",
     "detail": "2026-12-19 ・ 情報基盤"
@@ -68,11 +73,6 @@
     "title": "自由エネルギー原理と情報理論",
     "path": "/data/free-energy-principle",
     "detail": "2026-12-18 ・ データサイエンス"
-  },
-  {
-    "title": "15-P",
-    "path": "/elem/15-p",
-    "detail": "2026-12-18 ・ 周期表"
   },
   {
     "title": "高周波計測の基礎と測定系の設計",

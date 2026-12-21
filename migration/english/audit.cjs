@@ -42,7 +42,7 @@ for(const site of process.argv.slice(2)){
    if(ja.test(document.title))res.attributes.add(document.title)
    while(walk.nextNode()){
     const n=walk.currentNode,el=n.parentElement
-    if(!el||el.closest('script,style,template,.word-index dl[lang=ja],.paper-index a[lang=ja],.paper-index div[lang=ja]')||!ja.test(n.nodeValue))continue
+    if(!el||el.closest('script,style,template,.word-index [lang=ja],.paper-index a[lang=ja],.paper-index div[lang=ja]')||!ja.test(n.nodeValue))continue
     res[el.closest('code,pre')?'code':(el.getClientRects().length||el.closest('select'))?'visible':'hidden'].add(n.nodeValue.trim())
    }
    for(const el of document.querySelectorAll('[aria-label],[title],[placeholder],[alt],meta[content]')){
