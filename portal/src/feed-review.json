@@ -1,5 +1,10 @@
 [
   {
+    "title": "必ず元に戻る古典多体系のカオスを周期軌道から読み解く",
+    "path": "/topic/2612/2026-12-22_spectral-chaos-classical-permutation-circuits",
+    "detail": "2026-12-22 ・ 量子物性"
+  },
+  {
     "title": "原子間のスピン軌道結合がバンドのトポロジーを変える条件",
     "path": "/topic/2612/2026-12-22_intersite-spin-orbit-band-topology",
     "detail": "2026-12-22 ・ 量子物性"
@@ -143,10 +148,5 @@
     "title": "平坦バンド超伝導体のギャップ内光吸収を生む位相振動",
     "path": "/topic/2612/2026-12-16_flat-band-superconductors-subgap-phase-absorption",
     "detail": "2026-12-16 ・ 超伝導"
-  },
-  {
-    "title": "金電極上の分子膜で励起子はどう消えるか―励起子同士の消滅と界面への拡散",
-    "path": "/topic/2612/2026-12-15_exciton-decay-at-organic-metal-interfaces",
-    "detail": "2026-12-15 ・ 量子物性"
   }
 ]
