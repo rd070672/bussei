@@ -1,5 +1,80 @@
 [
   {
+    "title": "AIMDによるアモルファスシリコンの作製と構造評価",
+    "path": "/calc/aimd-amorphous",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "第一原理分子動力学（AIMD）の基礎",
+    "path": "/calc/aimd",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "アモルファスの短距離秩序と中距離秩序",
+    "path": "/calc/amorphous",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "WIEN2k の計算例",
+    "path": "/calc/wien2k",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "ブロッホの定理",
+    "path": "/calc/bloch",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "平衡状態図の読み方",
+    "path": "/calc/phase-diagram",
+    "detail": "2026-12-22 ・ 理論・計算"
+  },
+  {
+    "title": "自由エネルギー原理と情報理論",
+    "path": "/data/free-energy-principle",
+    "detail": "2026-12-22 ・ データサイエンス"
+  },
+  {
+    "title": "リン（P）",
+    "path": "/elem/15-p",
+    "detail": "2026-12-22 ・ 周期表"
+  },
+  {
+    "title": "磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門",
+    "path": "/exp/moke",
+    "detail": "2026-12-22 ・ 実験"
+  },
+  {
+    "title": "リートベルト解析",
+    "path": "/exp/xrd-rietveld",
+    "detail": "2026-12-22 ・ 実験"
+  },
+  {
+    "title": "GA4とGTMによるアクセス解析",
+    "path": "/sys/access-analysis",
+    "detail": "2026-12-22 ・ 情報基盤"
+  },
+  {
+    "title": "AdSenseとAmazonアソシエイトの導入",
+    "path": "/sys/github-pages-ads",
+    "detail": "2026-12-22 ・ 情報基盤"
+  },
+  {
+    "title": "独自ドメインの取得とDNS設定",
+    "path": "/sys/website-domain",
+    "detail": "2026-12-22 ・ 情報基盤"
+  },
+  {
+    "title": "VitePressで研究室Wikiを構築",
+    "path": "/sys/website-wiki",
+    "detail": "2026-12-22 ・ 情報基盤"
+  },
+  {
+    "title": "GitHub Pagesで研究室サイトを開設",
+    "path": "/sys/website",
+    "detail": "2026-12-22 ・ 情報基盤"
+  },
+  {
     "title": "時間依存密度汎関数理論（TDDFT）と光応答",
     "path": "/calc/dft-td",
     "detail": "2026-12-21 ・ 理論・計算"
@@ -73,80 +148,5 @@
     "title": "シリコン（Si）",
     "path": "/elem/14-si",
     "detail": "2026-12-21 ・ 周期表"
-  },
-  {
-    "title": "低ノイズ・高感度な電圧測定技術",
-    "path": "/exp/low-noise",
-    "detail": "2026-12-21 ・ 実験"
-  },
-  {
-    "title": "ノイズの種類・原因・対策",
-    "path": "/exp/noise",
-    "detail": "2026-12-21 ・ 実験"
-  },
-  {
-    "title": "コヒーレント回折イメージング（CDI）",
-    "path": "/exp/sr-cdi",
-    "detail": "2026-12-21 ・ 実験"
-  },
-  {
-    "title": "計算科学のための大規模数値解法",
-    "path": "/other/lecture-large-scale-computing",
-    "detail": "2026-12-21 ・ 基礎・講義資料"
-  },
-  {
-    "title": "フェーズフィールド法の基礎と数値計算",
-    "path": "/other/lecture-phase-field",
-    "detail": "2026-12-21 ・ 基礎・講義資料"
-  },
-  {
-    "title": "Linux基礎体系",
-    "path": "/sys/linux",
-    "detail": "2026-12-21 ・ 情報基盤"
-  },
-  {
-    "title": "自由エネルギー原理と情報理論",
-    "path": "/data/free-energy-principle",
-    "detail": "2026-12-21 ・ データサイエンス"
-  },
-  {
-    "title": "リン（P）",
-    "path": "/elem/15-p",
-    "detail": "2026-12-21 ・ 周期表"
-  },
-  {
-    "title": "GA4とGTMによるアクセス解析",
-    "path": "/sys/access-analysis",
-    "detail": "2026-12-19 ・ 情報基盤"
-  },
-  {
-    "title": "独自ドメインの取得とDNS設定",
-    "path": "/sys/website-domain",
-    "detail": "2026-12-19 ・ 情報基盤"
-  },
-  {
-    "title": "VitePressで研究室Wikiを構築",
-    "path": "/sys/website-wiki",
-    "detail": "2026-12-19 ・ 情報基盤"
-  },
-  {
-    "title": "GitHub Pagesで研究室サイトを開設",
-    "path": "/sys/website",
-    "detail": "2026-12-19 ・ 情報基盤"
-  },
-  {
-    "title": "平衡状態図の読み方",
-    "path": "/calc/phase-diagram",
-    "detail": "2026-12-19 ・ 理論・計算"
-  },
-  {
-    "title": "AdSenseとAmazonアソシエイトの導入",
-    "path": "/sys/github-pages-ads",
-    "detail": "2026-12-18 ・ 情報基盤"
-  },
-  {
-    "title": "磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門",
-    "path": "/exp/moke",
-    "detail": "2026-12-18 ・ 実験"
   }
 ]
