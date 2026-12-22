@@ -120,7 +120,7 @@ function englishHTML(html,translate,originals,url,canonical,glossary) {
      if(link===a.href&&/^(?:\/|https:\/\/)/.test(link)&&!hasEnglish(new URL(link,canonical)))s=s.replace('<a ','<a data-japanese="true" ')
      if(link!==a.href)s=s.replace('href="'+a.href+'"','href="'+link+'"')
    }
-   if(tag==='a'&&a.hreflang==='en')s=s.replace('href="'+a.href+'"','href="'+url+'"').replace('hreflang="en"','hreflang="ja"').replace('aria-label="English"','aria-label="日本語"')
+   if(tag==='a'&&a.hreflang==='en')s=s.replace('href="'+a.href+'"','href="'+url+'"').replace('hreflang="en"','hreflang="ja"').replace('aria-label="English"','aria-label="Japanese"')
    if(tag==='meta'&&a.property==='og:url')s=s.replace('content="'+a.content+'"','content="'+canonical+'"')
    if(tag==='link'&&a.rel==='canonical')s=s.replace('href="'+a.href+'"','href="'+canonical+'"')
    for(const k of attributes){
@@ -193,7 +193,8 @@ export function withEnglish(config){
  const prefix='export default '
  const memory=fs.existsSync(cache)?JSON.parse(read(cache).slice(prefix.length)):{}
  const active=new Set(),missing=new Set(),ui=new Set()
- const dict=Object.assign(Object.create(null),memory,glossary)
+ const catalogTitles=JSON.parse(read(path.join(dir,'catalog-titles.json')))
+ const dict=Object.assign(Object.create(null),memory,glossary,catalogTitles)
  const track=k=>{if(!Object.hasOwn(glossary,k))active.add(k)}
 
  const sync=process.env.BUSSEI_EN_PY
@@ -237,6 +238,23 @@ export function withEnglish(config){
    let out=englishHTML(localizeMathLabels(edited,translate),translate,originals,url,canonical,glossary)
      .replace(/([a-zA-Z.,])(<a\b[^>]*>[a-zA-Z])/g,'$1 $2')
      .replace(/([a-zA-Z]<\/a>)([a-zA-Z])/g,'$1 $2')
+   // These interactive controls are marked translate=no. Render English
+   // before hydration as well, including pages viewed without JavaScript.
+   if(url==='/')out=out.replace('4サイト横断検索</label>','Search all four sites</label>')
+     .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and text, e.g. XAFS"')
+   if(url==='/glossary'){
+     const terms=JSON.parse(read(path.join(dir,'glossary.json')))
+     const definitions=JSON.parse(read(path.join(dir,'../glossary-en.json')))
+     const rows=terms.sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([key,en,,article])=>{
+       const definition=definitions[key]
+       if(!definition||japanese.test(en+definition))throw Error('Check English glossary entry '+key)
+       const href='https://review.bussei.jp/'+article
+       const link=localizeLink(href)
+       return '<div><dt>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span><a href="'+esc(link)+'">Read the review'+(href===link?' (JP)':'')+' →</a></dd></div>'
+     })
+     out=out.replace(/<section class="word-index" translate="no">.*?<\/section>/s,()=>
+       '<section class="word-index" translate="no"><input type="search" value="" placeholder="Find a term in English or Japanese" aria-label="Search terms"><label><input type="checkbox"> Show Japanese terms</label><p role="status">'+terms.length+' terms</p><dl><!--[-->'+rows.join('')+'<!--]--></dl></section>')
+   }
    const title=translate(ctx.pageData.title||ctx.pageData.frontmatter?.title||ctx.page)
    const description=translate(ctx.pageData.description||ctx.pageData.frontmatter?.description||config.description||'')
    if(pending&&sync){
@@ -321,6 +339,15 @@ export function withEnglish(config){
    }else if(missing.size)console.warn('English updates pending: '+missing.size+' segments. Run ./en.')
    const dest=site.outDir
    for(const [name,svg] of diagrams)write(path.join(dest,'en/assets',name),localizeDiagram(svg,translateSVG))
+   // A translated search label does not imply an English edition exists.
+   const searchTitles=JSON.parse(read('src/public/search-index.json'))
+   const titleFor=makeEnglish(dict)
+   for(const rows of Object.values(searchTitles))for(const row of rows){
+     const label=catalogTitles[row[1]]||row[2]||titleFor(row[1])
+     if(japanese.test(label))missing.add(row[1])
+     row.push(japanese.test(label)?'Article in Japanese':label)
+   }
+   write(path.join(dest,'en/search-index.json'),json(searchTitles))
    const globalEntries={...glossary}
    for(const k of ui)if(dict[k])globalEntries[k]=dict[k]
    const runtime=read(path.join(dir,'words.mjs')).split('// exports')[0]+'\nconfigureArticles('+json(lists)+','+json(origin)+');\n'+read(path.join(dir,'browser.js'))

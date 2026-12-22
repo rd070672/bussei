@@ -242,4 +242,12 @@ header button:hover {color:var(--ink)}
 }
 .directory .landing p{white-space:normal;text-align:center;text-wrap:balance;word-break:keep-all;max-width:100%}
 .directory .landing{justify-content:flex-start}
+.portal .digest .headline,.portal .digest .field,.portal .instruments .meta{
+  white-space:normal;overflow:visible;overflow-wrap:anywhere;display:block;
+  -webkit-line-clamp:unset;text-wrap:pretty
+}
+.portal .digest .meta{flex-wrap:wrap;row-gap:2px}
+.portal .digest .entry{min-width:0}
+:global(html[lang=en] .portal .digest .headline){font-size:clamp(15px,1.2vw,17px);line-height:1.45;letter-spacing:normal}
+@media(max-width:420px){.portal header{flex-wrap:wrap;column-gap:10px;row-gap:4px}}
 </style>

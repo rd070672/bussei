@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, onMounted, watch } from 'vue'
-const en = ref(false)
+const en = ref(typeof document!=='undefined'&&document.documentElement.lang==='en')
 const query = ref('')
 const rows = ref(null)
 const failed = ref(false)
@@ -13,7 +13,7 @@ async function load() {
   if (rows.value || loading) return
   failed.value = false
   try {
-    loading = fetch('/search-index.json')
+    loading = fetch(en.value?'/en/search-index.json':'/search-index.json')
     const response = await loading
     if (!response.ok) throw Error('index')
     rows.value = await response.json()
@@ -24,9 +24,9 @@ const titles = computed(() => {
   const words = normalize(query.value.trim()).split(/\s+/)
   if (!words[0]) return []
   return Object.entries(rows.value || {}).flatMap(([host, pages]) =>
-    pages.flatMap(([path, ja, english]) => {
-      const title = en.value && english ? english : ja
-      const text = normalize([sites[host], ja, english, path].join(' '))
+    pages.flatMap(([path, ja, english, label]) => {
+      const title = en.value ? label || english || 'Article in Japanese' : ja
+      const text = normalize([sites[host], ja, english, label, path].join(' '))
       if (!words.every(w => text.includes(w))) return []
       const url = 'https://' + host + '.bussei.jp' + (en.value && english ? '/en' : '') + path
       return [{title,url,site:sites[host],jp:en.value && !english,rank:words.every(w=>normalize(title).includes(w))?0:1}]
@@ -51,7 +51,10 @@ watch([query,limit],([value],_,cleanup)=>{
       hits.value=docs.flatMap(({meta,excerpt})=>{
         if(!Object.hasOwn(sites,meta.host)||!/^\/[\w./-]+$/.test(meta.path))return []
         const url='https://'+meta.host+'.bussei.jp'+(en.value?'/en':'')+meta.path
-        return [{url,site:sites[meta.host],title:meta.title,excerpt:excerpt.replace(/<[^>]+>/g,'')}]
+        if(en.value&&/[ぁ-ヿ一-龥]/.test(meta.title+excerpt))return []
+        let summary=excerpt.replace(/<[^>]+>/g,'').trim()
+        while(meta.title&&summary.startsWith(meta.title))summary=summary.slice(meta.title.length).trimStart()
+        return [{url,site:sites[meta.host],title:meta.title,excerpt:summary}]
       })
       titleOnly.value=false
     }catch{if(id===sequence){library=null;titleOnly.value=true}}
