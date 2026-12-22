@@ -1,5 +1,10 @@
 [
   {
+    "title": "乱れた超伝導体で光子の信号が急速に減衰する理由",
+    "path": "/topic/2612/2026-12-23_quasiparticle-recombination-disordered-superconductors",
+    "detail": "2026-12-23 ・ 超伝導"
+  },
+  {
     "title": "必ず元に戻る古典多体系のカオスを周期軌道から読み解く",
     "path": "/topic/2612/2026-12-22_spectral-chaos-classical-permutation-circuits",
     "detail": "2026-12-22 ・ 量子物性"
@@ -143,10 +148,5 @@
     "title": "結晶生成モデルは未知の原子配列をどれだけ見つけられるか",
     "path": "/topic/2612/2026-12-16_benchmarking-new-crystal-prototype-discovery",
     "detail": "2026-12-16 ・ 機械学習"
-  },
-  {
-    "title": "平坦バンド超伝導体のギャップ内光吸収を生む位相振動",
-    "path": "/topic/2612/2026-12-16_flat-band-superconductors-subgap-phase-absorption",
-    "detail": "2026-12-16 ・ 超伝導"
   }
 ]
