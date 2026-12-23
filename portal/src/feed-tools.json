@@ -15,13 +15,13 @@
     "detail": "結晶構造・回折"
   },
   {
+    "title": "GST225の結晶化と空孔",
+    "path": "/tools/gst225",
+    "detail": "構造モデリング・データ解析"
+  },
+  {
     "title": "基板・薄膜の格子不整合",
     "path": "/tools/interface",
     "detail": "薄膜・界面"
-  },
-  {
-    "title": "各元素の物性データ",
-    "path": "/tools/elements",
-    "detail": "元素・組成・熱力学"
   }
 ]
