@@ -1,5 +1,10 @@
 [
   {
+    "title": "量子渦はどれほどの確率で不安定になるか――音波との共鳴をランダム行列で読む",
+    "path": "/topic/2612/2026-12-24_quantum-vortex-instability-random-matrices",
+    "detail": "2026-12-24 ・ 量子物性"
+  },
+  {
     "title": "乱れた超伝導体で光子の信号が急速に減衰する理由",
     "path": "/topic/2612/2026-12-23_quasiparticle-recombination-disordered-superconductors",
     "detail": "2026-12-23 ・ 超伝導"
@@ -143,10 +148,5 @@
     "title": "交替磁性の多極子は引力模型でどのような電荷秩序と対秩序になるか",
     "path": "/topic/2612/2026-12-16_altermagnetic-multipoles-charge-and-pairing",
     "detail": "2026-12-16 ・ 磁性"
-  },
-  {
-    "title": "結晶生成モデルは未知の原子配列をどれだけ見つけられるか",
-    "path": "/topic/2612/2026-12-16_benchmarking-new-crystal-prototype-discovery",
-    "detail": "2026-12-16 ・ 機械学習"
   }
 ]
