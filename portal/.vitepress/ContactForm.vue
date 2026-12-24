@@ -18,9 +18,9 @@ onMounted(() => { if (document.documentElement.lang === 'en') lang.value = 'en' 
       <input hidden name="website" tabindex="-1" autocomplete="off">
       <label>お問い合わせの種類
         <select name="topic" required>
+          <option value="other">一般的なお問い合わせ</option>
           <option value="correction">記事の訂正</option>
           <option value="bug">ツールの不具合</option>
-          <option value="other">その他のお問い合わせ</option>
         </select>
       </label>
       <label>該当ページの URL または DOI（任意）

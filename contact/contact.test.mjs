@@ -18,6 +18,15 @@ function receiver(quota=5) {
   runInNewContext(readFileSync(new URL('Contact.gs',import.meta.url),'utf8'),app)
   return {mail,logs,check:app.checkContact,send:input=>app.doPost({parameter:{topic:'correction',message:'Test',...input}})}
 }
+test('general inquiries are the default and use the existing receiver topic',()=>{
+  const form = readFileSync(new URL('../portal/.vitepress/ContactForm.vue',import.meta.url),'utf8')
+  const options = [...form.matchAll(/<option value="(\w+)">([^<]+)<\/option>/g)]
+  assert.deepEqual(options.map(o=>o[1]),['other','correction','bug'])
+  assert.equal(options[0][2],'一般的なお問い合わせ')
+  const {mail,send}=receiver()
+  send({topic:options[0][1]})
+  assert.equal(mail[0].subject,'[Bussei.jp] お問い合わせ')
+})
 test('editor permission check reveals only mailbox availability and remaining quota',()=>{
   const {logs,mail,check}=receiver()
   check()

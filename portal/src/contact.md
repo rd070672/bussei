@@ -4,7 +4,7 @@ import ContactForm from "../.vitepress/ContactForm.vue"
 
 # お問い合わせ
 
-記事の訂正やツールの不具合については、該当箇所や再現手順をお知らせください。
+Bussei.jp へのご質問、ご意見、ご要望などをお寄せください。
 
 <ContactForm />
 
