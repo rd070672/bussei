@@ -10,7 +10,7 @@
     "detail": "X線分光・光電子分光"
   },
   {
-    "title": "結晶構造ビューア",
+    "title": "結晶構造Viewer",
     "path": "/tools/crystal/",
     "detail": "結晶構造・回折"
   },
