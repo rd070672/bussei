@@ -10,7 +10,8 @@ const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
   { name:'Tools', label:'物性計算と​シミュレーション', url:'https://tools.bussei.jp/' },
-  { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' }
+  { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' },
+  { name:'LLM', label:'物性計算の質問と回答', url:'https://llm.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -130,6 +131,8 @@ const visible = computed(() => latest
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
 .Tools  { --tone:#7044ae }
+.LLM { --tone:#2854ad }
+:global(.dark .portal .LLM) { --tone:#a5c8ff }
 .AI { --tone:#b94709 }
 aside {min-width:0}
 aside .AI {margin-top:16px}
@@ -146,7 +149,7 @@ aside .AI {margin-top:16px}
 :global(.dark .portal .Tools)  { --tone:#c0a6ff }
 .directory,.digest { display:grid; gap:var(--gap) }
 .directory {
-  grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;
+  grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;
   border-bottom:1px solid var(--rule);
 }
 .landing {
@@ -227,6 +230,7 @@ header button:hover {color:var(--ink)}
   .archives a {font-size:13px}
 }
 @media(max-width:639px){
+  .landing.LLM {grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:18px}
   .directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .landing + .landing::before {left:0}
   .landing:nth-child(odd)::before {display:none}
