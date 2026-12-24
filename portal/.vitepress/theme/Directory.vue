@@ -9,7 +9,7 @@ import datasets from '../../src/feed-ai.json'
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'物性計算と​シミュレーション', url:'https://tools.bussei.jp/' },
+  { name:'Tools', label:'物性計算とシミュレーション', url:'https://tools.bussei.jp/' },
   { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' },
   { name:'LLM', label:'物性計算の質問と回答', url:'https://llm.bussei.jp/' }
 ]
@@ -229,7 +229,7 @@ header button:hover {color:var(--ink)}
   .archives {gap:6px 18px}
   .archives a {font-size:13px}
 }
-@media(max-width:639px){
+@media(max-width:759px){
   .landing.LLM {grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:18px}
   .directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .landing + .landing::before {left:0}
@@ -245,6 +245,21 @@ header button:hover {color:var(--ink)}
   .archives {column-gap:12px}
 }
 .directory .landing p{white-space:normal;text-align:center;text-wrap:balance;word-break:keep-all;max-width:100%}
+.directory .landing.Tools:lang(ja){container-type:inline-size}
+.directory .landing.Tools:lang(ja) p{
+  white-space:nowrap;letter-spacing:0;font-size:min(15px,7.45cqi)
+}
+@media(min-width:760px){
+  .directory:lang(ja){--gap:16px;column-gap:var(--gap)}
+  .directory:lang(ja) .landing + .landing::before{left:-8px}
+}
+@media(min-width:760px) and (max-width:1099px){
+  .directory:lang(ja){grid-template-columns:.9fr 1fr 1.36fr 1.08fr 1.08fr}
+  .directory:lang(ja) .landing p{font-size:min(14px,1.45vw);letter-spacing:0}
+}
+@media(max-width:1300px){
+  .directory .landing.Tools:lang(ja) p{font-size:min(14px,7.45cqi)}
+}
 .directory .landing{justify-content:flex-start}
 .portal .digest .headline,.portal .digest .field,.portal .instruments .meta{
   white-space:normal;overflow:visible;overflow-wrap:anywhere;display:block;
