@@ -1,5 +1,10 @@
 [
   {
+    "title": "分極と層のずれが決めるNbOCl₂のフォノンの回転",
+    "path": "/topic/2612/2026-12-24_polarization-stacking-chiral-phonons-nbocl2",
+    "detail": "2026-12-24 ・ 熱・輸送"
+  },
+  {
     "title": "量子渦はどれほどの確率で不安定になるか――音波との共鳴をランダム行列で読む",
     "path": "/topic/2612/2026-12-24_quantum-vortex-instability-random-matrices",
     "detail": "2026-12-24 ・ 量子物性"
@@ -143,10 +148,5 @@
     "title": "五角形を積む順序が光電流を変える――極性を持たないリン化ホウ素の結晶対称性",
     "path": "/topic/2612/2026-12-16_chiral-boron-phosphide-nonlinear-optics",
     "detail": "2026-12-16 ・ 材料科学"
-  },
-  {
-    "title": "交替磁性の多極子は引力模型でどのような電荷秩序と対秩序になるか",
-    "path": "/topic/2612/2026-12-16_altermagnetic-multipoles-charge-and-pairing",
-    "detail": "2026-12-16 ・ 磁性"
   }
 ]
