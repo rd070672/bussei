@@ -1,5 +1,10 @@
 [
   {
+    "title": "柱の上を細くして粒子の詰まりを防ぐ――微小流路で粒径分離を保つ条件",
+    "path": "/topic/2612/2026-12-25_clogging-free-lateral-particle-separation",
+    "detail": "2026-12-25 ・ 熱・輸送"
+  },
+  {
     "title": "分極と層のずれが決めるNbOCl₂のフォノンの回転",
     "path": "/topic/2612/2026-12-24_polarization-stacking-chiral-phonons-nbocl2",
     "detail": "2026-12-24 ・ 熱・輸送"
@@ -143,10 +148,5 @@
     "title": "二次元p波磁性体のZak位相と同じ向きに進む逆スピン端状態",
     "path": "/topic/2612/2026-12-17_zak-topology-in-p-wave-magnets",
     "detail": "2026-12-17 ・ 磁性"
-  },
-  {
-    "title": "五角形を積む順序が光電流を変える――極性を持たないリン化ホウ素の結晶対称性",
-    "path": "/topic/2612/2026-12-16_chiral-boron-phosphide-nonlinear-optics",
-    "detail": "2026-12-16 ・ 材料科学"
   }
 ]
