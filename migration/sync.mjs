@@ -1,9 +1,9 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-for(const file of ['Bussei.vue','brand.css','analytics.mjs']){
+for(const file of ['Bussei.vue','brand.css','analytics.mjs','components/PageScroll.vue']){
   const source=readFileSync('portal/.vitepress/theme/'+file)
   for(const site of ['notes','review','tools','ai']){
     const path='../'+site+'-bussei/.vitepress/theme/'+file
-    if(!readFileSync(path).equals(source)){
+    if(readFileSync(path,'utf8').replace(/\r\n/g,'\n')!==source.toString().replace(/\r\n/g,'\n')){
       console.log(path)
       if(process.argv.includes('--write')) writeFileSync(path,source)
     }
