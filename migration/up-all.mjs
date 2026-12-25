@@ -132,7 +132,9 @@ try {
       const prepared=jaOnly?pinEnglish(folder,repo,false,feedsChanged):true
       if(!prepared)continue
       feedsChanged=true
-      try{run(folder,process.env.ComSpec || 'cmd.exe',['/d','/c','up.cmd'])}
+      const args=['/d','/c','up.cmd']
+      if(name==='review-bussei' && !jaOnly) args.push('--drafts')
+      try{run(folder,process.env.ComSpec || 'cmd.exe',args)}
       finally{if(typeof prepared==='function')prepared()}
       console.log(repo+'  '+git(folder,'rev-parse','--short','HEAD')+'  https://github.com/rd070672/'+repo+'/actions')
       const rest=git(folder,'status','--short')
