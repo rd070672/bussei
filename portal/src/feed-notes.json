@@ -1,152 +1,152 @@
 [
   {
-    "title": "ワニエ関数と局在軌道からの電子物性計算",
-    "path": "/calc/wannier",
-    "detail": "2026-12-23 ・ 理論・計算"
+    "title": "アモルファスの構造解析と局所物性",
+    "path": "/calc/amorphous-analysis",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "AIMDによるアモルファスシリコンの作製と構造評価",
-    "path": "/calc/aimd-amorphous",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "AiiDA-KKRを活用したハイスループット計算",
+    "path": "/calc/aiida-kkr",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "第一原理分子動力学（AIMD）の基礎",
-    "path": "/calc/aimd",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "第一原理計算ソフトウェアと特徴",
+    "path": "/calc/dft-software",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "アモルファスの短距離秩序と中距離秩序",
-    "path": "/calc/amorphous",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "Phonopy によるフォノン計算",
+    "path": "/calc/phonopy",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "WIEN2k の計算例",
-    "path": "/calc/wien2k",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "VASPによる第一原理計算",
+    "path": "/calc/vasp-dft",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "ブロッホの定理",
-    "path": "/calc/bloch",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "VASPKITによる前処理・後処理",
+    "path": "/calc/vaspkit",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "平衡状態図の読み方",
-    "path": "/calc/phase-diagram",
-    "detail": "2026-12-22 ・ 理論・計算"
+    "title": "ベリー曲率に基づく異常ホール効果・異常ネルンスト効果",
+    "path": "/calc/ahe-ane-calc",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "自由エネルギー原理と情報理論",
-    "path": "/data/free-energy-principle",
-    "detail": "2026-12-22 ・ データサイエンス"
+    "title": "線形応答理論とKubo–Greenwood法",
+    "path": "/calc/kkr-kubo",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "リン（P）",
-    "path": "/elem/15-p",
-    "detail": "2026-12-22 ・ 周期表"
-  },
-  {
-    "title": "磁気光学カー効果顕微鏡（MOKE）による磁区構造・磁化ダイナミクス観察入門",
-    "path": "/exp/moke",
-    "detail": "2026-12-22 ・ 実験"
-  },
-  {
-    "title": "リートベルト解析",
-    "path": "/exp/xrd-rietveld",
-    "detail": "2026-12-22 ・ 実験"
-  },
-  {
-    "title": "GA4とGTMによるアクセス解析",
-    "path": "/sys/access-analysis",
-    "detail": "2026-12-22 ・ 情報基盤"
-  },
-  {
-    "title": "AdSenseとAmazonアソシエイトの導入",
-    "path": "/sys/github-pages-ads",
-    "detail": "2026-12-22 ・ 情報基盤"
-  },
-  {
-    "title": "独自ドメインの取得とDNS設定",
-    "path": "/sys/website-domain",
-    "detail": "2026-12-22 ・ 情報基盤"
-  },
-  {
-    "title": "VitePressで研究室Wikiを構築",
-    "path": "/sys/website-wiki",
-    "detail": "2026-12-22 ・ 情報基盤"
-  },
-  {
-    "title": "GitHub Pagesで研究室サイトを開設",
-    "path": "/sys/website",
-    "detail": "2026-12-22 ・ 情報基盤"
+    "title": "グリーン関数とKKR法",
+    "path": "/calc/kkr",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
     "title": "時間依存密度汎関数理論（TDDFT）と光応答",
     "path": "/calc/dft-td",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "キュリー・ワイス則と平均場理論",
-    "path": "/calc/curie-weiss-law",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "title": "密度汎関数理論（DFT）と固有値問題",
+    "path": "/calc/dft",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "電子論に基づく弾性定数の導出",
-    "path": "/calc/elastic-constant",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "title": "計算物理の歴史",
+    "path": "/calc/calc-history",
+    "detail": "2026-12-26 ・ その他"
   },
   {
-    "title": "ASE と JAX-MD による分子動力学計算",
-    "path": "/calc/md-ase-jax",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "title": "RKKY相互作用と磁気秩序",
+    "path": "/calc/rkky",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "スピンの基礎と量子状態の回転",
+    "path": "/calc/spin",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "マグノン・フォノン相互作用と結合定数の計算",
+    "path": "/calc/magnon-phonon",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "四重極子モーメントと磁歪の統一的記述",
+    "path": "/calc/quadrupole-maelas",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "四重極応答理論と磁気弾性",
+    "path": "/calc/quadrupole",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "MuMax3によるマイクロ磁化・磁気弾性シミュレーション",
+    "path": "/calc/mumax3-llg",
+    "detail": "2026-12-26 ・ 理論・計算"
+  },
+  {
+    "title": "MD の数値解法",
+    "path": "/calc/md-calc",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
     "title": "キネティックモンテカルロ（KMC）法",
     "path": "/calc/mc-kinetic",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "ブラケット記法の体系",
-    "path": "/calc/bra-ket",
-    "detail": "2026-12-21 ・ 理論・計算"
+    "title": "モンテカルロ法による磁性体の計算例",
+    "path": "/calc/mc-mag",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "直積・アダマール積",
-    "path": "/data/product",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "粘弾性モデルの基礎",
+    "path": "/calc/viscoelasticity",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "スペクトル解析",
-    "path": "/data/spectral",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "Cahn–Hilliard 方程式で記述する金属組織シミュレーション",
+    "path": "/calc/pf-cahn-hilliard",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "AI for Science（AI4S）",
-    "path": "/data/info-ai4science",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "フェーズフィールド法の数値解法",
+    "path": "/calc/pf-calc",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "ベイズ最適化（BO）",
-    "path": "/data/bo",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "RKKY起源スピングラスの数値モデル",
+    "path": "/calc/rkky-calc",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "情報理論入門",
-    "path": "/data/basis-information-theory",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "Ginzburg–Landau理論による相転移と空間秩序の記述",
+    "path": "/calc/landau-gl-theory",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "線形代数とデータサイエンス",
-    "path": "/data/linear-algebra-data-science",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "平衡状態図の読み方",
+    "path": "/calc/phase-diagram",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "半教師あり学習",
-    "path": "/data/semi-learning",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "臨界現象とスケーリング則",
+    "path": "/calc/scaling",
+    "detail": "2026-12-26 ・ 理論・計算"
   },
   {
-    "title": "確率モデル・ベイズ推論による次元削減",
-    "path": "/data/dr-probabilistic-bayse",
-    "detail": "2026-12-21 ・ データサイエンス"
+    "title": "畳み込みニューラルネットワーク（CNN）",
+    "path": "/data/cnn",
+    "detail": "2026-12-26 ・ データサイエンス"
+  },
+  {
+    "title": "グラフニューラルネットワーク（GNN）",
+    "path": "/data/gnn",
+    "detail": "2026-12-26 ・ データサイエンス"
   }
 ]
