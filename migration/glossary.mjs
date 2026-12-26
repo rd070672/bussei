@@ -5,6 +5,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url))
 const read=path=>readFileSync(root+path,'utf8')
 const check=process.argv.includes('--check')
 const source='bussei/migration/english'
+const excluded=new Set(JSON.parse(read(source+'/glossary-exclusions.json')))
 const labelText=read(source+'/labels.json')
 const labels=JSON.parse(labelText)
 const englishNotes=JSON.parse(read('bussei/portal/.vitepress/theme/glossary-en.json'))
@@ -36,7 +37,7 @@ for(const [,slug] of read('review-bussei/src/index.md').matchAll(/^- \[.*?\]\(((
  for(const block of section.split(/^### /m).slice(1)){
   const [raw,...body]=block.split(/\r?\n/)
   const word=raw.split(/[（(]/)[0].trim()
-  if(terms.has(word)||pending.has(word))continue
+  if(excluded.has(word)||terms.has(word)||pending.has(word))continue
   const definition=definitions.get(word)??body.join('\n').trim().match(/^[^\n。]+。/)?.[0]??''
   const english=labels[word]
   if(!english||!englishNotes[word]?.trim()||word.length<2||word.length>25||english.length>100||/[\[\]{}<>$*\\]|[ぁ-ヶ一-龯]/.test(english)||

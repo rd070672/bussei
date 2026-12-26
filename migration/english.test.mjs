@@ -121,6 +121,8 @@ test('glossary entries have source articles and definitions in both languages',(
  const terms=JSON.parse(fs.readFileSync(new URL('./english/glossary.json',import.meta.url)))
  const notes=JSON.parse(fs.readFileSync(new URL('../portal/.vitepress/theme/glossary-en.json',import.meta.url)))
  const words=new Set(terms.map(([word])=>word))
+ const excluded=JSON.parse(fs.readFileSync(new URL('./english/glossary-exclusions.json',import.meta.url)))
+ for(const word of excluded)assert.ok(!words.has(word),word)
  assert.equal(words.size,terms.length)
  assert.deepEqual(new Set(Object.keys(notes)),words)
  for(const [word,name,definition,slug] of terms){

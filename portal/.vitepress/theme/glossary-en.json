@@ -2,8 +2,6 @@
   "大規模言語モデル": "A model trained on large amounts of text and other data to generate text by predicting the next token. Bussei LLM can use it to select or summarize answers.",
   "意味検索": "A method that compares vector representations of a query and documents to find relevant material even when the wording differs.",
   "端末内推論": "Running a downloaded model on the user’s device to make a prediction or produce an answer.",
-  "×-S.U.N.": "A measure of stability, uniqueness and novelty that also checks structures across systems whose element sets contain one another.",
-  "95パーセンタイル": "The value at or below which approximately 95% of observations fall.",
   "Cauer熱回路": "A ladder network of thermal resistances in series with a heat capacity at each node.",
   "CLscore": "The mean prediction of 100 models that take a crystal structure as input.",
   "Foster熱回路": "A thermal circuit that represents the input thermal impedance as a sum of independent exponential relaxation terms.",
