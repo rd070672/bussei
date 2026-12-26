@@ -24,7 +24,12 @@ const definitions=new Map([
  ['有限サイズスケーリング','系の大きさによる観測量の変化を比較し、無限に大きな系での臨界挙動を推定する方法。'],
  ['位相コヒーレンス','異なる経路を進む量子状態の相対位相が保たれ、再び合流したときに干渉できる性質。']
 ])
-const terms=new Map()
+// These terms describe the assistant and link to its guide rather than a Review article.
+const terms=new Map([
+ ['大規模言語モデル',['大規模言語モデル',labels['大規模言語モデル'],'大量の文章などを学習し、文脈から次に続く語や語の一部を予測して文章を生成するモデル。Bussei LLM では回答候補の選択や要約に利用できる。','llm/faq/']],
+ ['意味検索',['意味検索',labels['意味検索'],'質問と資料をそれぞれ数値のベクトルで表し、その近さを使って表現の異なる関連資料を探す方法。','llm/faq/']],
+ ['端末内推論',['端末内推論',labels['端末内推論'],'ダウンロードしたモデルを利用者の端末で実行し、入力に対する予測や回答を求める処理。','llm/faq/']]
+])
 const pending=new Map()
 for(const [,slug] of read('review-bussei/src/index.md').matchAll(/^- \[.*?\]\(((?:topic|focus)\/[\w/-]+)\)$/gm)){
  const section=read('review-bussei/src/'+slug+'.md').split(/^## (?:8[.．]\s*)?キーワード解説.*$/m)[1]?.split(/^## /m)[0]||''

@@ -1,11 +1,12 @@
 <script setup>
+import { llmPages } from '../llm-pages.mjs'
 import { computed, ref, onMounted, watch } from 'vue'
 const en = ref(typeof document!=='undefined'&&document.documentElement.lang==='en')
 const query = ref('')
 const rows = ref(null)
 const failed = ref(false)
 const limit = ref(10)
-const sites = {review:'Review', notes:'Notes', tools:'Tools', ai:'Data & AI'}
+const sites = {review:'Review', notes:'Notes', tools:'Tools', ai:'Data & AI', llm:'LLM'}
 onMounted(() => { en.value = document.documentElement.lang === 'en' })
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[–—−]/g,'-')
 let loading
@@ -23,7 +24,7 @@ async function load() {
 const titles = computed(() => {
   const words = normalize(query.value.trim()).split(/\s+/)
   if (!words[0]) return []
-  return Object.entries(rows.value || {}).flatMap(([host, pages]) =>
+  return Object.entries({ ...rows.value, llm:llmPages.map(p=>[p.path,p.ja[0],p.en[0]]) }).flatMap(([host, pages]) =>
     pages.flatMap(([path, ja, english, label]) => {
       const title = en.value ? label || english || 'Article in Japanese' : ja
       const text = normalize([sites[host], ja, english, label, path].join(' '))
@@ -71,7 +72,7 @@ const matches=computed(()=>{
 
 <template>
   <section class="site-search" role="search" translate="no">
-    <label for="site-query">{{ en ? 'Search all four sites' : '4サイト横断検索' }}</label>
+    <label for="site-query">{{ en ? 'Search all five sites' : '5サイト横断検索' }}</label>
     <input id="site-query" type="search" autocomplete="off" v-model="query"
            :placeholder="en ? 'Search titles and text, e.g. XAFS' : 'タイトル・本文を検索　例：磁化、XAFS'"
            @input="limit=10; load()" @focus="load" @keydown.esc="query=''">

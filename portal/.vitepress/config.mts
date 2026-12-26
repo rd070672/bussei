@@ -36,6 +36,6 @@ export default defineConfig(withEnglish({
       { icon: 'x', link: 'https://x.com/antimeron' },
       { icon: 'github', link: 'https://github.com/rd070672/bussei' }
     ],
-    nav:[{text:'用語集',link:'/glossary'},{text:'このサイトについて',link:'/about'},{text:'プライバシーポリシー',link:'/privacy'},{text:'お問い合わせ',link:'/contact'}],
+    nav:[{text:'LLM のよくある質問',link:'https://llm.bussei.jp/faq/'},{text:'用語集',link:'/glossary'},{text:'このサイトについて',link:'/about'},{text:'プライバシーポリシー',link:'/privacy'},{text:'お問い合わせ',link:'/contact'}],
   }
 }))

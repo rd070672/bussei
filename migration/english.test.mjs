@@ -126,7 +126,7 @@ test('glossary entries have source articles and definitions in both languages',(
  for(const [word,name,definition,slug] of terms){
   assert.equal(labels[word],name)
   assert.match(definition,/[ぁ-ヶ一-龯]/)
-  assert.match(slug,/^(topic|focus)\//)
+  if(slug!=='llm/faq/')assert.match(slug,/^(topic|focus)\//)
   assert.match(notes[word],/[a-z]/i)
   assert.doesNotMatch(notes[word],/[ぁ-ヶ一-龯]/)
  }

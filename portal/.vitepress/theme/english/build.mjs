@@ -240,7 +240,7 @@ export function withEnglish(config){
      .replace(/([a-zA-Z]<\/a>)([a-zA-Z])/g,'$1 $2')
    // These interactive controls are marked translate=no. Render English
    // before hydration as well, including pages viewed without JavaScript.
-   if(url==='/')out=out.replace('4サイト横断検索</label>','Search all four sites</label>')
+   if(url==='/')out=out.replace('5サイト横断検索</label>','Search all five sites</label>')
      .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and text, e.g. XAFS"')
    if(url==='/glossary'){
      const terms=JSON.parse(read(path.join(dir,'glossary.json')))
@@ -248,6 +248,7 @@ export function withEnglish(config){
      const rows=terms.sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([key,en,,article])=>{
        const definition=definitions[key]
        if(!definition||japanese.test(en+definition))throw Error('Check English glossary entry '+key)
+       if(article==='llm/faq/')return '<div><dt>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span><a href="https://llm.bussei.jp/en/faq/">Bussei LLM FAQ →</a></dd></div>'
        const href='https://review.bussei.jp/'+article
        const link=localizeLink(href)
        return '<div><dt>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span><a href="'+esc(link)+'">Read the review'+(href===link?' (JP)':'')+' →</a></dd></div>'

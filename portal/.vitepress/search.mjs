@@ -1,3 +1,4 @@
+import { llmPages } from './llm-pages.mjs'
 import {readFileSync,existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createIndex,close} from 'pagefind'
@@ -18,6 +19,13 @@ export async function indexSites(site){
     if(result.errors?.length)throw Error(result.errors.join('\n'))
     count++
    }
+  }
+  for(const page of llmPages)for(const language of ['ja','en']){
+   const [title,body]=page[language]
+   const url='https://llm.bussei.jp'+(language==='en'?'/en':'')+page.path
+   const result=await index.addCustomRecord({url,language,content:title+' '+body,meta:{title,host:'llm',path:page.path}})
+   if(result.errors?.length)throw Error(result.errors.join('\n'))
+   count++
   }
   if(count){
    const result=await index.writeFiles({outputPath:resolve(site.outDir,'pagefind')})

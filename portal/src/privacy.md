@@ -10,6 +10,14 @@ Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサ�
 
 詳しくは [Google による情報の利用方法](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。対応ブラウザでは [Google アナリティクス オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を利用できます。
 
+## Bussei LLM と質問内容 {#llm}
+
+Bussei LLM では質問文をブラウザ内で処理します。FAQ の検索と基本的な計算支援には、追加モデルは必要ありません。
+
+追加モデルを選ぶと、[Hugging Face](https://huggingface.co/privacy) などの配布元に接続し、モデルをブラウザに保存します。保存した索引とモデルは「モデル設定」から削除できます。
+
+Bussei LLM には、上記のアクセス解析用タグを設置していません。
+
 ## お問い合わせ
 
 お問い合わせフォームに入力された内容と任意の返信先は、Google Apps Script を通じて運営者にメールで送信されます。お問い合わせの調査と回答にのみ使用します。
@@ -22,5 +30,6 @@ Bussei.jp、Review、Notes、Tools、AI では、記事や機能の改善とサ�
 - [Notes](https://notes.bussei.jp/privacy)
 - [Tools](https://tools.bussei.jp/privacy)
 - [Data & AI](https://ai.bussei.jp/privacy)
+- [Bussei LLM](#llm)
 
 ご質問は[運営者](/contact)までお寄せください。

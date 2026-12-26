@@ -6,6 +6,15 @@ Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール�
 - [Bussei Notes](https://notes.bussei.jp/)　理論の基礎、測定原理、解析の手順を学ぶ。
 - [Bussei Tools](https://tools.bussei.jp/)　物性値を調べ、条件を変えて計算・可視化する。
 - [Bussei Data & AI](https://ai.bussei.jp/)　公開データを比較し、組成と物性の関係を分析する。
+- [Bussei LLM](https://llm.bussei.jp/)　計算条件や結果の読み方を質問し、回答の根拠を確認する。
+
+## Bussei LLM の使い方 {#llm}
+
+調べたい材料と物理量を指定すると、計算ツールや解説を探せます。例えば「Fe の磁気異方性を計算するとき、磁化方向はどう選ぶ？」と質問できます。
+
+回答には誤りが含まれることがあります。引用や研究に使う前に、リンク先で原式、単位、適用範囲を確認してください。
+
+[質問する](https://llm.bussei.jp/#ask) · [よくある質問](https://llm.bussei.jp/faq/)
 
 ## 出典の確認と引用
 
