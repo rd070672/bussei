@@ -1,5 +1,10 @@
 [
   {
+    "title": "Ni置換で超伝導が消えても温度に比例する抵抗率が残る理由をCeCoIn₅の電子構造から探る",
+    "path": "/topic/2612/2026-12-26_hybridization-planckian-metallicity-cecoin5",
+    "detail": "2026-12-26 ・ 量子物性"
+  },
+  {
     "title": "柱の上を細くして粒子の詰まりを防ぐ――微小流路で粒径分離を保つ条件",
     "path": "/topic/2612/2026-12-25_clogging-free-lateral-particle-separation",
     "detail": "2026-12-25 ・ 熱・輸送"
@@ -143,10 +148,5 @@
     "title": "炭素ナノチューブ569種で調べる巻き方と電気の流れ",
     "path": "/topic/2612/2026-12-17_carbon-nanotube-chirality-and-transport",
     "detail": "2026-12-17 ・ 熱・輸送"
-  },
-  {
-    "title": "二次元p波磁性体のZak位相と同じ向きに進む逆スピン端状態",
-    "path": "/topic/2612/2026-12-17_zak-topology-in-p-wave-magnets",
-    "detail": "2026-12-17 ・ 磁性"
   }
 ]
