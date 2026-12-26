@@ -230,7 +230,7 @@ header button:hover {color:var(--ink)}
   .archives a {font-size:13px}
 }
 @media(max-width:759px){
-  .landing.LLM {grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:18px}
+  .directory .landing.LLM {grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:18px}
   .directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .landing + .landing::before {left:0}
   .landing:nth-child(odd)::before {display:none}
