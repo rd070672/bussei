@@ -1,6 +1,14 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+const sites=['review','notes','tools','ai']
+const indexPath = 'src/public/search-index.json'
+const index = JSON.parse(readFileSync(indexPath,'utf8'))
+
+function update(path,data,indent){
+  const next=JSON.stringify(data,null,indent)+'\n'
+  if(readFileSync(path,'utf8')!==next)writeFileSync(path,next)
+}
 // 一つのサイトの更新中にも他サイトの新着を取り込む。失敗時は同梱の一覧を残す。
-await Promise.all(['review','notes','tools','ai'].map(async name => {
+async function news(name){
   try {
     const response = await fetch('https://'+name+'.bussei.jp/digest.json', {signal:AbortSignal.timeout(12000)})
     if (!response.ok) throw Error('HTTP '+response.status)
@@ -12,14 +20,12 @@ await Promise.all(['review','notes','tools','ai'].map(async name => {
     const unique = [...new Map(items.map(item=>[item.path,item])).values()]
     // 公開切替時に旧版（3件）がキャッシュから返っても、同梱した一覧を縮めない。
     if (unique.length < Math.min(limit,20)) throw Error('配信件数不足のため同梱版を使用')
-    writeFileSync('src/feed-'+name+'.json',JSON.stringify(unique.slice(0,limit),null,2)+'\n')
+    update('src/feed-'+name+'.json',unique.slice(0,limit),2)
   } catch (e) { console.warn('::warning::'+name+' の新着を取得できません。'+e.message) }
-}))
+}
 
 // Refresh the full title index independently of the much shorter news feed.
-const indexPath = 'src/public/search-index.json'
-const index = JSON.parse(readFileSync(indexPath,'utf8'))
-for (const name of ['review','notes','tools','ai']) {
+async function titles(name){
   try {
     const response = await fetch('https://'+name+'.bussei.jp/catalog.json',{signal:AbortSignal.timeout(12000)})
     if (!response.ok) throw Error('HTTP '+response.status)
@@ -30,11 +36,11 @@ for (const name of ['review','notes','tools','ai']) {
     index[name] = pages
   } catch (error) { console.warn('::warning::Using bundled search index for '+name, error.message) }
 }
-writeFileSync(indexPath,JSON.stringify(index)+'\n')
+await Promise.all(sites.flatMap(name=>[news(name),titles(name)]))
+update(indexPath,index)
 
-const {mkdirSync}=await import('node:fs')
-mkdirSync('.vitepress/cache/federated',{recursive:true})
-for(const host of Object.keys(index)){
+// The full-text cache is not committed. The Pages build fetches its own copy.
+async function search(host){
  try{
   const r=await fetch('https://'+host+'.bussei.jp/search-content.json',{signal:AbortSignal.timeout(30000)})
   if(!r.ok)throw Error('HTTP '+r.status)
@@ -42,4 +48,8 @@ for(const host of Object.keys(index)){
   if(!Array.isArray(docs)||!docs.length||!docs.every(row=>Array.isArray(row)&&row.length===4&&row.every(v=>typeof v==='string')))throw Error('Invalid documents')
   writeFileSync('.vitepress/cache/federated/'+host+'.json',JSON.stringify(docs))
  }catch(e){console.warn('::warning::Title search only: '+host,e.message)}
+}
+if(!process.env.BUSSEI_FETCHED_MAIN){
+ mkdirSync('.vitepress/cache/federated',{recursive:true})
+ await Promise.all(Object.keys(index).map(search))
 }
