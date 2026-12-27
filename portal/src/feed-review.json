@@ -1,5 +1,15 @@
 [
   {
+    "title": "二次元磁性体のスピン配列を結晶の対称性から予測する",
+    "path": "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+    "detail": "2026-12-27 ・ 磁性"
+  },
+  {
+    "title": "鎖の向きで変わる超伝導の位相を探る K₂Cr₃As₃のスピン三重項p波を支持する分光実験",
+    "path": "/topic/2612/2026-12-27_spin-triplet-pz-wave-chain-superconductor",
+    "detail": "2026-12-27 ・ 計測"
+  },
+  {
     "title": "原子間ポテンシャルの学習に最適な計算量配分を探る",
     "path": "/topic/2612/2026-12-27_scaling-laws-for-atomistic-modeling",
     "detail": "2026-12-27 ・ 機械学習"
@@ -138,15 +148,5 @@
     "title": "粒子を減らしても縮まない渦格子――高速回転する分子凝縮体の自己束縛",
     "path": "/topic/2612/2026-12-18_self-bound-rotating-molecular-condensates",
     "detail": "2026-12-18 ・ 量子物性"
-  },
-  {
-    "title": "力の予測を改善しても結晶構造がずれるのはなぜか",
-    "path": "/topic/2612/2026-12-18_force-errors-and-crystal-relaxation",
-    "detail": "2026-12-18 ・ 材料科学"
-  },
-  {
-    "title": "温度応答から熱の通り道は何段まで分かるか",
-    "path": "/topic/2612/2026-12-17_identifying-layers-in-thermal-networks",
-    "detail": "2026-12-17 ・ 熱・輸送"
   }
 ]
