@@ -353,5 +353,8 @@
   "線ノード": "A line on the Fermi surface along which the superconducting gap vanishes.",
   "パウリ常磁性限界": "The limiting magnetic field at which Zeeman splitting makes spin-singlet superconductivity thermodynamically unstable.",
   "アンドレーエフ束縛状態": "A bound state formed by interference between electron-like and hole-like quasiparticles coupled through Andreev reflection at superconducting surfaces or interfaces.",
-  "p_z波超伝導": "Superconductivity in which the orbital wave function of Cooper pairs transforms like the z component of momentum."
+  "p_z波超伝導": "Superconductivity in which the orbital wave function of Cooper pairs transforms like the z component of momentum.",
+  "準一次元電子系": "An electronic system in which electron motion is predominantly along one direction and much weaker in the transverse directions.",
+  "カルロリ・ド・ジャンヌ・マトリコン状態": "A quasiparticle bound state localized near a superconducting vortex core that forms part of a discrete spectrum within the superconducting gap.",
+  "マヨラナゼロモード": "A zero-energy fermionic mode whose creation and annihilation operators are identical."
 }

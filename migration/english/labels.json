@@ -1400,5 +1400,8 @@
   "線ノード": "Line node",
   "パウリ常磁性限界": "Pauli paramagnetic limit",
   "アンドレーエフ束縛状態": "Andreev bound state",
-  "p_z波超伝導": "pz-wave superconductivity"
+  "p_z波超伝導": "pz-wave superconductivity",
+  "準一次元電子系": "Quasi-one-dimensional electron system",
+  "カルロリ・ド・ジャンヌ・マトリコン状態": "Caroli–de Gennes–Matricon state",
+  "マヨラナゼロモード": "Majorana zero mode"
 }
