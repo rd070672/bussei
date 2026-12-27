@@ -7,14 +7,7 @@ import assert from 'node:assert/strict'
 const read = path => readFileSync(path,'utf8').replace(/\r\n/g,'\n')
 const theme = name => read(new URL('../portal/.vitepress/theme/'+name,import.meta.url))
 export function portalCSS(){
-  const language = theme('english/english.css')
-  const start = language.indexOf('.bussei-strip > div > a:first-child')
-  const end = language.indexOf('html[lang=en] .directory .how')
-  assert(start > 0 && end > start, '英語版のナビゲーションCSSを確認してください。')
-  // Keep language controls and the logo separator. brand.css owns link sizes and gaps.
-  const nav = language.slice(0,language.indexOf('html[lang=en]')) +
-    language.slice(start,end).replace(/^ *\.bussei-strip > div(?: > a(?::first-child)?)? \{.*\}\n/gm,'')
-  return [theme('brand.css'),nav,theme('accent.css').replaceAll('/images/home-mobile.webp','/llm-small.webp')]
+  return [theme('brand.css'),theme('accent.css').replaceAll('/images/home-mobile.webp','/llm-small.webp')]
     .join('\n').replace(/[ \t]+$/gm,'').trimEnd()+'\n'
 }
 

@@ -8,15 +8,46 @@ import {existsSync,readFileSync} from 'node:fs'
 const path = name => new URL(name, import.meta.url)
 const read = file => readFileSync(file,'utf8').replace(/\r\n/g,'\n')
 const portal = path('../portal/.vitepress/theme/')
+const separateControls = /\.(?:bussei-strip|bussei-language|bussei-controls|page-scroll|ask-site)\b/
+test('shared navigation stays independent of English content styles', ()=>{
+  for(const file of [path('english/english.css'),new URL('english/english.css',portal)]){
+    assert.doesNotMatch(read(file),separateControls)
+  }
+})
 for(const site of ['review','notes','tools','ai']){
   const theme = path('../../'+site+'-bussei/.vitepress/theme/')
   test(site+' shares the portal navigation and page controls', {skip:!existsSync(theme)}, ()=>{
+    assert.doesNotMatch(read(new URL('english/english.css',theme)),separateControls)
     for(const name of ['brand.css','Bussei.vue','components/PageScroll.vue']){
       assert.ok(read(new URL(name,theme))===read(new URL(name,portal)),
         site+' differs in '+name+'. Compare with node migration/sync.mjs from bussei.')
     }
   })
 }
+
+const adapter = path('../../tools-bussei/.vitepress/theme/components/manage-chat.mjs')
+test('Tools exposes its calculator chat to the shared controls stylesheet', {skip:!existsSync(adapter)}, async t=>{
+  const {manageChat} = await import(adapter.href)
+  const parts = new Map(['.launch','.launch .icon','.panel'].map(key=>[key,{part:new Set()}]))
+  const shadowRoot = Object.assign(new EventTarget(),{querySelector:key=>parts.get(key)})
+  const doc = Object.assign(new EventTarget(),{
+    querySelector(key){
+      assert.equal(key,'#bussei-chat:not([data-inline])')
+      return {shadowRoot}
+    }
+  })
+  t.after(()=>{delete globalThis.document;delete globalThis.window})
+  globalThis.document = doc
+  globalThis.window = new EventTarget()
+  const dispose = manageChat()
+  try {
+    const css = read(new URL('brand.css',portal))
+    for(const [key,name] of [['.launch','ask-site'],['.launch .icon','ask-icon'],['.panel','ask-panel']]){
+      assert.ok(parts.get(key).part.has(name))
+      assert.ok(css.includes('#bussei-chat::part('+name+')'))
+    }
+  } finally { dispose() }
+})
 
 const llm = path('../../llm-bussei/site/')
 test('LLM uses current navigation styles and working localized question links', {skip:!existsSync(llm)}, ()=>{

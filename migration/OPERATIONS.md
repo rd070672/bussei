@@ -51,7 +51,10 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 
 1. 各サイトで `git status -sb` を実行し、送信対象の差分を確認します。
 2. 下表の方法で更新し、原著・出典、数式、単位、図と演習の答えを確認します。個別の README に詳細があります。
-3. 親フォルダの `.\test` または `.\test-all` で Review・Notes・Tools・AI の単体テストを実行します。Tools と AI は各フォルダの `.\test` でも実行できます。ヘッダーは bussei の portal/.vitepress/theme/brand.css を編集し、bussei で `node migration/sync.mjs --write` を実行します。
+3. 親フォルダの `.\test` または `.\test-all` で Review・Notes・Tools・AI の単体テストを実行します。Tools と AI は各フォルダの `.\test` でも実行できます。
+   - 全6サイトの日英ヘッダー、フッター、上下矢印と質問ボタンの見た目は `bussei/portal/.vitepress/theme/brand.css` で編集します。右下の位置・間隔は `--bussei-scroll-*`、質問ボタンの高さ・余白は `--bussei-launch-*`、パネルの角と影は `--bussei-panel-*` です。サイトの基調色は各テーマの `--accent` を使います。
+   - Tools の計算連携は `manage-chat.mjs` が担当し、質問ボタン・アイコン・パネルを CSS の `::part()` で共通テーマに公開します。LLM の `portal.css` は同期時に生成します。
+   - bussei で `node migration/sync.mjs` の差分を確認してから `node migration/sync.mjs --write` で反映し、`node --test migration/theme.test.mjs` で検証します。
 4. 親フォルダまたは bussei で `.\up-all` を1回実行します。全6サイトの main、送信先、ステージ状態を確認し、履歴を並列に各1回だけ取得します。競合がなければReviewを先に送信し、Notes・Tools・Data & AI・LLMを並列に送信します。並列送信に失敗した場合は全件の終了を待ってポータルの送信前に停止します。通常の一括更新では変更も未送信コミットもないサイトを省きます。Reviewの下書きと校閲済みの用語は毎回確認します。ポータルの新着と検索データはローカルで取得しません。LLM は site 以下の静的ファイルを使い、共通CSSと参照URLを自動更新します。lab 以下の開発ファイルは送りません。実行中は別の端末から重ねて実行しないでください。
 5. 各リポジトリの GitHub Actions で公開結果を確認します。一括送信の最後にReview・Notes・Tools・Data & AIの送信済みコミットを `portal/.vitepress/source-revisions.json` に記録します。どれかが変わるとポータルも更新されます。ポータルのGitHub Actionsはmainへの送信時に変更元の配信を最大約5分確認し、新着・タイトル・本文検索データを並列取得します。この処理はローカルの送信完了を遅らせません。定期実行はありません。個別送信後は次の一括送信時に反映されます。すぐに反映させる場合や配信確認が時間切れになった場合は、各サイトの公開後にポータルのActionsを手動実行します。
 
