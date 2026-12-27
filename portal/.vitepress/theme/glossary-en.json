@@ -366,5 +366,10 @@
   "電気変位場": "A vector field equal to the vacuum permittivity times the electric field plus the polarization, whose divergence equals the free charge density.",
   "相関絶縁体": "A material or electronic state in which electron correlations play an essential role in producing insulating behavior.",
   "層反強磁性": "Magnetic order in which spin polarizations in different layers align oppositely, canceling the net magnetization.",
-  "光電流分光": "A spectroscopic technique that probes electronic excitations by measuring photocurrent as a function of photon energy."
+  "光電流分光": "A spectroscopic technique that probes electronic excitations by measuring photocurrent as a function of photon energy.",
+  "サンプルベース量子対角化": "A method that classically diagonalizes the Hamiltonian in a subspace spanned by basis states sampled through repeated measurements of a quantum state.",
+  "相似変換": "A transformation that preserves eigenvalues by multiplying a square matrix on the left by an invertible matrix and on the right by its inverse.",
+  "ヤストロウ因子": "A multiplicative factor in a wave function that describes interparticle correlations through its dependence on interparticle distances or orbital occupations.",
+  "非エルミートハミルトニアン": "A Hamiltonian that differs from its Hermitian adjoint.",
+  "励起次数": "The minimum number of electrons that must be promoted from occupied to unoccupied orbitals to obtain a given electronic configuration from a reference configuration."
 }
