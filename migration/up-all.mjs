@@ -26,6 +26,17 @@ const git = (cwd,...args) => execFileSync('git',['-c','core.quotepath=false',...
   { cwd, encoding:'utf8',windowsHide:true }).trimEnd()
 const run = (cwd,cmd,args,env=process.env) => execFileSync(cmd,args,{cwd,env,stdio:'inherit',windowsHide:true})
 const exec = promisify(execFile)
+const seconds = start => ((performance.now()-start)/1000).toFixed(1)+'秒'
+
+// Buffer each independent site's output to avoid interleaving its Git messages.
+async function parallelRun(cwd,cmd,args,env=process.env){
+  const print=({stdout,stderr})=>{
+    if(stdout?.length)process.stdout.write(stdout)
+    if(stderr?.length)process.stderr.write(stderr)
+  }
+  await exec(cmd,args,{cwd,env,encoding:'buffer',windowsHide:true,maxBuffer:16*1024*1024})
+    .then(print,error=>{print(error);throw error})
+}
 
 function englishPaths(repo){
   if(repo==='llm.bussei')return ['en','llm/assistant/en-*.js']
@@ -100,7 +111,7 @@ function pinEnglish(folder,repo){
 }
 
 // LLM は静的サイト。lab の開発ファイルを含めず、site 内の配信ファイルを送信する。
-function publishLLM(folder,remote){
+async function publishLLM(folder,remote){
   const paths=['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
     'bussei.svg','*.webp','*.png','CNAME','.nojekyll','llm/assistant/*.js','llm/assistant/*.wasm',
     'llm/llama-license.txt','.github/workflows/deploy.yml']
@@ -108,12 +119,13 @@ function publishLLM(folder,remote){
   run(folder,'git',['add','--',...paths])
   run(folder,'git',['-c','core.whitespace=cr-at-eol','diff','--cached','--check'])
   if(git(folder,'diff','--cached','--name-only'))run(folder,'git',['commit','-m','Update llm.bussei'])
-  if(git(folder,'rev-parse','HEAD')!==remote)run(folder,'git',['push','origin','main'])
+  if(git(folder,'rev-parse','HEAD')!==remote)await parallelRun(folder,'git',['push','origin','main'])
 }
 
 let folder=base
 try {
   // 全サイトの送信先と履歴を確認してから公開を始める。
+  const start=performance.now()
   await Promise.all(targets.map(prepare))
   const remotes=new Map(await Promise.all(targets.map(fetchMain)))
   for(const [name,repo] of targets){
@@ -130,27 +142,35 @@ try {
   if(process.platform==='win32'&&backgrounds.some(path=>!existsSync(join(base,path))))run(base,'powershell.exe',['-NoProfile','-ExecutionPolicy','RemoteSigned','-File',
     join(base,'bussei/migration/backgrounds.ps1')])
 
-  for(const [name,repo] of targets){
-    folder=join(base,name)
+  console.log('6サイトの事前確認  '+seconds(start))
+  async function publish([name,repo]){
+    const folder=join(base,name)
+    const start=performance.now()
     const remote=remotes.get(repo)
     const env={...process.env,BUSSEI_FETCHED_MAIN:remote}
     // Review may import drafts and change the shared glossary even with a clean tree.
     if(repo!=='review.bussei'&&!jaOnly&&unchanged(folder,repo,remote)){
       console.log(repo+'  変更なし')
-      continue
+      return
     }
     console.log('\n['+repo+']')
     if(repo==='llm.bussei'){
-      publishLLM(folder,remote)
+      await publishLLM(folder,remote)
     }else{
       const prepared=jaOnly?pinEnglish(folder,repo):true
-      if(!prepared)continue
+      if(!prepared)return
       const args=['/d','/c','.\\up.cmd']
       if(name==='review-bussei' && !jaOnly)args.push('--drafts','--glossary')
-      try{run(folder,process.env.ComSpec || 'cmd.exe',args,env)}
+      try{
+        const cmd=process.env.ComSpec || 'cmd.exe'
+        if(repo==='review.bussei'||repo==='bussei')run(folder,cmd,args,env)
+        else await parallelRun(folder,cmd,args,env)
+      }
       finally{if(typeof prepared==='function')prepared()}
     }
-    console.log(repo+'  '+git(folder,'rev-parse','--short','HEAD')+'  https://github.com/rd070672/'+repo+'/actions')
+    const head=git(folder,'rev-parse','HEAD')
+    remotes.set(repo,head)
+    console.log(repo+'  '+head.slice(0,7)+'  '+seconds(start)+'  https://github.com/rd070672/'+repo+'/actions')
     // Keep local editorial inputs and test fixtures out of the publication report.
     const local={
       'review.bussei':['AUTOMATION.md','Start-Arxiv.cmd','daily.json','scripts/','tests/','src/ARTICLE_GUIDE.md'],
@@ -160,7 +180,26 @@ try {
     const rest=git(folder,'status','--short','--','.',...local.map(p=>':(exclude)'+p))
     if(rest)console.warn('未送信の変更があります。\n'+rest)
   }
-  console.log('\n送信処理が終わりました。公開状況は各サイトの GitHub Actions で確認できます。')
+
+  // Review updates the shared dictionaries. The four independent sends may then overlap.
+  folder=join(base,targets[0][0])
+  await publish(targets[0])
+  const middle=targets.slice(1,-1)
+  const results=await Promise.allSettled(middle.map(publish))
+  for(const [i,result] of results.entries()){
+    if(result.status==='rejected'){
+      folder=join(base,middle[i][0])
+      throw result.reason
+    }
+  }
+  // The portal push notifies Actions even when only an article changed.
+  folder=join(base,'bussei')
+  const versions=Object.fromEntries(['review','notes','tools','ai'].map(name=>[name,remotes.get(name+'.bussei')]))
+  const marker=join(folder,'portal/.vitepress/source-revisions.json')
+  const text=JSON.stringify(versions,null,2)+'\n'
+  if(!existsSync(marker)||readFileSync(marker,'utf8').replaceAll('\r\n','\n')!==text)writeFileSync(marker,text)
+  await publish(targets.at(-1))
+  console.log('\n送信処理が終わりました（'+seconds(start)+'）。公開状況は各サイトの GitHub Actions で確認できます。')
 }catch(error){
   console.error('\n停止したフォルダ  '+folder+'\n'+error.message)
   process.exitCode=1
