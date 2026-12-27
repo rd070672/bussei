@@ -1,5 +1,10 @@
 [
   {
+    "title": "鎖状超伝導体K₂Cr₃As₃の渦に現れるゼロエネルギー状態の起源",
+    "path": "/topic/2612/2026-12-27_majorana-vortex-states-in-k2cr3as3",
+    "detail": "2026-12-27 ・ 超伝導"
+  },
+  {
     "title": "二次元磁性体のスピン配列を結晶の対称性から予測する",
     "path": "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
     "detail": "2026-12-27 ・ 磁性"
@@ -143,10 +148,5 @@
     "title": "スピンアイスの緩和のばらつきから磁気単極子を読む",
     "path": "/topic/2612/2026-12-18_spin-ice-monopole-fluctuation-spectroscopy",
     "detail": "2026-12-18 ・ 磁性"
-  },
-  {
-    "title": "粒子を減らしても縮まない渦格子――高速回転する分子凝縮体の自己束縛",
-    "path": "/topic/2612/2026-12-18_self-bound-rotating-molecular-condensates",
-    "detail": "2026-12-18 ・ 量子物性"
   }
 ]
