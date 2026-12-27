@@ -28,6 +28,7 @@ export function syncLLM(folder,{write=false,jaOnly=false}={}){
   }
   const styles = {'portal.css':portalCSS(),'site.css':read(join(folder,'site.css'))}
   update('portal.css',styles['portal.css'])
+  const scriptKey=createHash('sha256').update(read(join(folder,'site.js'))).digest('hex').slice(0,12)
   for(const prefix of jaOnly ? [''] : ['','en/']){
     for(const page of ['index.html','faq/index.html']){
       const name = prefix+page
@@ -38,6 +39,7 @@ export function syncLLM(folder,{write=false,jaOnly=false}={}){
         assert(href.test(html),name+' に '+file+' がありません。')
         html = html.replace(href,'href="/'+file+'?v='+key+'"')
       }
+      html=html.replace(/src="\/site\.js(?:\?[^"]*)?"/,'src="/site.js?v='+scriptKey+'"')
       update(name,html)
     }
   }

@@ -33,6 +33,8 @@ function prepare(folder,repo){
   const origin='https://rd070672@github.com/rd070672/'+repo+'.git'
   if(!existsSync(join(folder,'.git')) || !existsSync(join(folder,repo==='llm.bussei'?'index.html':'up.cmd')))
     throw Error('作業フォルダを確認してください。')
+  if(repo==='llm.bussei'&&!existsSync(join(folder,'panel.html')))
+    throw Error('LLMの公開に必要な panel.html がありません。')
   if(git(folder,'branch','--show-current')!=='main' ||
      git(folder,'remote','get-url','--all','origin')!==origin ||
      git(folder,'remote','get-url','--push','--all','origin')!==origin)
@@ -77,7 +79,7 @@ function pinEnglish(folder,repo,feedsChanged){
 
 // LLM は静的サイト。lab の開発ファイルを含めず、site 内の配信ファイルを送信する。
 function publishLLM(folder){
-  const paths=['index.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
+  const paths=['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
     'bussei.svg','*.webp','*.png','CNAME','.nojekyll','llm/assistant/*.js','llm/assistant/*.wasm',
     'llm/llama-license.txt','.github/workflows/deploy.yml']
   if(jaOnly)paths.push(...englishPaths('llm.bussei').map(p=>':(exclude)'+p))
@@ -115,8 +117,14 @@ try {
       finally{if(typeof prepared==='function')prepared()}
     }
     console.log(repo+'  '+git(folder,'rev-parse','--short','HEAD')+'  https://github.com/rd070672/'+repo+'/actions')
-    const rest=git(folder,'status','--short')
-    if(rest)console.warn('送信対象外の変更が残っています。\n'+rest)
+    // Keep local editorial inputs and test fixtures out of the publication report.
+    const local={
+      'review.bussei':['AUTOMATION.md','Start-Arxiv.cmd','daily.json','scripts/','tests/','src/ARTICLE_GUIDE.md'],
+      'notes.bussei':['tests/'],
+      'tools.bussei':['data-sources/','scripts/']
+    }[repo]||[]
+    const rest=git(folder,'status','--short','--','.',...local.map(p=>':(exclude)'+p))
+    if(rest)console.warn('未送信の変更があります。\n'+rest)
   }
   console.log('\n送信処理が終わりました。公開状況は各サイトの GitHub Actions で確認できます。')
 }catch(error){
