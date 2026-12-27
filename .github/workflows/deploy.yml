@@ -39,7 +39,8 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Install dependencies
         run: npm ci
-      - run: node refresh.mjs
+      - name: Refresh news, titles and full-text search from the four published sites
+        run: node refresh.mjs
       - run: npm run docs:build
         env:
           VITE_CONTACT_URL: ${{ vars.BUSSEI_CONTACT_URL }}

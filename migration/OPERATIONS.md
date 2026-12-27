@@ -52,8 +52,8 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 1. 各サイトで `git status -sb` を実行し、送信対象の差分を確認します。
 2. 下表の方法で更新し、原著・出典、数式、単位、図と演習の答えを確認します。個別の README に詳細があります。
 3. 親フォルダの `.\test` または `.\test-all` で Review・Notes・Tools・AI の単体テストを実行します。Tools と AI は各フォルダの `.\test` でも実行できます。ヘッダーは bussei の portal/.vitepress/theme/brand.css を編集し、bussei で `node migration/sync.mjs --write` を実行します。
-4. 親フォルダまたは bussei で `.\up-all` を1回実行します。全6サイトの main、送信先、ステージ状態を確認し、履歴を並列に各1回だけ取得します。競合がなければ公開対象を順に送信します。通常の一括更新では変更も未送信コミットもないサイトを省きます。Reviewの下書き・用語集の確認とポータルの新着・タイトル更新は、他サイトへの反映があるため毎回行います。本文検索用のキャッシュはGitHub Actionsで取得します。LLM は site 以下の静的ファイルを使い、共通CSSと参照URLを自動更新します。lab 以下の開発ファイルは送りません。実行中は別の端末から重ねて実行しないでください。
-5. 各リポジトリの GitHub Actions で公開結果を確認します。変更のないサイトには新しいコミットを作りません。ポータルの新着は各サイトの /digest.json から取得します。
+4. 親フォルダまたは bussei で `.\up-all` を1回実行します。全6サイトの main、送信先、ステージ状態を確認し、履歴を並列に各1回だけ取得します。競合がなければ公開対象を順に送信します。通常の一括更新では変更も未送信コミットもないサイトを省きます。Reviewの下書きと校閲済みの用語は毎回確認します。ポータルの新着と検索データはローカルで取得しません。LLM は site 以下の静的ファイルを使い、共通CSSと参照URLを自動更新します。lab 以下の開発ファイルは送りません。実行中は別の端末から重ねて実行しないでください。
+5. 各リポジトリの GitHub Actions で公開結果を確認します。変更のないサイトには新しいコミットを作りません。ポータルのGitHub Actionsはmainへの送信時、手動実行時、6時間ごとの定期実行時に、Review・Notes・Tools・Data & AIの新着、タイトル、本文検索データを並列取得します。各サイトの公開が間に合わない場合は次の定期実行で反映します。
 
 | サイト | 個別の更新 |
 | --- | --- |
@@ -79,14 +79,14 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 
 ## 日英対訳用語集
 
-通常の `.\up-all` は、Reviewの公開対象の下書きを取り込んだ後、最初の送信前に共有辞書を更新します。日本語版だけを公開するときと個別公開では自動校閲しません。
+通常の `.\up-all` はReviewの下書きを取り込み、公開記事の出典・注目論文・解説が校閲時と一致する結果だけを送信前に反映します。日本語版だけの公開と個別公開では同期しません。
 
-- Reviewの目次に載る記事の第8章から、既存の日本語名・英語名、別名、除外語を除きます。Codexで新規候補を校閲し、英語名と日英の定義を作成します。既存項目の定義・出典やサイト独自の対訳を維持し、全5サイトの辞書に反映します。
+- 下書き保存時に、目次の掲載記事と未公開の下書きのうち追加・変更分から第8章の用語を抽出します。既存の用語・別名・除外語を除き、GPTが新規候補を校閲し、英語名と日英の定義を作成します。
 - 保留語はReviewの記事に記載された原著PDFを使いGPTが再審査します。根拠の原文を照合し、採用時は第8章と日英の定義を同期します。同義語は `migration/english/glossary-aliases.json` に、記事内だけで用いる語は `migration/english/glossary-exclusions.json` に記録します。除外は見出し単位で共通用語集全体に適用し、以後のログには表示しません。
-- `review-bussei/data/editorial/glossary-review.json` に出典・ページ・理由と修正内容を保存します。未解決分は `review-bussei/data/editorial/glossary-hold.json` に残し、原稿の変更を待たずに次回再審査します。通信失敗時も未処理分を再試行します。保留だけでは記事公開は止めず、辞書ファイルの破損や再審査中の原稿との不一致は送信前に停止します。
+- `review-bussei/data/editorial/glossary-review.json` に校閲結果と根拠を保存します。未校閲・未解決の語は `glossary-hold.json` に残し、記事の公開は続けます。次回の下書き保存時かReviewでの `python -B scripts/auto_glossary.py` 実行時に再試行します。公開時はGPTも原著の取得も実行しません。
 - 手動登録時は英語名を `migration/english/labels.json` に、英語の定義を `portal/.vitepress/theme/glossary-en.json` に追加します。新しい日本語定義は記事の説明の第1文を使い、必要に応じて `migration/glossary.mjs` の `definitions` に指定します。既存の日本語定義は `migration/english/glossary.json` で管理します。
 - bussei フォルダーで `node migration/glossary.mjs --check` を実行すると、書き換えずに未反映の差分と要確認語を表示します。自動処理で保留済みの語は警告として扱います。`node --test migration/glossary.test.mjs migration/english.test.mjs` で整合性を検査できます。
 
 ## ポータルの本文検索
 
-ローカルでは Review、Notes、Tools、Data & AI を先にビルドし、それぞれの `.vitepress/dist/search-content.json` を用意してからポータルをビルドします。公開時には4サイトの配信後にポータルの更新処理を実行します。ポータルの `node refresh.mjs` は公開中の索引を `.vitepress/cache/federated` に取得します。このキャッシュがある場合はローカルの成果物より優先されます。ビルドログで `Pagefind records` の件数と `Title search only` 警告の有無を確認してください。本文索引がないサイトのタイトル検索には同梱の一覧を使います。
+ローカルでは Review、Notes、Tools、Data & AI を先にビルドし、それぞれの `.vitepress/dist/search-content.json` を用意してからポータルをビルドします。GitHub Actionsではビルド前に実行する `node refresh.mjs` は公開中の索引を `.vitepress/cache/federated` に取得します。このキャッシュがある場合はローカルの成果物より優先されます。ビルドログで `Pagefind records` の件数と `Title search only` 警告の有無を確認してください。本文索引がないサイトのタイトル検索には同梱の一覧を使います。

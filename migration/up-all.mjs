@@ -81,12 +81,12 @@ function syncHeader(folder){
     writeFileSync(target,source)
   }
 }
-function pinEnglish(folder,repo,feedsChanged){
+function pinEnglish(folder,repo){
  const prefix=repo==='bussei'?'portal/':''
  const revision=prefix+'.vitepress/theme/english-revision.mjs'
  const paths=[prefix+'src',prefix+'.vitepress',...(repo==='ai.bussei'?['data']:[]),...englishPaths(repo).map(p=>':(exclude)'+p),':(exclude)'+revision]
  const changes=git(folder,'status','--porcelain','--',...paths)
- if(!changes&&!(repo==='bussei'&&feedsChanged)){console.log(repo+'  日本語の更新なし');return false}
+ if(!changes){console.log(repo+'  日本語の更新なし');return false}
  const previous=JSON.parse(git(folder,'show','HEAD:'+revision).replace(/^export default /,''))
  const pin=previous.revision&&!previous.selected.length?previous.revision:git(folder,'rev-parse','HEAD')
  console.log(repo+'  日本語のみ。英語版の基準 '+pin.slice(0,7)+'\n'+changes)
@@ -111,7 +111,7 @@ function publishLLM(folder,remote){
   if(git(folder,'rev-parse','HEAD')!==remote)run(folder,'git',['push','origin','main'])
 }
 
-let folder=base,feedsChanged=false
+let folder=base
 try {
   // 全サイトの送信先と履歴を確認してから公開を始める。
   await Promise.all(targets.map(prepare))
@@ -135,7 +135,6 @@ try {
     const remote=remotes.get(repo)
     const env={...process.env,BUSSEI_FETCHED_MAIN:remote}
     // Review may import drafts and change the shared glossary even with a clean tree.
-    if(repo==='bussei'&&!jaOnly)run(join(folder,'portal'),process.execPath,['refresh.mjs'],env)
     if(repo!=='review.bussei'&&!jaOnly&&unchanged(folder,repo,remote)){
       console.log(repo+'  変更なし')
       continue
@@ -144,9 +143,8 @@ try {
     if(repo==='llm.bussei'){
       publishLLM(folder,remote)
     }else{
-      const prepared=jaOnly?pinEnglish(folder,repo,feedsChanged):true
+      const prepared=jaOnly?pinEnglish(folder,repo):true
       if(!prepared)continue
-      feedsChanged=true
       const args=['/d','/c','.\\up.cmd']
       if(name==='review-bussei' && !jaOnly)args.push('--drafts','--glossary')
       try{run(folder,process.env.ComSpec || 'cmd.exe',args,env)}

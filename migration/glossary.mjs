@@ -1,5 +1,5 @@
 import {mergeTerms,heading,reviseArticle} from './glossary-merge.mjs'
-import {existsSync,readFileSync,writeFileSync} from 'node:fs'
+import {existsSync,readFileSync,statSync,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const read=path=>readFileSync(root+path,'utf8')
@@ -26,9 +26,23 @@ const definitions=new Map([
  ['有限サイズスケーリング','系の大きさによる観測量の変化を比較し、無限に大きな系での臨界挙動を推定する方法。'],
  ['位相コヒーレンス','異なる経路を進む量子状態の相対位相が保たれ、再び合流したときに干渉できる性質。']
 ])
+const automatic=process.argv.includes('--auto')
+const {articles,decisions}=automatic?JSON.parse(readFileSync(0,'utf8')):{decisions:{}}
 const candidates=[]
 for(const [,slug] of read('review-bussei/src/index.md').matchAll(/^- \[.*?\]\(((?:topic|focus)\/[\w/-]+)\)$/gm)){
- const section=read('review-bussei/src/'+slug+'.md').split(/^## (?:8[.．]\s*)?キーワード解説.*$/m)[1]?.split(/^## /m)[0]||''
+ const file='review-bussei/src/'+slug+'.md'
+ if(automatic){
+  const page=articles[slug]
+  const info=statSync(root+file,{bigint:true})
+  if(!page||page.stamp[0]!==String(info.mtimeNs)||page.stamp[1]!==Number(info.size))
+    throw Error('用語集の同期中に原稿が変更されました '+slug)
+  for(const [word,note] of page.terms){
+   const definition=definitions.get(word)??note.match(/^[^\n。]+。/)?.[0]??''
+   candidates.push({word,slug,definition})
+  }
+  continue
+ }
+ const section=read(file).split(/^## (?:8[.．]\s*)?キーワード解説.*$/m)[1]?.split(/^## /m)[0]||''
  for(const block of section.split(/^### /m).slice(1)){
   const [raw,...body]=block.split(/\r?\n/)
   const word=heading(raw)
@@ -43,8 +57,6 @@ const rows=JSON.parse(read(source+'/glossary.json'))
 const sites=['bussei/portal','notes-bussei','tools-bussei','ai-bussei','review-bussei']
 const dirs=sites.map(site=>site+'/.vitepress/theme/english')
 const localLabels=dirs.map(dir=>JSON.parse(read(dir+'/labels.json')))
-const automatic=process.argv.includes('--auto')
-const decisions=automatic?JSON.parse(readFileSync(0,'utf8')):{}
 const {terms,added,linked,pending,skipped}=mergeTerms({
  rows,labels,notes:englishNotes,aliases,excluded,candidates,decisions,localLabels
 })
@@ -54,7 +66,7 @@ const held=!automatic&&existsSync(report)?JSON.parse(readFileSync(report,'utf8')
 for(const [word,item] of Object.entries(pending)){
  if(decisions[word]?.paper)item.answer=decisions[word].answer
  const previous=held[word]?.source===item.source?held[word]:null
- console.warn('要確認',word,previous?.reason??item.reason,item.source)
+ if(!automatic)console.warn('要確認',word,previous?.reason??item.reason,item.source)
  if(!automatic&&!previous)process.exitCode=1
 }
 
@@ -72,10 +84,13 @@ for(const [path,group] of revisions){
  const original=read(path)
  const next=reviseArticle(original,group)
  if(original!==next)changes.push({path,original,next})
- // A retry of include_drafts must see identical bytes in the two copies.
+ // include_drafts reads utf-8-sig with universal newlines before writing to src/.
  const draft=path.replace('review-bussei/src/','review-bussei/data/editorial/src/')
- if(original!==next&&existsSync(root+draft)&&read(draft)===original)
-   changes.push({path:draft,original,next})
+ if(original!==next&&existsSync(root+draft)){
+   const raw=read(draft)
+   if(raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')===original)
+     changes.push({path:draft,original:raw,next})
+ }
 }
 function sync(path,data,indent=2){
  const original=read(path)

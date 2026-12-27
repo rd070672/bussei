@@ -3,10 +3,6 @@ const sites=['review','notes','tools','ai']
 const indexPath = 'src/public/search-index.json'
 const index = JSON.parse(readFileSync(indexPath,'utf8'))
 
-function update(path,data,indent){
-  const next=JSON.stringify(data,null,indent)+'\n'
-  if(readFileSync(path,'utf8')!==next)writeFileSync(path,next)
-}
 // 一つのサイトの更新中にも他サイトの新着を取り込む。失敗時は同梱の一覧を残す。
 async function news(name){
   try {
@@ -20,7 +16,7 @@ async function news(name){
     const unique = [...new Map(items.map(item=>[item.path,item])).values()]
     // 公開切替時に旧版（3件）がキャッシュから返っても、同梱した一覧を縮めない。
     if (unique.length < Math.min(limit,20)) throw Error('配信件数不足のため同梱版を使用')
-    update('src/feed-'+name+'.json',unique.slice(0,limit),2)
+    writeFileSync('src/feed-'+name+'.json',JSON.stringify(unique.slice(0,limit),null,2)+'\n')
   } catch (e) { console.warn('::warning::'+name+' の新着を取得できません。'+e.message) }
 }
 
@@ -36,10 +32,6 @@ async function titles(name){
     index[name] = pages
   } catch (error) { console.warn('::warning::Using bundled search index for '+name, error.message) }
 }
-await Promise.all(sites.flatMap(name=>[news(name),titles(name)]))
-update(indexPath,index)
-
-// The full-text cache is not committed. The Pages build fetches its own copy.
 async function search(host){
  try{
   const r=await fetch('https://'+host+'.bussei.jp/search-content.json',{signal:AbortSignal.timeout(30000)})
@@ -49,7 +41,6 @@ async function search(host){
   writeFileSync('.vitepress/cache/federated/'+host+'.json',JSON.stringify(docs))
  }catch(e){console.warn('::warning::Title search only: '+host,e.message)}
 }
-if(!process.env.BUSSEI_FETCHED_MAIN){
- mkdirSync('.vitepress/cache/federated',{recursive:true})
- await Promise.all(Object.keys(index).map(search))
-}
+mkdirSync('.vitepress/cache/federated',{recursive:true})
+await Promise.all(sites.flatMap(name=>[news(name),titles(name),search(name)]))
+writeFileSync(indexPath,JSON.stringify(index)+'\n')
