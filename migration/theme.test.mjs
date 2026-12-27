@@ -1,3 +1,5 @@
+import {fileURLToPath} from 'node:url'
+import {syncLLM} from './llm-site.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
@@ -18,8 +20,7 @@ for(const site of ['review','notes','tools','ai']){
 
 const llm = path('../../llm-bussei/site/')
 test('LLM uses current navigation styles and working localized question links', {skip:!existsSync(llm)}, ()=>{
-  const css = read(new URL('brand.css',portal)).replace(/[ \t]+$/gm,'').trimEnd()
-  assert.ok(read(new URL('portal.css',llm)).startsWith(css),'Regenerate the LLM portal stylesheet.')
+  assert.deepEqual(syncLLM(fileURLToPath(llm)), [], 'Run node migration/sync.mjs --write')
   for(const prefix of ['','en/'])for(const page of ['','faq/']){
     const html = read(new URL(prefix+page+'index.html',llm))
     const nav = html.match(/<nav class="bussei-strip"[^>]*>(.*?)<\/nav>/s)?.[1]
