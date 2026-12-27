@@ -1,11 +1,12 @@
-import {mergeTerms,heading} from './glossary-merge.mjs'
+import {mergeTerms,heading,reviseArticle} from './glossary-merge.mjs'
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const read=path=>readFileSync(root+path,'utf8')
 const check=process.argv.includes('--check')
 const source='bussei/migration/english'
-const excluded=new Set(JSON.parse(read(source+'/glossary-exclusions.json')))
+const exclusionFile=source+'/glossary-exclusions.json'
+const excluded=new Set(JSON.parse(read(exclusionFile)))
 const labelText=read(source+'/labels.json')
 const labels=JSON.parse(labelText)
 const englishNotes=JSON.parse(read('bussei/portal/.vitepress/theme/glossary-en.json'))
@@ -44,13 +45,14 @@ const dirs=sites.map(site=>site+'/.vitepress/theme/english')
 const localLabels=dirs.map(dir=>JSON.parse(read(dir+'/labels.json')))
 const automatic=process.argv.includes('--auto')
 const decisions=automatic?JSON.parse(readFileSync(0,'utf8')):{}
-const {terms,added,linked,pending}=mergeTerms({
+const {terms,added,linked,pending,skipped}=mergeTerms({
  rows,labels,notes:englishNotes,aliases,excluded,candidates,decisions,localLabels
 })
 if(!terms.length)throw Error('Missing keywords')
 const report=root+'review-bussei/data/editorial/glossary-hold.json'
 const held=!automatic&&existsSync(report)?JSON.parse(readFileSync(report,'utf8')):{}
 for(const [word,item] of Object.entries(pending)){
+ if(decisions[word]?.paper)item.answer=decisions[word].answer
  const previous=held[word]?.source===item.source?held[word]:null
  console.warn('要確認',word,previous?.reason??item.reason,item.source)
  if(!automatic&&!previous)process.exitCode=1
@@ -58,6 +60,23 @@ for(const [word,item] of Object.entries(pending)){
 
 // Prepare and verify all destinations before touching any one of them.
 const changes=[]
+const revisions=new Map()
+for(const word of [...skipped,...added,...Object.keys(linked)]){
+ const decision=decisions[word]
+ if(!decision?.note)continue
+ const path='review-bussei/'+decision.source
+ if(!revisions.has(path))revisions.set(path,new Map())
+ revisions.get(path).set(word,decision)
+}
+for(const [path,group] of revisions){
+ const original=read(path)
+ const next=reviseArticle(original,group)
+ if(original!==next)changes.push({path,original,next})
+ // A retry of include_drafts must see identical bytes in the two copies.
+ const draft=path.replace('review-bussei/src/','review-bussei/data/editorial/src/')
+ if(original!==next&&existsSync(root+draft)&&read(draft)===original)
+   changes.push({path:draft,original,next})
+}
 function sync(path,data,indent=2){
  const original=read(path)
  if(JSON.stringify(JSON.parse(original))===JSON.stringify(data))return
@@ -68,6 +87,7 @@ sync(source+'/glossary.json',terms,1)
 sync(source+'/labels.json',labels)
 sync('bussei/portal/.vitepress/theme/glossary-en.json',englishNotes)
 sync(aliasFile,aliases)
+sync(exclusionFile,[...excluded])
 for(const [i,dir] of dirs.entries()){
  const local=localLabels[i]
  for(const [word,name] of terms)local[word]=name
@@ -96,4 +116,5 @@ if(check){
 }
 console.log('用語集 '+terms.length+'語　追加 '+added.length+'語　別名 '+Object.keys(linked).length+'語　保留 '+Object.keys(pending).length+'語')
 if(added.length)console.log('追加語',added.join('、'))
+if(skipped.length)console.log('記事内のみ',skipped.join('、'))
 for(const [word,target] of Object.entries(linked))console.log('別名',word,'→',target)

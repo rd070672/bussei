@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {mergeTerms,key,heading} from './glossary-merge.mjs'
+import {mergeTerms,key,heading,reviseArticle} from './glossary-merge.mjs'
 
 function run(extra={}){
  const data={
@@ -14,6 +14,33 @@ function run(extra={}){
 const source='src/topic/test.md'
 const candidate=word=>({word,slug:'topic/test'})
 const add={source,answer:'ADD | Phonon | 結晶の格子振動を量子化した準粒子。 | A quantum of lattice vibration.'}
+
+test('only sourced article-specific terms are excluded, persistently',()=>{
+ const decision={source,answer:'EXCLUDE',page:3,evidence:'specific to our setup',reason:'この装置の定義'}
+ const candidates=[candidate('固有語'),candidate('未確認')]
+ const decisions={固有語:decision,未確認:{...decision,evidence:''}}
+ const first=run({candidates,decisions})
+ assert.deepEqual(first.skipped,['固有語'])
+ assert.deepEqual(Object.keys(first.pending),['未確認'])
+ const next=run({excluded:first.data.excluded,candidates:[candidate('固 有 語')]})
+ assert.deepEqual(next.skipped,[])
+ assert.deepEqual(next.pending,{})
+})
+
+test('updates only verified notes and footer, including multiple terms per paper',()=>{
+ const header='- 注目論文：[論文](https://arxiv.org/abs/2612.12345v1)\n### 甲語\n旧文。'
+ const tail='## 9. まとめ\n### 甲語\n旧文。\n（本文1,200字・読了目安 約2分）'
+ const source=header+'\n## 8. キーワード解説\n### 甲語\n\n旧文。\n\n### 乙語（例）\n式 $a$。\n\n'+tail
+ const item={paper:'https://arxiv.org/pdf/2612.12345v1',original:'旧文。',note:'新しい文。'}
+ const edits=new Map([['甲語',item],['乙語',{...item,original:'式 $a$。',note:'数式 $a$。'}]])
+ for(const eol of ['\n','\r\n']){
+  const text=source.replaceAll('\n',eol)
+  assert.equal(reviseArticle(text,edits),text.replace('\n\n旧文。'.replaceAll('\n',eol),eol+eol+'新しい文。')
+    .replace('式 $a$。','数式 $a$。').replace('1,200','1,203'))
+ }
+ assert.throws(()=>reviseArticle(source.replace('式 $a$。','編集中。'),edits))
+ assert.throws(()=>reviseArticle(source.replace('v1','v2'),edits))
+})
 
 test('new bilingual terms, aliases, exclusions and ambiguous candidates stay separate',()=>{
  const result=run({

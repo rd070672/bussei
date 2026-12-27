@@ -1,13 +1,41 @@
 // Synchronize only the dictionary. UI translations differ between sites.
 // Match Python's html.unescape for characters escaped by Review's Markdown writer.
-export function heading(raw){
+function decode(raw){
  const entities={amp:'&',quot:'"',lt:'<',gt:'>',apos:"'",nbsp:' '}
- const text=raw.replace(/&(amp|quot|lt|gt|apos|nbsp|#\d+|#x[\da-f]+);/gi,(original,token)=>{
+ return raw.replace(/&(amp|quot|lt|gt|apos|nbsp|#\d+|#x[\da-f]+);/gi,(original,token)=>{
    if(token[0]!=='#')return entities[token.toLowerCase()]
    const n=token[1].toLowerCase()==='x'?parseInt(token.slice(2),16):Number(token.slice(1))
    return n>0&&n<=0x10ffff?String.fromCodePoint(n):original
  })
- return text.split(/[（(]/,1)[0].trim()
+}
+
+export function heading(raw){
+ return decode(raw).split(/[（(]/,1)[0].trim()
+}
+
+// Only the glossary contributes a delta to the footer. Reading time excludes it.
+const lengthOf = text => [...text.replace(/\${1,2}[^$]+\${1,2}|\s+/gu,'')].length
+export function reviseArticle(text,revisions){
+ const section = /^## (?:8[.．][ \t]*)?キーワード解説.*$(?:\r?\n(?!## ).*)*/m
+ const main = text.match(/^- 注目論文[：:\s].*?\(https:\/\/arxiv\.org\/abs\/(\d{4}\.\d{4,5})(v\d+)?\)(.*)$/m)
+ const version = main?.[2]??main?.[3].match(/\bv\d+\b/)?.[0]
+ const applied = new Set()
+ let delta = 0
+ const updated = text.replace(section, part=>part.replace(
+   /^### (.+)\r?\n([\s\S]*?)(?=^### |(?![\s\S]))/gm,(block,title,body)=>{
+     const word=heading(title), change=revisions.get(word)
+     if(!change)return block
+     const {original,note,paper}=change
+     if(applied.has(word)||decode(body.trim().replace(/\r\n/g,'\n'))!==original||!main||
+        !paper.startsWith('https://arxiv.org/pdf/'+main[1]+'v')||(version&&!paper.endsWith(version)))
+       throw Error('再審査中に記事が変更されました '+word)
+     applied.add(word)
+     delta+=lengthOf(note)-lengthOf(original)
+     return block.slice(0,block.length-body.length)+body.replace(body.trim(),()=>note)
+   }))
+ if(applied.size!==revisions.size)throw Error('再審査したキーワードの位置が一致しません')
+ return updated.replace(/（本文([\d,]+)字・読了目安/,(_,count)=>
+   '（本文'+(Number(count.replaceAll(',',''))+delta).toLocaleString('ja-JP')+'字・読了目安')
 }
 
 export function key(value){
@@ -42,7 +70,7 @@ export function mergeTerms({rows, labels, notes, aliases, excluded, candidates, 
    if(!notes[word]||!labels[word]) throw Error('既存の用語の対訳が不足しています '+word)
    remember([word,labels[word],row[2],row[3]])
  }
- const pending = {}, linked = {}, added = []
+ const pending = {}, linked = {}, added = [], skipped = []
  for(const {word,slug,definition} of candidates){
    const id=key(word)
    if(!id||known.has(id))continue
@@ -55,6 +83,10 @@ export function mergeTerms({rows, labels, notes, aliases, excluded, candidates, 
    // Manually registered bilingual entries take priority over generated candidates.
    if(Object.hasOwn(labels,word)&&Object.hasOwn(notes,word)){
      name=labels[word];ja=definition;en=notes[word]
+   }else if(kind==='EXCLUDE'&&parts.length===1&&choice.evidence&&choice.page&&choice.reason){
+     excluded.add(word)
+     skipped.push(word)
+     continue
    }else if(kind==='ALIAS'&&parts.length===2&&terms.has(name)){
      linked[word]=name
      continue
@@ -79,5 +111,5 @@ export function mergeTerms({rows, labels, notes, aliases, excluded, candidates, 
    added.push(word)
  }
  Object.assign(aliases,linked)
- return {terms:[...terms.values()].sort((a,b)=>a[0].localeCompare(b[0],'ja')),added,linked,pending}
+ return {terms:[...terms.values()].sort((a,b)=>a[0].localeCompare(b[0],'ja')),added,linked,pending,skipped}
 }

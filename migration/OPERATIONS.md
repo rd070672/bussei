@@ -82,8 +82,8 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 通常の `.\up-all` は、Reviewの公開対象の下書きを取り込んだ後、最初の送信前に共有辞書を更新します。日本語版だけを公開するときと個別公開では自動校閲しません。
 
 - Reviewの目次に載る記事の第8章から、既存の日本語名・英語名、別名、除外語を除きます。Codexで新規候補を校閲し、英語名と日英の定義を作成します。既存項目の定義・出典やサイト独自の対訳を維持し、全5サイトの辞書に反映します。
-- 重複と判定した別名は `migration/english/glossary-aliases.json` に記録します。定義が曖昧な語や既存の英語名と競合する語は公開せず、理由と出典を `review-bussei/data/editorial/glossary-hold.json` に残します。用語の保留だけでは記事の公開は止まりません。
-- 同じ原稿の保留判定は `review-bussei/data/editorial/glossary-review.json` に保存します。原稿の該当箇所を直すと再審査します。Codexの通信失敗や利用枠不足で未処理となった分は次回再試行します。辞書ファイルに破損がある場合は送信前に停止します。
+- 保留語はReviewの記事に記載された原著PDFを使いGPTが再審査します。根拠の原文を照合し、採用時は第8章と日英の定義を同期します。同義語は `migration/english/glossary-aliases.json` に、記事内だけで用いる語は `migration/english/glossary-exclusions.json` に記録します。除外は見出し単位で共通用語集全体に適用し、以後のログには表示しません。
+- `review-bussei/data/editorial/glossary-review.json` に出典・ページ・理由と修正内容を保存します。未解決分は `review-bussei/data/editorial/glossary-hold.json` に残し、原稿の変更を待たずに次回再審査します。通信失敗時も未処理分を再試行します。保留だけでは記事公開は止めず、辞書ファイルの破損や再審査中の原稿との不一致は送信前に停止します。
 - 手動登録時は英語名を `migration/english/labels.json` に、英語の定義を `portal/.vitepress/theme/glossary-en.json` に追加します。新しい日本語定義は記事の説明の第1文を使い、必要に応じて `migration/glossary.mjs` の `definitions` に指定します。既存の日本語定義は `migration/english/glossary.json` で管理します。
 - bussei フォルダーで `node migration/glossary.mjs --check` を実行すると、書き換えずに未反映の差分と要確認語を表示します。自動処理で保留済みの語は警告として扱います。`node --test migration/glossary.test.mjs migration/english.test.mjs` で整合性を検査できます。
 
