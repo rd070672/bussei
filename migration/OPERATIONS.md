@@ -80,11 +80,13 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 
 ## 日英対訳用語集
 
-5サイトのリポジトリを同じ親フォルダに置き、bussei で次の順に実行します。
+通常の `.\up-all` は、Reviewの公開対象の下書きを取り込んだ後、最初の送信前に共有辞書を更新します。`--check`、`--build`、`--status`、日本語限定の `--ja` と個別の `up` では自動校閲しません。
 
-1. `node migration/glossary.mjs --check` で Review の「キーワード解説」と各サイトの辞書を照合します。この操作はファイルを書き換えません。要確認の語と記事のパス、未反映のファイルを表示します。
-2. `migration/english/labels.json` に英語の用語名、`portal/.vitepress/theme/glossary-en.json` に英語の定義を登録します。どちらも日本語の見出しをキーにします。同じ語が再登場したときは最新の記事に出典が移るため、日英の意味が一致するか確認してください。文脈に依存する説明や数式を含む定義は `migration/glossary.mjs` の `definitions` に独立した日本語の説明を書きます。
-3. `node migration/glossary.mjs` で各サイトに用語集と対訳辞書を反映し、`node --test migration/english.test.mjs` で重複や定義の欠落を確認します。
+- Reviewの目次に載る記事の第8章から、既存の日本語名・英語名、別名、除外語を除きます。Codexで新規候補を校閲し、英語名と日英の定義を作成します。既存項目の定義・出典やサイト独自の対訳を維持し、全5サイトの辞書に反映します。
+- 重複と判定した別名は `migration/english/glossary-aliases.json` に記録します。定義が曖昧な語や既存の英語名と競合する語は公開せず、理由と出典を `review-bussei/data/editorial/glossary-hold.json` に残します。用語の保留だけでは記事の公開は止まりません。
+- 同じ原稿の保留判定は `review-bussei/data/editorial/glossary-review.json` に保存します。原稿の該当箇所を直すと再審査します。Codexの通信失敗や利用枠不足で未処理となった分は次回再試行します。辞書ファイルに破損がある場合は送信前に停止します。
+- 手動登録時は英語名を `migration/english/labels.json` に、英語の定義を `portal/.vitepress/theme/glossary-en.json` に追加します。新しい日本語定義は記事の説明の第1文を使い、必要に応じて `migration/glossary.mjs` の `definitions` に指定します。既存の日本語定義は `migration/english/glossary.json` で管理します。
+- bussei フォルダーで `node migration/glossary.mjs --check` を実行すると、書き換えずに未反映の差分と要確認語を表示します。自動処理で保留済みの語は警告として扱います。`node --test migration/glossary.test.mjs migration/english.test.mjs` で整合性を検査できます。
 
 ## ポータルの本文検索
 

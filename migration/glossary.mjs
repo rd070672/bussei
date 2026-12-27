@@ -1,5 +1,5 @@
-// Run from any sibling checkout after reviewing new bilingual terminology.
-import {readFileSync,writeFileSync} from 'node:fs'
+import {mergeTerms,heading} from './glossary-merge.mjs'
+import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const read=path=>readFileSync(root+path,'utf8')
@@ -25,43 +25,75 @@ const definitions=new Map([
  ['有限サイズスケーリング','系の大きさによる観測量の変化を比較し、無限に大きな系での臨界挙動を推定する方法。'],
  ['位相コヒーレンス','異なる経路を進む量子状態の相対位相が保たれ、再び合流したときに干渉できる性質。']
 ])
-// These terms describe the assistant and link to its guide rather than a Review article.
-const terms=new Map([
- ['大規模言語モデル',['大規模言語モデル',labels['大規模言語モデル'],'大量の文章などを学習し、文脈から次に続く語や語の一部を予測して文章を生成するモデル。Bussei LLM では回答候補の選択や要約に利用できる。','llm/faq/']],
- ['意味検索',['意味検索',labels['意味検索'],'質問と資料をそれぞれ数値のベクトルで表し、その近さを使って表現の異なる関連資料を探す方法。','llm/faq/']],
- ['端末内推論',['端末内推論',labels['端末内推論'],'ダウンロードしたモデルを利用者の端末で実行し、入力に対する予測や回答を求める処理。','llm/faq/']]
-])
-const pending=new Map()
+const candidates=[]
 for(const [,slug] of read('review-bussei/src/index.md').matchAll(/^- \[.*?\]\(((?:topic|focus)\/[\w/-]+)\)$/gm)){
  const section=read('review-bussei/src/'+slug+'.md').split(/^## (?:8[.．]\s*)?キーワード解説.*$/m)[1]?.split(/^## /m)[0]||''
  for(const block of section.split(/^### /m).slice(1)){
   const [raw,...body]=block.split(/\r?\n/)
-  const word=raw.split(/[（(]/)[0].trim()
-  if(excluded.has(word)||terms.has(word)||pending.has(word))continue
+  const word=heading(raw)
   const definition=definitions.get(word)??body.join('\n').trim().match(/^[^\n。]+。/)?.[0]??''
-  const english=labels[word]
-  if(!english||!englishNotes[word]?.trim()||word.length<2||word.length>25||english.length>100||/[\[\]{}<>$*\\]|[ぁ-ヶ一-龯]/.test(english)||
-     definition.length<12||definition.length>144||/[\[\]{}<>$*\\]|^(この|ここで|今回|本論文|本研究)/.test(definition)){
-   pending.set(word,slug)
-   continue
-  }
-  terms.set(word,[word,english,definition.trim(),slug])
+  candidates.push({word,slug,definition})
  }
 }
-for(const [word,slug] of pending)console.warn('要確認',word,slug)
-if(pending.size)throw Error('Review the Japanese definition, English term and English definition before syncing.')
-if(!terms.size)throw Error('Missing keywords')
-const rows=[...terms.values()].sort((a,b)=>a[0].localeCompare(b[0],'ja'))
-const glossary=JSON.stringify(rows,null,1)+'\n'
-function sync(path,content){
- if(read(path).replaceAll('\r\n','\n')===content.replaceAll('\r\n','\n'))return
- if(check){console.error('未反映',path);process.exitCode=1}
- else writeFileSync(root+path,content)
+
+const aliasFile=source+'/glossary-aliases.json'
+const aliases=JSON.parse(read(aliasFile))
+const rows=JSON.parse(read(source+'/glossary.json'))
+const sites=['bussei/portal','notes-bussei','tools-bussei','ai-bussei','review-bussei']
+const dirs=sites.map(site=>site+'/.vitepress/theme/english')
+const localLabels=dirs.map(dir=>JSON.parse(read(dir+'/labels.json')))
+const automatic=process.argv.includes('--auto')
+const decisions=automatic?JSON.parse(readFileSync(0,'utf8')):{}
+const {terms,added,linked,pending}=mergeTerms({
+ rows,labels,notes:englishNotes,aliases,excluded,candidates,decisions,localLabels
+})
+if(!terms.length)throw Error('Missing keywords')
+const report=root+'review-bussei/data/editorial/glossary-hold.json'
+const held=!automatic&&existsSync(report)?JSON.parse(readFileSync(report,'utf8')):{}
+for(const [word,item] of Object.entries(pending)){
+ const previous=held[word]?.source===item.source?held[word]:null
+ console.warn('要確認',word,previous?.reason??item.reason,item.source)
+ if(!automatic&&!previous)process.exitCode=1
 }
-sync(source+'/glossary.json',glossary)
-for(const site of ['bussei/portal','notes-bussei','tools-bussei','ai-bussei','review-bussei']){
- const dir=site+'/.vitepress/theme/english'
- sync(dir+'/glossary.json',glossary)
- sync(dir+'/labels.json',labelText)
+
+// Prepare and verify all destinations before touching any one of them.
+const changes=[]
+function sync(path,data,indent=2){
+ const original=read(path)
+ if(JSON.stringify(JSON.parse(original))===JSON.stringify(data))return
+ const next=JSON.stringify(data,null,indent)+'\n'
+ changes.push({path,original,next})
 }
-console.log(rows.length+' terms')
+sync(source+'/glossary.json',terms,1)
+sync(source+'/labels.json',labels)
+sync('bussei/portal/.vitepress/theme/glossary-en.json',englishNotes)
+sync(aliasFile,aliases)
+for(const [i,dir] of dirs.entries()){
+ const local=localLabels[i]
+ for(const [word,name] of terms)local[word]=name
+ sync(dir+'/glossary.json',terms,1)
+ sync(dir+'/labels.json',local)
+}
+if(check){
+ for(const {path} of changes)console.error('未反映',path)
+ if(changes.length)process.exitCode=1
+}else if(!process.exitCode){
+ const written=[]
+ try{
+   for(const file of changes){
+     if(read(file.path)!==file.original)throw Error('同期中に変更されました '+file.path)
+     written.push(file)
+     writeFileSync(root+file.path,file.next)
+   }
+ }catch(err){
+   for(const {path,original} of written.reverse())writeFileSync(root+path,original)
+   throw err
+ }
+ if(automatic){
+   const text=JSON.stringify(pending,null,2)+'\n'
+   if(!existsSync(report)||readFileSync(report,'utf8')!==text)writeFileSync(report,text)
+ }
+}
+console.log('用語集 '+terms.length+'語　追加 '+added.length+'語　別名 '+Object.keys(linked).length+'語　保留 '+Object.keys(pending).length+'語')
+if(added.length)console.log('追加語',added.join('、'))
+for(const [word,target] of Object.entries(linked))console.log('別名',word,'→',target)

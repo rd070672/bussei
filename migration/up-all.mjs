@@ -133,7 +133,7 @@ try {
       if(!prepared)continue
       feedsChanged=true
       const args=['/d','/c','up.cmd']
-      if(name==='review-bussei' && !jaOnly) args.push('--drafts')
+      if(name==='review-bussei' && !jaOnly) args.push('--drafts','--glossary')
       try{run(folder,process.env.ComSpec || 'cmd.exe',args)}
       finally{if(typeof prepared==='function')prepared()}
       console.log(repo+'  '+git(folder,'rev-parse','--short','HEAD')+'  https://github.com/rd070672/'+repo+'/actions')
