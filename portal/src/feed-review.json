@@ -1,5 +1,10 @@
 [
   {
+    "title": "量子磁石から一つの励起を送り出す――臨界イジング鎖のマヨラナ波束と遠距離相関",
+    "path": "/topic/2612/2026-12-27_majorana-pulses-critical-ising-chain",
+    "detail": "2026-12-27 ・ 磁性"
+  },
+  {
     "title": "自己推進粒子はなぜ探針を溶媒より低温に保てるのか",
     "path": "/topic/2612/2026-12-26_nonlinear-active-bath-cooling",
     "detail": "2026-12-26 ・ 統計物理"
@@ -143,10 +148,5 @@
     "title": "MatterGen2は高誘電率材料をどこまで設計できたか――260の候補と79の結晶構造型",
     "path": "/topic/2612/2026-12-17_mattergen2-high-k-dielectrics",
     "detail": "2026-12-17 ・ 材料科学"
-  },
-  {
-    "title": "単層ヨウ化ニッケルの磁区を選ぶテラヘルツ格子振動",
-    "path": "/topic/2612/2026-12-17_resonant-phonons-select-spiral-domains",
-    "detail": "2026-12-17 ・ 熱・輸送"
   }
 ]
