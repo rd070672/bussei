@@ -131,8 +131,8 @@ const visible = computed(() => latest
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
 .Tools  { --tone:#7044ae }
-.LLM { --tone:#2854ad }
-:global(.dark .portal .LLM) { --tone:#a5c8ff }
+.LLM { --tone:#ac7608 }
+:global(.dark .portal .LLM) { --tone:#dec89c }
 .AI { --tone:#b94709 }
 aside {min-width:0}
 aside .AI {margin-top:16px}
