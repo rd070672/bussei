@@ -103,6 +103,8 @@ for(const name of selected.filter(x=>x!=='home').concat(selected.includes('home'
    }
  }
  for(const f of shared){
+   // Only the portal renders the searchable glossary and its English static HTML.
+   if(name==='home'&&(f==='Glossary.vue'||f==='build.mjs'))continue
    const file=path.join('.vitepress/theme/english',f)
    const content=fs.readFileSync(path.join(base,f),'utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n').trimEnd()+'\n'
    if(!fs.existsSync(file)||fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')!==content){

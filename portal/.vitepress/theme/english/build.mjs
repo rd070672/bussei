@@ -1,4 +1,5 @@
 import {social} from './social.mjs'
+import {alphabet,letterIndex} from './glossary-index.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -245,16 +246,22 @@ export function withEnglish(config){
    if(url==='/glossary'){
      const terms=JSON.parse(read(path.join(dir,'glossary.json')))
      const definitions=JSON.parse(read(path.join(dir,'../glossary-en.json')))
-     const rows=terms.sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([key,en,,article])=>{
+     terms.sort((a,b)=>a[1].localeCompare(b[1],'en'))
+     const {links,ids}=letterIndex(terms)
+     const nav='<nav class="word-letters" aria-label="Jump to a letter"><!--[-->'+alphabet.map(letter=>
+       '<a '+(links.has(letter)?'href="'+links.get(letter)+'"':'aria-disabled="true"')+'>'+letter+'</a>'
+     ).join('')+'<!--]--></nav>'
+     const rows=terms.map(([key,en,,article],i)=>{
        const definition=definitions[key]
        if(!definition||japanese.test(en+definition))throw Error('Check English glossary entry '+key)
-       if(article==='llm/faq/')return '<div><dt>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span><a href="https://llm.bussei.jp/en/faq/">Bussei LLM FAQ →</a></dd></div>'
+       const row='<div><dt'+(ids[i]?' id="'+ids[i]+'"':'')+'>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span>'
+       if(article==='llm/faq/')return row+'<a href="https://llm.bussei.jp/en/faq/">Bussei LLM FAQ →</a></dd></div>'
        const href='https://review.bussei.jp/'+article
        const link=localizeLink(href)
-       return '<div><dt>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span><a href="'+esc(link)+'">Read the review'+(href===link?' (JP)':'')+' →</a></dd></div>'
+       return row+'<a href="'+esc(link)+'">Read the review'+(href===link?' (JP)':'')+' →</a></dd></div>'
      })
      out=out.replace(/<section class="word-index" translate="no">.*?<\/section>/s,()=>
-       '<section class="word-index" translate="no"><input type="search" value="" placeholder="Find a term in English or Japanese" aria-label="Search terms"><label><input type="checkbox"> Show Japanese terms</label><p role="status">'+terms.length+' terms</p><dl><!--[-->'+rows.join('')+'<!--]--></dl></section>')
+       '<section class="word-index" translate="no">'+nav+'<input type="search" value="" placeholder="Find a term in English or Japanese" aria-label="Search terms"><label><input type="checkbox"> Show Japanese terms</label><p role="status">'+terms.length+' terms</p><dl><!--[-->'+rows.join('')+'<!--]--></dl></section>')
    }
    const title=translate(ctx.pageData.title||ctx.pageData.frontmatter?.title||ctx.page)
    const description=translate(ctx.pageData.description||ctx.pageData.frontmatter?.description||config.description||'')
