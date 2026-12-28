@@ -9,6 +9,7 @@ process.env.GIT_PAGER='cat'
 const args = process.argv.slice(2)
 const jaOnly = args.length===1 && args[0]==='--ja'
 const checkOnly = args.length===1 && args[0]==='--check'
+const statsOnly = args.length===1 && args[0]==='--stats'
 const standalone = {
   'jobs.bussei': {
     css:'shared/brand.css',
@@ -21,10 +22,10 @@ const standalone = {
     // Keep credentials, private reports and local dashboard files out of GitHub.
     paths:['.github/workflows/pages.yml','.gitignore','build.mjs','catalog.mjs','demo.mjs','google.mjs',
       'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','web/index.html','web/en/index.html','web/app.js','web/style.css',
-      'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME']
+      'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME','public-ranks.json']
   }
 }
-const targets = [
+const targets = statsOnly ? [['statics-bussei','statics.bussei']] : [
   ['review-bussei','review.bussei'],
   ['notes-bussei','notes.bussei'],
   ['tools-bussei','tools.bussei'],
@@ -34,8 +35,8 @@ const targets = [
   ['bussei','bussei']
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
-if(args.length && !jaOnly && !checkOnly){
-  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja、接続確認は .\\up-all --check を使ってください。')
+if(args.length && !jaOnly && !checkOnly && !statsOnly){
+  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja、統計のみの公開は .\\up-all --stats、接続確認は .\\up-all --check を使ってください。')
   process.exit(2)
 }
 process.env.BUSSEI_JA_ONLY=jaOnly?'1':'0'
@@ -120,6 +121,19 @@ function syncHeader(folder,repo){
     writeFileSync(target,source)
   }
 }
+function refreshRankings(folder){
+  // Only the aggregation process reads the local .env. Git and the other builds never load it.
+  const local=existsSync(join(folder,'.env'))
+  if(!local && !process.env.GA4_PROPERTY_ID && !statsOnly){
+    if(git(folder,'status','--porcelain','--','public-ranks.json'))throw Error('未検証の公開順位があります。GA4 の接続設定を確認してください。')
+    console.log('statics.bussei  GA4 のローカル設定なし。保存済みの公開順位を維持します。')
+    return
+  }
+  run(folder,process.execPath,['catalog.mjs'])
+  run(folder,process.execPath,['report.test.mjs'])
+  run(folder,process.execPath,[...(local?['--env-file=.env']:[]),'build.mjs','--snapshot'])
+  console.log('statics.bussei  GA4 公開順位の集計完了')
+}
 function pinEnglish(folder,repo){
  const prefix=repo==='bussei'?'portal/':''
  const revision=prefix+'.vitepress/theme/english-revision.mjs'
@@ -165,6 +179,15 @@ try {
     folder=join(base,name)
     reconcile(folder,repo,remotes.get(repo))
   }
+  if(!jaOnly){
+    folder=join(base,'statics-bussei')
+    refreshRankings(folder)
+    if(statsOnly){
+      await publish(targets[0])
+      console.log('統計のみ更新しました。')
+      process.exit(0)
+    }
+  }
   for(const [name,repo] of targets){
     folder=join(base,name)
     if(repo!=='llm.bussei' && repo!=='bussei')syncHeader(folder,repo)
@@ -209,7 +232,7 @@ try {
       'review.bussei':['AUTOMATION.md','Start-Arxiv.cmd','daily.json','scripts/','tests/','src/ARTICLE_GUIDE.md'],
       'notes.bussei':['tests/'],
       'tools.bussei':['data-sources/','scripts/'],
-      'statics.bussei':['admin.js','browser-test.cjs','serve.mjs','start.cmd','sync.mjs']
+      'statics.bussei':['README.md','admin.js','browser-test.cjs','check-ga4.mjs','navigation.test.mjs','serve.mjs','start.cmd','sync.mjs']
     }[repo]||[]
     const rest=git(folder,'status','--short','--','.',...local.map(p=>':(exclude)'+p))
     if(rest)console.warn('未送信の変更があります。\n'+rest)

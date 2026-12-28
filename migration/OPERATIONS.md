@@ -12,6 +12,7 @@
 | 既存の英語版と画面文言を差分更新 | `./en` |
 | 送信せずに8サイトの接続と初回送信の有無を確認 | `./up-all --check` |
 | 8サイトの変更をまとめて公開 | `./up-all` |
+| Statics のみ GA4 を再集計して公開 | `./up-all --stats` |
 
 英訳だけでは公開しません。日本語だけ先に公開し、後から必要な記事を英訳して `./up-all` で反映できます。Review は `./en review --list`、Notes は `./en notes --list` で候補を確認できます。同じサイトの複数記事は `--article` を繰り返して指定します。パスの代わりに公開URLも使えます。各サイトの新着30件が候補です。記事は `.vitepress/theme/english/articles/<記事ファイル名>.json` の段落訳を作ってから追加します。新着順が変わっても確認済みの英語版を残します。未訳の記事では言語切替を無効にします。英語版は確認期間中、noindex とし、サイトマップと代替言語のリンクから除外します。
 
@@ -44,7 +45,9 @@
 | [Jobs](https://jobs.bussei.jp/) | jobs.bussei | jobs-bussei | 日英の掲載依頼フォーム、公開用の listings.json と共通テーマ |
 | [Statics](https://statics.bussei.jp/) | statics.bussei | statics-bussei | 公開ランキング、集計処理と配信設定 |
 
-Jobs と Statics は `./up-all` の対象です。`./up-ja` は従来の6サイトを更新します。空のリポジトリには初回の送信時に main を作成します。Jobs は日英を同時に生成します。Statics は private/、認証情報、管理画面、集計結果を送信しません。公開用データの生成には GitHub Actions のシークレット `GA4_PROPERTY_ID` と `GOOGLE_SERVICE_ACCOUNT_JSON` が必要です。
+Jobs と Statics は `./up-all` の対象です。`./up-ja` は従来の6サイトを更新します。空のリポジトリには初回の送信時に main を作成します。Jobs は日英を同時に生成します。
+
+Statics は `statics-bussei/.env` で GA4 が設定されていれば、公開前に集計をテストし、直近7・30・90日の公開順位と日付だけを `public-ranks.json` に保存します。認証情報、管理画面、閲覧数、検索語、private/ は送信しません。`./up-all --stats` はローカルの接続設定を必要とします。設定のない端末での通常の `./up-all` は保存済みの順位を維持します。GitHub Actions 側にも `GA4_PROPERTY_ID` と `GOOGLE_SERVICE_ACCOUNT_JSON` があれば、毎日07:25（日本時間）の定期実行でも再集計します。
 
 ## アクセス解析
 
