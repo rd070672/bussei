@@ -1418,5 +1418,12 @@
   "相似変換": "Similarity transformation",
   "ヤストロウ因子": "Jastrow factor",
   "非エルミートハミルトニアン": "Non-Hermitian Hamiltonian",
-  "励起次数": "Excitation rank"
+  "励起次数": "Excitation rank",
+  "励起子": "Exciton",
+  "トリオン": "Trion",
+  "フェルミポーラロン": "Fermi polaron",
+  "六体励起子": "Hexciton",
+  "バレー": "Valley",
+  "層間混成": "Interlayer hybridization",
+  "ゼーマン分裂": "Zeeman splitting"
 }

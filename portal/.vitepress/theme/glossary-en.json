@@ -371,5 +371,12 @@
   "相似変換": "A transformation that preserves eigenvalues by multiplying a square matrix on the left by an invertible matrix and on the right by its inverse.",
   "ヤストロウ因子": "A multiplicative factor in a wave function that describes interparticle correlations through its dependence on interparticle distances or orbital occupations.",
   "非エルミートハミルトニアン": "A Hamiltonian that differs from its Hermitian adjoint.",
-  "励起次数": "The minimum number of electrons that must be promoted from occupied to unoccupied orbitals to obtain a given electronic configuration from a reference configuration."
+  "励起次数": "The minimum number of electrons that must be promoted from occupied to unoccupied orbitals to obtain a given electronic configuration from a reference configuration.",
+  "励起子": "An electrically neutral quasiparticle consisting of an electron and a hole bound by Coulomb attraction.",
+  "トリオン": "A charged three-particle bound state consisting of an exciton and an additional electron or hole.",
+  "フェルミポーラロン": "A quasiparticle formed by an impurity dressed by particle–hole excitations of a surrounding Fermi system.",
+  "六体励起子": "A six-body excitation comprising a photoexcited electron–hole pair bound to two particle–hole pairs from the Fermi sea.",
+  "バレー": "A distinct region of reciprocal space surrounding a local minimum or maximum of an electronic energy band.",
+  "層間混成": "The quantum mechanical coupling of electronic states in different layers that produces eigenstates with contributions from multiple layers.",
+  "ゼーマン分裂": "The splitting of degenerate energy levels through the interaction of magnetic moments with a magnetic field."
 }
