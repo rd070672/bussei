@@ -6,19 +6,36 @@ import { join } from 'node:path'
 import { syncLLM } from './llm-site.mjs'
 
 process.env.GIT_PAGER='cat'
+const args = process.argv.slice(2)
+const jaOnly = args.length===1 && args[0]==='--ja'
+const checkOnly = args.length===1 && args[0]==='--check'
+const standalone = {
+  'jobs.bussei': {
+    css:'shared/brand.css',
+    paths:['.github/workflows/deploy.yml','.gitignore','README.md','package.json','app.mjs','build.mjs',
+      'jobs.mjs','listings.json','spectrum.mjs','style.css','sync.mjs','tests/jobs.test.mjs',
+      'shared/brand.css','shared/bussei.svg','shared/contact.txt','shared/ja.html','shared/en.html']
+  },
+  'statics.bussei': {
+    css:'web/brand.css',
+    // Keep credentials, private reports and local dashboard files out of GitHub.
+    paths:['.github/workflows/pages.yml','.gitignore','build.mjs','catalog.mjs','demo.mjs','google.mjs',
+      'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','web/index.html','web/en/index.html','web/app.js','web/style.css',
+      'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME']
+  }
+}
 const targets = [
   ['review-bussei','review.bussei'],
   ['notes-bussei','notes.bussei'],
   ['tools-bussei','tools.bussei'],
   ['ai-bussei','ai.bussei'],
   ['llm-bussei/site','llm.bussei'],
+  ...(jaOnly ? [] : [['jobs-bussei','jobs.bussei'],['statics-bussei','statics.bussei']]),
   ['bussei','bussei']
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
-const args = process.argv.slice(2)
-const jaOnly = args.length===1 && args[0]==='--ja'
-if(args.length && !jaOnly){
-  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja を使ってください。')
+if(args.length && !jaOnly && !checkOnly){
+  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja、接続確認は .\\up-all --check を使ってください。')
   process.exit(2)
 }
 process.env.BUSSEI_JA_ONLY=jaOnly?'1':'0'
@@ -49,8 +66,9 @@ async function query(cwd,...args){
 async function prepare([name,repo]){
   const folder=join(base,name)
   const origin='https://rd070672@github.com/rd070672/'+repo+'.git'
-  if(!existsSync(join(folder,'.git')) || !existsSync(join(folder,repo==='llm.bussei'?'index.html':'up.cmd')))
-    throw Error('作業フォルダを確認してください。')
+  const entry=standalone[repo]?'build.mjs':repo==='llm.bussei'?'index.html':'up.cmd'
+  if(!existsSync(join(folder,'.git')) || !existsSync(join(folder,entry)))
+    throw Error(repo+' の作業フォルダを確認してください。')
   if(repo==='llm.bussei'&&!existsSync(join(folder,'panel.html')))
     throw Error('LLMの公開に必要な panel.html がありません。')
   if(await query(folder,'branch','--show-current')!=='main' ||
@@ -63,11 +81,19 @@ async function prepare([name,repo]){
 async function fetchMain([name,repo]){
   const cwd=join(base,name)
   try{
+    if(checkOnly || (standalone[repo] && !await query(cwd,'branch','-r','--list','origin/main'))){
+      const heads=await query(cwd,'ls-remote','--heads','origin')
+      if(!heads && standalone[repo])return [repo,null]
+      const main=heads.match(/^([0-9a-f]+)\s+refs\/heads\/main$/m)
+      if(!main)throw Error('main がありません。')
+      if(checkOnly)return [repo,main[1]]
+    }
     await query(cwd,'-c','maintenance.auto=false','fetch','--quiet','--no-tags','origin','main')
     return [repo,await query(cwd,'rev-parse','--verify','FETCH_HEAD^{commit}')]
   }catch(error){throw Error(repo+' の履歴を取得できません。'+error.message)}
 }
 function reconcile(folder,repo,remote){
+  if(remote===null)return // Empty Jobs or Statics repository, before its first push.
   const [ahead,behind]=git(folder,'rev-list','--left-right','--count','HEAD...'+remote).split(/\s+/).map(Number)
   if(ahead && behind)throw Error('手元と GitHub の両方に新しいコミットがあります。履歴を確認してください。')
   if(behind)run(folder,'git',['merge','--ff-only',remote])
@@ -76,16 +102,18 @@ function reconcile(folder,repo,remote){
 }
 // Compare the actual commit as well as the files. A clean tree can still need a retry.
 function unchanged(folder,repo,remote){
-  const lines=git(folder,'status','--porcelain=v2','--branch','--no-ahead-behind').split('\n')
+  const paths=standalone[repo]?.paths ?? []
+  const lines=git(folder,'status','--porcelain=v2','--branch','--no-ahead-behind','--',...paths).split('\n')
   return lines.includes('# branch.oid '+remote) && lines.every(line=>
     line.startsWith('# ') ||
     repo==='notes.bussei' && line.startsWith('? tests/') ||
     repo==='tools.bussei' && /^\? (data-sources|scripts)\//.test(line))
 }
-function syncHeader(folder){
-  for(const name of ['brand.css','Bussei.vue']){
-    const file='.vitepress/theme/'+name
-    const source=readFileSync(join(base,'bussei/portal',file),'utf8')
+function syncHeader(folder,repo){
+  const css=standalone[repo]?.css
+  for(const name of css?['brand.css']:['brand.css','Bussei.vue']){
+    const file=css||'.vitepress/theme/'+name
+    const source=readFileSync(join(base,'bussei/portal/.vitepress/theme',name),'utf8')
     const target=join(folder,file)
     if(source.replaceAll('\r\n','\n')===readFileSync(target,'utf8').replaceAll('\r\n','\n'))continue
     if(git(folder,'diff','--name-only','--',file))throw Error(file+' にサイト固有の変更があります。共通版との差分を確認してください。')
@@ -110,16 +138,16 @@ function pinEnglish(folder,repo){
  return true
 }
 
-// LLM は静的サイト。lab の開発ファイルを含めず、site 内の配信ファイルを送信する。
-async function publishLLM(folder,remote){
-  const paths=['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
+// Standalone sites use explicit file lists instead of VitePress up.cmd.
+async function publishStatic(folder,repo,remote){
+  const paths=standalone[repo]?.paths ?? ['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
     'bussei.svg','*.webp','*.png','CNAME','.nojekyll','llm/assistant/*.js','llm/assistant/*.wasm',
     'llm/llama-license.txt','.github/workflows/deploy.yml']
   if(jaOnly)paths.push(...englishPaths('llm.bussei').map(p=>':(exclude)'+p))
   run(folder,'git',['add','--',...paths])
   run(folder,'git',['-c','core.whitespace=cr-at-eol','diff','--cached','--check'])
-  if(git(folder,'diff','--cached','--name-only'))run(folder,'git',['commit','-m','Update llm.bussei'])
-  if(git(folder,'rev-parse','HEAD')!==remote)await parallelRun(folder,'git',['push','origin','main'])
+  if(git(folder,'diff','--cached','--name-only'))run(folder,'git',['commit','-m','Update '+repo])
+  if(git(folder,'rev-parse','HEAD')!==remote)await parallelRun(folder,'git',['push',...(remote===null?['-u']:[]),'origin','main'])
 }
 
 let folder=base
@@ -128,13 +156,18 @@ try {
   const start=performance.now()
   await Promise.all(targets.map(prepare))
   const remotes=new Map(await Promise.all(targets.map(fetchMain)))
+  if(checkOnly){
+    for(const [repo,sha] of remotes)console.log(repo+'  '+(sha?.slice(0,7)??'初回送信前'))
+    console.log(targets.length+'サイトの接続確認完了。変更・送信はありません。')
+    process.exit(0)
+  }
   for(const [name,repo] of targets){
     folder=join(base,name)
     reconcile(folder,repo,remotes.get(repo))
   }
   for(const [name,repo] of targets){
     folder=join(base,name)
-    if(repo!=='llm.bussei' && repo!=='bussei')syncHeader(folder)
+    if(repo!=='llm.bussei' && repo!=='bussei')syncHeader(folder,repo)
   }
   folder=join(base,'llm-bussei/site')
   syncLLM(folder,{write:true,jaOnly})
@@ -142,20 +175,20 @@ try {
   if(process.platform==='win32'&&backgrounds.some(path=>!existsSync(join(base,path))))run(base,'powershell.exe',['-NoProfile','-ExecutionPolicy','RemoteSigned','-File',
     join(base,'bussei/migration/backgrounds.ps1')])
 
-  console.log('6サイトの事前確認  '+seconds(start))
+  console.log(targets.length+'サイトの事前確認  '+seconds(start))
   async function publish([name,repo]){
     const folder=join(base,name)
     const start=performance.now()
     const remote=remotes.get(repo)
-    const env={...process.env,BUSSEI_FETCHED_MAIN:remote}
+    const env={...process.env,BUSSEI_FETCHED_MAIN:remote??''}
     // Review may import drafts and change the shared glossary even with a clean tree.
-    if(repo!=='review.bussei'&&!jaOnly&&unchanged(folder,repo,remote)){
+    if(remote && repo!=='review.bussei'&&!jaOnly&&unchanged(folder,repo,remote)){
       console.log(repo+'  変更なし')
       return
     }
     console.log('\n['+repo+']')
-    if(repo==='llm.bussei'){
-      await publishLLM(folder,remote)
+    if(repo==='llm.bussei'||standalone[repo]){
+      await publishStatic(folder,repo,remote)
     }else{
       const prepared=jaOnly?pinEnglish(folder,repo):true
       if(!prepared)return
@@ -175,13 +208,14 @@ try {
     const local={
       'review.bussei':['AUTOMATION.md','Start-Arxiv.cmd','daily.json','scripts/','tests/','src/ARTICLE_GUIDE.md'],
       'notes.bussei':['tests/'],
-      'tools.bussei':['data-sources/','scripts/']
+      'tools.bussei':['data-sources/','scripts/'],
+      'statics.bussei':['admin.js','browser-test.cjs','serve.mjs','start.cmd','sync.mjs']
     }[repo]||[]
     const rest=git(folder,'status','--short','--','.',...local.map(p=>':(exclude)'+p))
     if(rest)console.warn('未送信の変更があります。\n'+rest)
   }
 
-  // Review updates the shared dictionaries. The four independent sends may then overlap.
+  // Review updates the shared dictionaries before the independent sends.
   folder=join(base,targets[0][0])
   await publish(targets[0])
   const middle=targets.slice(1,-1)

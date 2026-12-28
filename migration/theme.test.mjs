@@ -49,6 +49,13 @@ test('Tools exposes its calculator chat to the shared controls stylesheet', {ski
   } finally { dispose() }
 })
 
+for(const file of ['jobs-bussei/shared/brand.css','statics-bussei/web/brand.css']){
+  const css=path('../../'+file)
+  test(file+' matches the Review hero layout',{skip:!existsSync(css)},()=>{
+    assert.equal(read(css),read(new URL('brand.css',portal)))
+  })
+}
+
 const llm = path('../../llm-bussei/site/')
 test('LLM uses current navigation styles and working localized question links', {skip:!existsSync(llm)}, ()=>{
   assert.deepEqual(syncLLM(fileURLToPath(llm)), [], 'Run node migration/sync.mjs --write')

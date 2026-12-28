@@ -14,16 +14,15 @@
   --vp-nav-bg-color:var(--paper);
 }
 .series-entrance .VPNavBar.home.top:not(.screen-open) {
-  background:linear-gradient(180deg,#000719b8,transparent);
+  background-image:linear-gradient(180deg,#000719b8,transparent);
   text-shadow:0 1px 5px #020919;
 }
 /* トップにいる間は表紙と重複するサイト名だけを隠す。 */
 .series-entrance .VPNavBar.home.top:not(.screen-open) .VPNavBarTitle {visibility:hidden}
 .series-entrance .VPHome .VPHero.VPHomeHero {
-  padding-block:clamp(172px,14vw,220px) clamp(172.5px,15vw,252px);
   background:linear-gradient(180deg,#010820a3,transparent 34%),
              linear-gradient(90deg,#020a1f99,transparent 72%),
-             #000820 var(--cover) center 48%/cover no-repeat;
+             #000820 var(--cover) var(--home-position,center 48%)/cover no-repeat;
 }
 .series-entrance .VPHome .VPHero.VPHomeHero .heading .text {
   margin:0;
@@ -44,12 +43,8 @@
 }
 .series-entrance .VPHome {margin-bottom:76px}
 .series-entrance .VPFooter {background-color:var(--paper)}
-@media(max-width:959px) {
-  .series-entrance .VPHome .VPHero.VPHomeHero {background-position:center,center,60% center}
-}
 @media(max-width:639px) {
   .series-entrance .VPHome .VPHero.VPHomeHero {
-    padding-block:150px 156px;
     background-image:linear-gradient(180deg,#01082080,transparent 34%),
       linear-gradient(90deg,#020a1fd9,#020a1fba 71%,#020a1fa6 80%,#020a1f0d 93%),var(--cover);
   }
@@ -64,6 +59,5 @@
 @media(max-width:767px){
   .series-entrance .VPHome .VPHero.VPHomeHero {
     --cover:url("/images/home-mobile.webp");
-    background-position:center,center,67% center;
   }
 }

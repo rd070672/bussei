@@ -1,4 +1,4 @@
-# Bussei.jp 6サイトの編集・公開ガイド
+# Bussei.jp 8サイトの編集・公開ガイド
 
 ## 日本語版と英語版の公開
 
@@ -10,7 +10,8 @@
 | 新着の英訳候補各30記事と実行例を表示 | `./en --list` |
 | Notesの指定記事と一覧の見出しを英訳 | `./en notes --article /sys/access-analysis` |
 | 既存の英語版と画面文言を差分更新 | `./en` |
-| 作成済みの日英両方をまとめて公開 | `./up-all` |
+| 送信せずに8サイトの接続と初回送信の有無を確認 | `./up-all --check` |
+| 8サイトの変更をまとめて公開 | `./up-all` |
 
 英訳だけでは公開しません。日本語だけ先に公開し、後から必要な記事を英訳して `./up-all` で反映できます。Review は `./en review --list`、Notes は `./en notes --list` で候補を確認できます。同じサイトの複数記事は `--article` を繰り返して指定します。パスの代わりに公開URLも使えます。各サイトの新着30件が候補です。記事は `.vitepress/theme/english/articles/<記事ファイル名>.json` の段落訳を作ってから追加します。新着順が変わっても確認済みの英語版を残します。未訳の記事では言語切替を無効にします。英語版は確認期間中、noindex とし、サイトマップと代替言語のリンクから除外します。
 
@@ -40,10 +41,14 @@
 | [Tools](https://tools.bussei.jp/) | tools.bussei | tools-bussei | src/tool-ID.md の解説・演習、.vitepress/theme/tools/ の計算処理とメニュー |
 | [AI](https://ai.bussei.jp/) | ai.bussei | ai-bussei | src/ の検索・可視化ページ、scripts/ の収集・解析、data/ の公開用データ、tests/ の検証 |
 | [LLM](https://llm.bussei.jp/) | llm.bussei | llm-bussei/site | 日英のトップ・FAQ、スタイル、質問機能、配信設定 |
+| [Jobs](https://jobs.bussei.jp/) | jobs.bussei | jobs-bussei | 日英の掲載依頼フォーム、公開用の listings.json と共通テーマ |
+| [Statics](https://statics.bussei.jp/) | statics.bussei | statics-bussei | 公開ランキング、集計処理と配信設定 |
+
+Jobs と Statics は `./up-all` の対象です。`./up-ja` は従来の6サイトを更新します。空のリポジトリには初回の送信時に main を作成します。Jobs は日英を同時に生成します。Statics は private/、認証情報、管理画面、集計結果を送信しません。公開用データの生成には GitHub Actions のシークレット `GA4_PROPERTY_ID` と `GOOGLE_SERVICE_ACCOUNT_JSON` が必要です。
 
 ## アクセス解析
 
-LLM を除く5サイトの `.vitepress/config.mts` が `.vitepress/theme/analytics.mjs` を読み込みます。指定した本番の HTTPS オリジンでのみ Google タグ マネージャーの `GTM-M9BP5Z66` を起動します。コンテナ内の Google タグは5サイト共通の `G-Z2W81MLMKJ` に送信します。既存の広告コードは Review と Notes に限っています。コンテナを編集すると5サイトすべてに影響するため、広告やサイト固有のイベントを追加する場合は対象ホストを限定します。
+VitePress を使う5サイトの `.vitepress/config.mts` が `.vitepress/theme/analytics.mjs` を読み込みます。指定した本番の HTTPS オリジンでのみ Google タグ マネージャーの `GTM-M9BP5Z66` を起動します。コンテナ内の Google タグは5サイト共通の `G-Z2W81MLMKJ` に送信します。既存の広告コードは Review と Notes に限っています。コンテナを編集すると5サイトすべてに影響するため、広告やサイト固有のイベントを追加する場合は対象ホストを限定します。
 
 GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「表示回数」「アクティブ ユーザー」を設定します。全体の人数は合計行で確認します。拡張計測の履歴変更が有効な場合は手動で page_view を追加せず、サイト内の遷移とブラウザの戻る操作を DebugView で確認します。
 
@@ -52,10 +57,10 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 1. 各サイトで `git status -sb` を実行し、送信対象の差分を確認します。
 2. 下表の方法で更新し、原著・出典、数式、単位、図と演習の答えを確認します。個別の README に詳細があります。
 3. 親フォルダの `.\test` または `.\test-all` で Review・Notes・Tools・AI の単体テストを実行します。Tools と AI は各フォルダの `.\test` でも実行できます。
-   - 全6サイトの日英ヘッダー、フッター、上下矢印と質問ボタンの見た目は `bussei/portal/.vitepress/theme/brand.css` で編集します。右下の位置・間隔は `--bussei-scroll-*`、質問ボタンの高さ・余白は `--bussei-launch-*`、パネルの角と影は `--bussei-panel-*` です。サイトの基調色は各テーマの `--accent` を使います。
+   - 8サイトのトップ画像の高さと位置、既存6サイトの日英ヘッダー、フッター、上下矢印と質問ボタンの見た目は `bussei/portal/.vitepress/theme/brand.css` で編集します。右下の位置・間隔は `--bussei-scroll-*`、質問ボタンの高さ・余白は `--bussei-launch-*`、パネルの角と影は `--bussei-panel-*` です。サイトの基調色は各テーマの `--accent` を使います。
    - Tools の計算連携は `manage-chat.mjs` が担当し、質問ボタン・アイコン・パネルを CSS の `::part()` で共通テーマに公開します。LLM の `portal.css` は同期時に生成します。
    - bussei で `node migration/sync.mjs` の差分を確認してから `node migration/sync.mjs --write` で反映し、`node --test migration/theme.test.mjs` で検証します。
-4. 親フォルダまたは bussei で `.\up-all` を1回実行します。全6サイトの main、送信先、ステージ状態を確認し、履歴を並列に各1回だけ取得します。競合がなければReviewを先に送信し、Notes・Tools・Data & AI・LLMを並列に送信します。並列送信に失敗した場合は全件の終了を待ってポータルの送信前に停止します。通常の一括更新では変更も未送信コミットもないサイトを省きます。Reviewの下書きと校閲済みの用語は毎回確認します。ポータルの新着と検索データはローカルで取得しません。LLM は site 以下の静的ファイルを使い、共通CSSと参照URLを自動更新します。lab 以下の開発ファイルは送りません。実行中は別の端末から重ねて実行しないでください。
+4. 親フォルダまたは bussei で `.\up-all` を1回実行します。全8サイトの main、送信先、ステージ状態を確認し、履歴を並列に取得します。競合がなければReviewを先に送信し、Notes・Tools・Data & AI・LLM・Jobs・Staticsを並列に送信します。並列送信に失敗した場合は全件の終了を待ってポータルの送信前に停止します。通常の一括更新では変更も未送信コミットもないサイトを省きます。Reviewの下書きと校閲済みの用語は毎回確認します。ポータルの新着と検索データはローカルで取得しません。LLM は site 以下の静的ファイルを使い、共通CSSと参照URLを自動更新します。lab 以下の開発ファイルは送りません。実行中は別の端末から重ねて実行しないでください。
 5. 各リポジトリの GitHub Actions で公開結果を確認します。一括送信の最後にReview・Notes・Tools・Data & AIの送信済みコミットを `portal/.vitepress/source-revisions.json` に記録します。どれかが変わるとポータルも更新されます。ポータルのGitHub Actionsはmainへの送信時に変更元の配信を最大約5分確認し、新着・タイトル・本文検索データを並列取得します。この処理はローカルの送信完了を遅らせません。定期実行はありません。個別送信後は次の一括送信時に反映されます。すぐに反映させる場合や配信確認が時間切れになった場合は、各サイトの公開後にポータルのActionsを手動実行します。
 
 | サイト | 個別の更新 |
@@ -72,7 +77,7 @@ GA4 の「探索」→「自由形式」で行に「ホスト名」、値に「�
 
 ## 作業を依頼するときの共通指示文
 
-> Bussei.jp、Review、Notes、Tools、AI、LLM の6サイトを対象に、上記のローカルフォルダと公開先の対応を確認してください。旧 arxiv-review、antimeron、保管用の bussei.jp、旧 URL の転送環境と、利用者の作業中の変更を維持してください。新規クローン、履歴の書き換え、強制 push は行わず、データ、著作権表示、既存の URL と計算精度を保ってください。
+> Bussei.jp、Review、Notes、Tools、AI、LLM、Jobs、Statics の8サイトを対象に、上記のローカルフォルダと公開先の対応を確認してください。旧 arxiv-review、antimeron、保管用の bussei.jp、旧 URL の転送環境と、利用者の作業中の変更を維持してください。新規クローン、履歴の書き換え、強制 push は行わず、データ、著作権表示、既存の URL と計算精度を保ってください。
 >
 > 各サイトのヘッダー、配色、フォント、スマートフォン表示、明暗テーマ、関連リンク、ポータルの入口とダイジェスト、README、個別・一括コマンドを確認してください。テーマは紺、青、青緑、紫、濃いオレンジです。背景はポータルに top27.png、Tools に top26.png、AI に top21.png を使います。
 >
