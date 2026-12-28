@@ -117,6 +117,19 @@ test('MathJax labels are translated as phrases in SVG and assistive MathML',()=>
  assert.equal(localizeMathLabels(input,x=>x),input)
 })
 
+test('English glossary links follow the first visible term for each initial',async()=>{
+ const {alphabet,letterIndex}=await import('../portal/.vitepress/theme/english/glossary-index.mjs')
+ const rows=[['甲','acoustic'],['乙','Active'],['丙','Zak phase']]
+ const {links,ids}=letterIndex(rows)
+ assert.equal(alphabet.join(''),'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+ assert.deepEqual([...links],[['A','#letter-A'],['Z','#letter-Z']])
+ assert.equal(ids[0],'letter-A')
+ assert.equal(ids[1],undefined)
+ assert.equal(ids[2],'letter-Z')
+ assert.equal(letterIndex(rows.slice(1)).ids[0],'letter-A')
+ assert.equal(letterIndex([]).links.size,0)
+})
+
 test('glossary entries have source articles and definitions in both languages',()=>{
  const terms=JSON.parse(fs.readFileSync(new URL('./english/glossary.json',import.meta.url)))
  const notes=JSON.parse(fs.readFileSync(new URL('../portal/.vitepress/theme/glossary-en.json',import.meta.url)))
