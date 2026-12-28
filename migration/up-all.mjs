@@ -14,14 +14,14 @@ const standalone = {
   'jobs.bussei': {
     css:'shared/brand.css',
     paths:['.github/workflows/deploy.yml','.gitignore','README.md','package.json','app.mjs','build.mjs',
-      'jobs.mjs','listings.json','spectrum.mjs','style.css','sync.mjs','tests/jobs.test.mjs',
+      'jobs.mjs','listings.json','sitemap.mjs','spectrum.mjs','style.css','sync.mjs','tests/jobs.test.mjs',
       'shared/brand.css','shared/bussei.svg','shared/contact.txt','shared/ja.html','shared/en.html']
   },
   'statics.bussei': {
     css:'web/brand.css',
     // Keep credentials, private reports and local dashboard files out of GitHub.
     paths:['.github/workflows/pages.yml','.gitignore','build.mjs','catalog.mjs','demo.mjs','google.mjs',
-      'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','web/index.html','web/en/index.html','web/app.js','web/style.css',
+      'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','sitemap.mjs','web/index.html','web/en/index.html','web/app.js','web/style.css',
       'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME','public-ranks.json']
   }
 }
@@ -110,6 +110,15 @@ function unchanged(folder,repo,remote){
     repo==='notes.bussei' && line.startsWith('? tests/') ||
     repo==='tools.bussei' && /^\? (data-sources|scripts)\//.test(line))
 }
+function syncSitemap(folder){
+  const source=readFileSync(join(base,'bussei/migration/sitemap.mjs'),'utf8')
+  const target=join(folder,'sitemap.mjs')
+  if(existsSync(target)){
+    if(readFileSync(target,'utf8').replaceAll('\r\n','\n')===source.replaceAll('\r\n','\n'))return
+    if(git(folder,'status','--porcelain','--','sitemap.mjs'))throw Error('sitemap.mjs に未保存の変更があります。')
+  }
+  writeFileSync(target,source)
+}
 function syncHeader(folder,repo){
   const css=standalone[repo]?.css
   for(const name of css?['brand.css']:['brand.css','Bussei.vue']){
@@ -154,7 +163,7 @@ function pinEnglish(folder,repo){
 
 // Standalone sites use explicit file lists instead of VitePress up.cmd.
 async function publishStatic(folder,repo,remote){
-  const paths=standalone[repo]?.paths ?? ['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js',
+  const paths=standalone[repo]?.paths ?? ['.gitattributes','index.html','panel.html','faq/index.html','faq.json','en','portal.css','site.css','site.js','sitemap.mjs',
     'bussei.svg','*.webp','*.png','CNAME','.nojekyll','llm/assistant/*.js','llm/assistant/*.wasm',
     'llm/llama-license.txt','.github/workflows/deploy.yml']
   if(jaOnly)paths.push(...englishPaths('llm.bussei').map(p=>':(exclude)'+p))
@@ -178,6 +187,7 @@ try {
   for(const [name,repo] of targets){
     folder=join(base,name)
     reconcile(folder,repo,remotes.get(repo))
+    if(repo==='llm.bussei'||standalone[repo])syncSitemap(folder)
   }
   if(!jaOnly){
     folder=join(base,'statics-bussei')
