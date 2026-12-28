@@ -57,7 +57,7 @@ for(const file of ['jobs-bussei/shared/brand.css','statics-bussei/web/brand.css'
 }
 
 const llm = path('../../llm-bussei/site/')
-test('LLM uses current navigation styles and working localized question links', {skip:!existsSync(llm)}, ()=>{
+test('LLM uses current navigation styles without floating question links', {skip:!existsSync(llm)}, ()=>{
   assert.deepEqual(syncLLM(fileURLToPath(llm)), [], 'Run node migration/sync.mjs --write')
   for(const prefix of ['','en/'])for(const page of ['','faq/']){
     const html = read(new URL(prefix+page+'index.html',llm))
@@ -66,7 +66,11 @@ test('LLM uses current navigation styles and working localized question links', 
     assert.deepEqual(links,['','review.','notes.','tools.','ai.','llm.'].map(sub=>'https://'+sub+'bussei.jp/'+prefix))
     const controls = html.match(/<div class="page-scroll"[^>]*>(.*?)<\/div>/s)?.[1]
     assert.deepEqual([...controls.matchAll(/<button [^>]*id="([^"]+)"/g)].map(m=>m[1]),['up','down'])
-    assert.equal(controls.match(/class="ask-site" href="([^"]+)"/)?.[1],(page?'/'+prefix:'')+'#ask')
+    assert.doesNotMatch(controls,/ask-site/)
     if(!page)assert.match(html,/id="ask"/)
   }
+})
+
+test('Jobs has no floating question link', {skip:!existsSync(path('../../jobs-bussei/build.mjs'))}, ()=>{
+  assert.doesNotMatch(read(path('../../jobs-bussei/build.mjs')),/class="ask-site"/)
 })

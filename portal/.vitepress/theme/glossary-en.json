@@ -378,5 +378,14 @@
   "六体励起子": "A six-body excitation comprising a photoexcited electron–hole pair bound to two particle–hole pairs from the Fermi sea.",
   "バレー": "A distinct region of reciprocal space surrounding a local minimum or maximum of an electronic energy band.",
   "層間混成": "The quantum mechanical coupling of electronic states in different layers that produces eigenstates with contributions from multiple layers.",
-  "ゼーマン分裂": "The splitting of degenerate energy levels through the interaction of magnetic moments with a magnetic field."
+  "ゼーマン分裂": "The splitting of degenerate energy levels through the interaction of magnetic moments with a magnetic field.",
+  "フント交換": "An intra-atomic exchange interaction that favors parallel spins of electrons occupying different orbitals.",
+  "軌道選択的モット転移": "A transition in a multiorbital system in which Coulomb repulsion localizes electrons in some orbitals while others remain metallic.",
+  "動的平均場理論": "A theory that treats local dynamical correlations by mapping an interacting lattice system onto a quantum impurity problem in a self-consistently determined effective medium.",
+  "クラスター動的平均場理論": "An extension of dynamical mean-field theory that embeds a cluster of lattice sites in a self-consistent effective medium to capture spatial and dynamical correlations within the cluster.",
+  "反結合性軌道": "An orbital in which destructive interference between atomic orbitals reduces electron density between nuclei and whose occupation weakens the bond.",
+  "自己エネルギー": "A quantity that describes interaction-induced changes in particle propagation through a correction to the inverse single-particle Green’s function.",
+  "スペクトル関数": "A function describing the energy distribution of spectral weight for excitations produced by adding or removing an electron in a many-electron system.",
+  "結晶参照点": "A pair of twist angle and reciprocal lattice constant ratio for which the wave vectors of the high-symmetry points hosting low-energy states in the two layers coincide at a nonzero wave vector after adding respective reciprocal lattice vectors.",
+  "幾何学的魔法角": "A twist angle determined by the reciprocal lattices and the positions of the high-symmetry points hosting low-energy states in two layers, whose approach at the corresponding lattice ratio flattens bands through contraction of the moiré Brillouin zone."
 }
