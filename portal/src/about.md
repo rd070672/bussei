@@ -12,13 +12,15 @@ Bussei.jp の名前は「物性（ぶっせい）」に由来します。物性�
 
 ## このサイトでできること
 
-Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データを紹介します。[新着記事](/)には Review の記事公開日と Notes の記事更新日を基準に、新しい順に掲載しています。
+Bussei.jp では、物性物理と材料科学の論文、解説、計算ツール、公開データに加え、求人・公募情報や人気記事・ツールのランキングも紹介しています。[新着記事](/)には、Review の公開日と Notes の更新日を基準に、記事を新しい順に掲載しています。
 
 - [Bussei Review](https://review.bussei.jp/)　arXiv の新着論文から、研究の背景と主な結果を読む。
 - [Bussei Notes](https://notes.bussei.jp/)　理論の基礎、測定原理、解析の手順を学ぶ。
 - [Bussei Tools](https://tools.bussei.jp/)　物性値を調べ、条件を変えて計算・可視化する。
 - [Bussei Data & AI](https://ai.bussei.jp/)　公開データを比較し、組成と物性の関係を分析する。
 - [Bussei LLM](https://llm.bussei.jp/)　計算条件や結果の読み方を質問し、回答の根拠を確認する。
+- [Bussei Jobs](https://jobs.bussei.jp/)　大学・研究機関・企業の求人や公募を探す。採用担当者は公募情報の掲載を依頼できる。
+- [Bussei Statics](https://statics.bussei.jp/)　過去7日間・30日間・90日間のランキングで、よく読まれている記事や利用の多いツールを調べる。
 
 ## Bussei LLM の使い方 {#llm}
 

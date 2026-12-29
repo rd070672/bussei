@@ -119,7 +119,7 @@ const visible = computed(() => latest
           </li>
         </ul>
         <nav class="archives" aria-label="Bussei Data & AI">
-          <a :href="sites[3].url">Bussei Data & AI へ <span aria-hidden="true">→</span></a>
+          <a :href="sites[3].url">Data & AI へ <span aria-hidden="true">→</span></a>
         </nav>
       </section>
       </aside>

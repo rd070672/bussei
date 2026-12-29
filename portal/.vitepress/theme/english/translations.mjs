@@ -6,7 +6,7 @@ export default {
  "15材種の実測値と鉄損予測": "Measurements and core loss predictions for 15 materials",
  "2026-12-17 までの 15,975件": "15,975 papers through Dec 17, 2026",
  "BiMat-ML：積層2次元材料のマルチモーダル学習": "BiMat-ML: Multimodal Learning for Layered Two-Dimensional Materials",
- "Bussei Data & AI へ": "Explore Data & AI",
+ "Data & AI へ": "Explore Data & AI",
  "Bussei へ": "the Bussei",
  "Bussei サイト一覧": "Bussei sites",
  "Bussei.jp は、物性物理と材料科学の論文、解説、計算ツール、公開データを紹介します。": "Bussei.jp introduces papers, commentary, calculation tools, and public data of condensed matter physics and materials science.",
