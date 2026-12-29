@@ -1469,5 +1469,11 @@
   "強弾性": "Ferroelasticity",
   "マルテンサイト変態": "Martensitic transformation",
   "負性微分抵抗": "Negative differential resistance",
-  "モアレ周期": "Moiré period"
+  "モアレ周期": "Moiré period",
+  "XY模型": "XY model",
+  "ジャロシンスキー・守谷相互作用": "Dzyaloshinskii–Moriya interaction",
+  "保存雑音": "Conserved noise",
+  "位相すべり": "Phase slip",
+  "準長距離秩序": "Quasi-long-range order",
+  "BKT転移": "Berezinskii–Kosterlitz–Thouless transition"
 }

@@ -423,5 +423,11 @@
   "マルテンサイト変態": "A structural phase transformation in which coordinated atomic displacements deform the crystal lattice without long-range atomic diffusion.",
   "負性微分抵抗": "A phenomenon in which the derivative of voltage with respect to current is negative over a region of the current–voltage characteristic.",
   "ラマン分光": "A spectroscopic technique that probes excitations such as vibrations by measuring frequency shifts in inelastically scattered light.",
-  "モアレ周期": "The spatial repeat distance of the moiré pattern formed by superposing periodic structures with slightly different orientations or periods."
+  "モアレ周期": "The spatial repeat distance of the moiré pattern formed by superposing periodic structures with slightly different orientations or periods.",
+  "XY模型": "A classical spin model with planar unit vectors on lattice sites and interactions proportional to the dot products of neighboring vectors.",
+  "ジャロシンスキー・守谷相互作用": "An antisymmetric exchange interaction given by the dot product of a structure-dependent vector with the cross product of two spins.",
+  "保存雑音": "Stochastic forcing that induces local fluctuations while conserving the total value of a physical quantity throughout the system.",
+  "位相すべり": "A process in which the phase of an order parameter slips by one full cycle relative to its surroundings, changing the accumulated relative phase by one turn.",
+  "準長距離秩序": "A state in which two-point correlations of the order parameter decay algebraically with distance and vanish at infinite separation.",
+  "BKT転移": "A phase transition in two-dimensional systems in which vortex–antivortex pairs unbind and long-distance correlations change from algebraic to exponential decay."
 }
