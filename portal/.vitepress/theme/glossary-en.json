@@ -400,5 +400,14 @@
   "局所状態密度": "The number of electronic states per unit energy weighted by their local probability density at a given position.",
   "重なり行列": "A matrix whose elements are the inner products of pairs of basis functions used to expand a wavefunction.",
   "カーネル多項式法": "A numerical method that expands quantities such as the density of states in orthogonal polynomials and weights the expansion coefficients to suppress truncation-induced oscillations.",
-  "メロン": "A two-dimensional magnetic texture with a topological charge of plus or minus one-half, in which the magnetic order parameter points out of plane at the core and winds once in plane far from the core."
+  "メロン": "A two-dimensional magnetic texture with a topological charge of plus or minus one-half, in which the magnetic order parameter points out of plane at the core and winds once in plane far from the core.",
+  "量子アニーリング": "A method for seeking the ground state of a target Hamiltonian by varying the strength of quantum fluctuations over time.",
+  "横磁場イジング模型": "A quantum spin model with Ising interactions along a specified axis and a Zeeman term due to a magnetic field perpendicular to that axis.",
+  "二点相関関数": "A function describing correlations through the expectation value of the product of observables at two points in space or time.",
+  "コヒーレントコアシミュレーション": "A simulation method that retains the quantum dynamics of subsystems important for predicting a physical quantity while approximating the influence of their surrounding quantum baths at reduced computational cost.",
+  "量子浴": "A collection of quantum degrees of freedom in an environment that interact with a system of interest and influence its dynamics.",
+  "相関行列": "A matrix whose entries represent pairwise correlations among variables or observables.",
+  "正定値行列": "A real symmetric or complex Hermitian matrix whose associated quadratic form is positive for every nonzero vector.",
+  "行列積状態": "A quantum many-body state whose basis amplitudes are expressed using products of matrices selected according to the local basis state at each site.",
+  "結合次元": "The number of possible values of a shared index connecting two tensors in a tensor network."
 }

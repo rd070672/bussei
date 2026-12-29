@@ -1447,5 +1447,14 @@
   "局所状態密度": "Local density of states",
   "重なり行列": "Overlap matrix",
   "カーネル多項式法": "Kernel polynomial method",
-  "メロン": "Meron"
+  "メロン": "Meron",
+  "量子アニーリング": "Quantum annealing",
+  "横磁場イジング模型": "Transverse-field Ising model",
+  "二点相関関数": "Two-point correlation function",
+  "コヒーレントコアシミュレーション": "Coherent-core simulation (CCS)",
+  "量子浴": "Quantum bath",
+  "相関行列": "Correlation matrix",
+  "正定値行列": "Positive definite matrix",
+  "行列積状態": "Matrix product state (MPS)",
+  "結合次元": "Bond dimension"
 }
