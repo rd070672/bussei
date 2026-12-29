@@ -1462,5 +1462,12 @@
   "自発的対称性の破れ": "Spontaneous symmetry breaking",
   "粉末X線回折": "Powder X-ray diffraction",
   "分率座標": "Fractional coordinates",
-  "格子計量": "Lattice metric"
+  "格子計量": "Lattice metric",
+  "逆圧電効果": "Converse piezoelectric effect",
+  "圧電せん断係数": "Piezoelectric shear coefficient",
+  "固有ひずみ": "Eigenstrain",
+  "強弾性": "Ferroelasticity",
+  "マルテンサイト変態": "Martensitic transformation",
+  "負性微分抵抗": "Negative differential resistance",
+  "モアレ周期": "Moiré period"
 }

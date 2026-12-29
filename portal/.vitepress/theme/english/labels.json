@@ -1,7 +1,15 @@
 {
+  "原理を学ぶ": "Learn the theory",
+  "論文を読む": "Read the research",
+  "計算する": "Calculate",
+  "データを調べる": "Explore data",
+  "銅線の長さと電気抵抗": "Wire length and electrical resistance",
+  "鉛筆の芯とダイヤモンドの違い": "How does pencil lead differ from diamond?",
   "物性（ぶっせい）とは？": "What does Bussei mean?",
-  "硬さ、電気の通しやすさ、熱の伝わりやすさなど、物質がもつ物理的な性質のことです。": "Bussei is Japanese for the physical properties of materials, such as hardness and how well a material conducts electricity or heat.",
-  "身近な例で見る": "Explore everyday examples",
+  "物質がもつ物理的な性質です。": "Bussei is Japanese for the physical properties of materials.",
+  "硬さや電気の通しやすさは、": "Hardness and electrical conductivity depend on",
+  "原子の配列や電子の状態で変わります。": "how atoms are arranged and how electrons behave.",
+  "銅線と鉛筆の芯で考える": "Explore copper wire and pencil lead",
   "「物性」とは何か": "What does Bussei mean?",
   "「物性」とは何か {#bussei}": "What does Bussei mean? {#bussei}",
   "このサイトでできること": "What you can do on Bussei.jp",
@@ -1471,5 +1479,12 @@
   "自発的対称性の破れ": "Spontaneous symmetry breaking",
   "分率座標": "Fractional coordinates",
   "粉末X線回折": "Powder X-ray diffraction",
-  "量子フィッシャー情報": "Quantum Fisher information"
+  "量子フィッシャー情報": "Quantum Fisher information",
+  "マルテンサイト変態": "Martensitic transformation",
+  "モアレ周期": "Moiré period",
+  "圧電せん断係数": "Piezoelectric shear coefficient",
+  "逆圧電効果": "Converse piezoelectric effect",
+  "強弾性": "Ferroelasticity",
+  "固有ひずみ": "Eigenstrain",
+  "負性微分抵抗": "Negative differential resistance"
 }

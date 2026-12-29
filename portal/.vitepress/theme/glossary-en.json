@@ -415,5 +415,13 @@
   "自発的対称性の破れ": "A phenomenon in which the realized state lacks a symmetry of the governing laws even in the absence of explicit symmetry breaking.",
   "粉末X線回折": "A technique for determining crystal structure from the angular dependence of X-ray diffraction intensity measured from an ensemble of crystallites with various orientations.",
   "分率座標": "Dimensionless coefficients expressing an atom’s position relative to the unit cell origin as a linear combination of the three lattice basis vectors.",
-  "格子計量": "A metric tensor whose components are the inner products of lattice basis vectors, specifying the edge lengths and interaxial angles of the unit cell."
+  "格子計量": "A metric tensor whose components are the inner products of lattice basis vectors, specifying the edge lengths and interaxial angles of the unit cell.",
+  "逆圧電効果": "The generation of strain proportional to an applied electric field in a piezoelectric material.",
+  "圧電せん断係数": "The derivative of a shear strain component with respect to an electric field component at constant stress.",
+  "固有ひずみ": "The strain that a material element would undergo without stress if unconstrained, owing to processes such as thermal expansion or phase transformation.",
+  "強弾性": "The property of a crystal having multiple symmetry-related spontaneous strain states that can be switched by applied stress.",
+  "マルテンサイト変態": "A structural phase transformation in which coordinated atomic displacements deform the crystal lattice without long-range atomic diffusion.",
+  "負性微分抵抗": "A phenomenon in which the derivative of voltage with respect to current is negative over a region of the current–voltage characteristic.",
+  "ラマン分光": "A spectroscopic technique that probes excitations such as vibrations by measuring frequency shifts in inelastically scattered light.",
+  "モアレ周期": "The spatial repeat distance of the moiré pattern formed by superposing periodic structures with slightly different orientations or periods."
 }

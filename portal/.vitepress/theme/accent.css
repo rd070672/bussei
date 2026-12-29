@@ -59,5 +59,7 @@
 @media(max-width:767px){
   .series-entrance .VPHome .VPHero.VPHomeHero {
     --cover:url("/images/home-mobile.webp");
+    min-height:clamp(280px,40svh,360px);
+    padding-block:calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 24px) 32px;
   }
 }
