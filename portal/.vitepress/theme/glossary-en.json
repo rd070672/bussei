@@ -409,5 +409,11 @@
   "相関行列": "A matrix whose entries represent pairwise correlations among variables or observables.",
   "正定値行列": "A real symmetric or complex Hermitian matrix whose associated quadratic form is positive for every nonzero vector.",
   "行列積状態": "A quantum many-body state whose basis amplitudes are expressed using products of matrices selected according to the local basis state at each site.",
-  "結合次元": "The number of possible values of a shared index connecting two tensors in a tensor network."
+  "結合次元": "The number of possible values of a shared index connecting two tensors in a tensor network.",
+  "量子フィッシャー情報": "The maximum classical Fisher information obtainable over all measurements on a parameter-dependent quantum state.",
+  "もつれの深さ": "The smallest integer such that a many-body state can be expressed as a mixture of pure states that factorize into groups of at most that many constituents.",
+  "自発的対称性の破れ": "A phenomenon in which the realized state lacks a symmetry of the governing laws even in the absence of explicit symmetry breaking.",
+  "粉末X線回折": "A technique for determining crystal structure from the angular dependence of X-ray diffraction intensity measured from an ensemble of crystallites with various orientations.",
+  "分率座標": "Dimensionless coefficients expressing an atom’s position relative to the unit cell origin as a linear combination of the three lattice basis vectors.",
+  "格子計量": "A metric tensor whose components are the inner products of lattice basis vectors, specifying the edge lengths and interaxial angles of the unit cell."
 }

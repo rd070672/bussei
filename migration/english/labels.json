@@ -1456,5 +1456,11 @@
   "相関行列": "Correlation matrix",
   "正定値行列": "Positive definite matrix",
   "行列積状態": "Matrix product state (MPS)",
-  "結合次元": "Bond dimension"
+  "結合次元": "Bond dimension",
+  "量子フィッシャー情報": "Quantum Fisher information",
+  "もつれの深さ": "Entanglement depth",
+  "自発的対称性の破れ": "Spontaneous symmetry breaking",
+  "粉末X線回折": "Powder X-ray diffraction",
+  "分率座標": "Fractional coordinates",
+  "格子計量": "Lattice metric"
 }
