@@ -49,6 +49,11 @@ const visible = computed(() => latest
 <template>
   <main class="portal bussei-frame">
     <CrossSearch />
+    <p class="bussei-intro">
+      <strong>物性（ぶっせい）とは？</strong>
+      <span>硬さ、電気の通しやすさ、熱の伝わりやすさなど、物質がもつ物理的な性質のことです。</span>
+      <a href="/about#bussei">身近な例で見る<span aria-hidden="true"> →</span></a>
+    </p>
     <nav class="directory" aria-label="各サイトへの入口">
       <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
@@ -127,6 +132,12 @@ const visible = computed(() => latest
   --gap:clamp(30px,5vw,80px);
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
   color:var(--ink);
+}
+.bussei-intro {margin:16px 0 0;font-size:15px;line-height:1.8;text-wrap:pretty}
+.bussei-intro strong {font-weight:600;margin-right:.4em}
+.bussei-intro a {display:inline-block;margin-left:.4em;color:var(--vp-c-brand-1);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){
+  .bussei-intro strong {display:block}
 }
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
