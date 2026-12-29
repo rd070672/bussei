@@ -1442,5 +1442,10 @@
   "降伏閾値": "Yield threshold",
   "エイジング": "Aging",
   "若返り": "Rejuvenation",
-  "材料時間": "Material time"
+  "材料時間": "Material time",
+  "磁壁": "Magnetic domain wall",
+  "局所状態密度": "Local density of states",
+  "重なり行列": "Overlap matrix",
+  "カーネル多項式法": "Kernel polynomial method",
+  "メロン": "Meron"
 }

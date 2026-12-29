@@ -395,5 +395,10 @@
   "降伏閾値": "The limiting stress at which a material or a local region begins to deform plastically under specified loading conditions.",
   "エイジング": "The dependence of the properties or responses of a nonequilibrium system on the time elapsed since its preparation.",
   "若返り": "The recovery of properties or responses characteristic of earlier stages of relaxation in an aging nonequilibrium system following an external perturbation.",
-  "材料時間": "An internal time variable that advances according to the progress of structural change or relaxation in a material."
+  "材料時間": "An internal time variable that advances according to the progress of structural change or relaxation in a material.",
+  "磁壁": "A transition region between magnetic domains in which the arrangement of magnetic moments changes from one domain orientation to another.",
+  "局所状態密度": "The number of electronic states per unit energy weighted by their local probability density at a given position.",
+  "重なり行列": "A matrix whose elements are the inner products of pairs of basis functions used to expand a wavefunction.",
+  "カーネル多項式法": "A numerical method that expands quantities such as the density of states in orthogonal polynomials and weights the expansion coefficients to suppress truncation-induced oscillations.",
+  "メロン": "A two-dimensional magnetic texture with a topological charge of plus or minus one-half, in which the magnetic order parameter points out of plane at the core and winds once in plane far from the core."
 }
