@@ -387,5 +387,13 @@
   "自己エネルギー": "A quantity that describes interaction-induced changes in particle propagation through a correction to the inverse single-particle Green’s function.",
   "スペクトル関数": "A function describing the energy distribution of spectral weight for excitations produced by adding or removing an electron in a many-electron system.",
   "結晶参照点": "A pair of twist angle and reciprocal lattice constant ratio for which the wave vectors of the high-symmetry points hosting low-energy states in the two layers coincide at a nonzero wave vector after adding respective reciprocal lattice vectors.",
-  "幾何学的魔法角": "A twist angle determined by the reciprocal lattices and the positions of the high-symmetry points hosting low-energy states in two layers, whose approach at the corresponding lattice ratio flattens bands through contraction of the moiré Brillouin zone."
+  "幾何学的魔法角": "A twist angle determined by the reciprocal lattices and the positions of the high-symmetry points hosting low-energy states in two layers, whose approach at the corresponding lattice ratio flattens bands through contraction of the moiré Brillouin zone.",
+  "コバックス効果": "A memory effect in which an observable relaxes nonmonotonically toward its final steady-state value after successive changes in external conditions.",
+  "応力緩和": "The decrease in stress over time as the internal structure of a material relaxes under constant strain.",
+  "伸長比": "The dimensionless ratio of the deformed length of a material line element to its reference length.",
+  "弾塑性模型": "A model that describes the mechanical response of a material by combining reversible elastic deformation and irreversible plastic deformation.",
+  "降伏閾値": "The limiting stress at which a material or a local region begins to deform plastically under specified loading conditions.",
+  "エイジング": "The dependence of the properties or responses of a nonequilibrium system on the time elapsed since its preparation.",
+  "若返り": "The recovery of properties or responses characteristic of earlier stages of relaxation in an aging nonequilibrium system following an external perturbation.",
+  "材料時間": "An internal time variable that advances according to the progress of structural change or relaxation in a material."
 }

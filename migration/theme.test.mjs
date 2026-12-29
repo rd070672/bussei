@@ -25,6 +25,12 @@ for(const site of ['review','notes','tools','ai']){
   })
 }
 
+test('only Data & AI uses the shared launcher and panel', ()=>{
+  const controls = read(new URL('components/PageScroll.vue',portal))
+  assert.match(controls,/const canAsk = computed\(\(\) => theme\.value\.siteTitle === 'Data & AI' && !props\.widget\)/)
+  assert.match(controls,/<a v-if="canAsk" [^>]*class="ask-site"/)
+  assert.match(controls,/<section v-if="canAsk && mounted" [^>]*class="bussei-mini"/)
+})
 const adapter = path('../../tools-bussei/.vitepress/theme/components/manage-chat.mjs')
 test('Tools exposes its calculator chat to the shared controls stylesheet', {skip:!existsSync(adapter)}, async t=>{
   const {manageChat} = await import(adapter.href)

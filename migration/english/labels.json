@@ -1434,5 +1434,13 @@
   "自己エネルギー": "Self-energy",
   "スペクトル関数": "Spectral function",
   "結晶参照点": "Crystalline reference point",
-  "幾何学的魔法角": "Geometric magic angle"
+  "幾何学的魔法角": "Geometric magic angle",
+  "コバックス効果": "Kovacs effect",
+  "応力緩和": "Stress relaxation",
+  "伸長比": "Stretch ratio",
+  "弾塑性模型": "Elastoplastic model",
+  "降伏閾値": "Yield threshold",
+  "エイジング": "Aging",
+  "若返り": "Rejuvenation",
+  "材料時間": "Material time"
 }
