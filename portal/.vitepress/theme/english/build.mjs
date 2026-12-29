@@ -1,5 +1,5 @@
 import {social} from './social.mjs'
-import {alphabet,letterIndex} from './glossary-index.mjs'
+import {alphabet,letterIndex,withBasics} from './glossary-index.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -244,7 +244,7 @@ export function withEnglish(config){
    if(url==='/')out=out.replace('5サイト横断検索</label>','Search all five sites</label>')
      .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and text, e.g. XAFS"')
    if(url==='/glossary'){
-     const terms=JSON.parse(read(path.join(dir,'glossary.json')))
+     const terms=withBasics(JSON.parse(read(path.join(dir,'glossary.json'))))
      const definitions=JSON.parse(read(path.join(dir,'../glossary-en.json')))
      terms.sort((a,b)=>a[1].localeCompare(b[1],'en'))
      const {links,ids}=letterIndex(terms)
@@ -252,9 +252,10 @@ export function withEnglish(config){
        '<a '+(links.has(letter)?'href="'+links.get(letter)+'"':'aria-disabled="true"')+'>'+letter+'</a>'
      ).join('')+'<!--]--></nav>'
      const rows=terms.map(([key,en,,article],i)=>{
-       const definition=definitions[key]
+       const definition=terms[i][4]||definitions[key]
        if(!definition||japanese.test(en+definition))throw Error('Check English glossary entry '+key)
        const row='<div><dt'+(ids[i]?' id="'+ids[i]+'"':'')+'>'+esc(en)+' <!----></dt><dd><span>'+esc(definition)+'</span>'
+       if(article==='about#bussei')return row+'<a href="/en/about#bussei">See examples →</a></dd></div>'
        if(article==='llm/faq/')return row+'<a href="https://llm.bussei.jp/en/faq/">Bussei LLM FAQ →</a></dd></div>'
        const href='https://review.bussei.jp/'+article
        const link=localizeLink(href)

@@ -5,6 +5,6 @@ import definitions from '../.vitepress/theme/glossary-en.json'
 
 # 日英対訳用語集
 
-[Bussei LLM](https://llm.bussei.jp/) の質問や回答に出てくる「大規模言語モデル」「意味検索」も検索できます。
+日本語でも英語でも検索できます。「抵抗率」や「anisotropy」などの用語を入力すると、定義と関連する解説が見つかります。
 
 <Glossary list :definitions="definitions" />

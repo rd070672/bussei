@@ -1,10 +1,11 @@
 <script setup>
 import {ref,computed,onMounted,onBeforeUnmount,nextTick,watch} from 'vue'
 import {useRoute} from 'vitepress'
-import terms from './glossary.json'
+import articleTerms from './glossary.json'
 import articles from './articles.mjs'
-import {alphabet,letterIndex} from './glossary-index.mjs'
+import {alphabet,letterIndex,withBasics} from './glossary-index.mjs'
 const props=defineProps({list:Boolean,definitions:Object})
+const terms=props.list?withBasics(articleTerms):articleTerms
 const review='https://review.bussei.jp'
 const translated=new Set(articles[review])
 const hasReview=path=>en.value&&translated.has('/'+path)
@@ -83,10 +84,11 @@ onBeforeUnmount(()=>{for(const [k,f] of Object.entries(events))document.removeEv
   <input type="search" v-model="query" :placeholder="en?'Find a term in English or Japanese':'日本語・英語で用語を検索'" :aria-label="en?'Search terms':'用語を検索'">
   <label v-if="en"><input type="checkbox" v-model="showJapanese"> Show Japanese terms</label>
   <p role="status">{{ filtered.length }} {{ en?(filtered.length===1?'term':'terms'):'語' }}</p>
-  <dl><div v-for="([term,english,note,path],i) in filtered" :key="term">
+  <dl><div v-for="([term,english,note,path,definition],i) in filtered" :key="term">
     <dt :id="en?letters.ids[i]:undefined">{{ en?english:term }} <span v-if="!en||showJapanese" :lang="en?'ja':'en'">{{ en?term:english }}</span></dt>
-    <dd><span v-if="en&&definitions?.[term]">{{ definitions[term] }}</span><span v-else lang="ja">{{ note }}</span>
-      <a v-if="path==='llm/faq/'" :href="en?'https://llm.bussei.jp/en/faq/':'https://llm.bussei.jp/faq/'">Bussei LLM FAQ →</a>
+    <dd><span v-if="en&&(definition||definitions?.[term])">{{ definition||definitions[term] }}</span><span v-else lang="ja">{{ note }}</span>
+      <a v-if="path==='about#bussei'" :href="en?'/en/about#bussei':'/about#bussei'">{{ en?'See examples':'具体例を読む' }} →</a>
+      <a v-else-if="path==='llm/faq/'" :href="en?'https://llm.bussei.jp/en/faq/':'https://llm.bussei.jp/faq/'">Bussei LLM FAQ →</a>
       <a v-else :href="review+(hasReview(path)?'/en/':'/')+path">{{ en?(hasReview(path)?'Read the review':'Read the review (JP)'):'出典記事' }} →</a>
     </dd>
   </div></dl>
