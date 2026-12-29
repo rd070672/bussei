@@ -5,7 +5,7 @@ https://bussei.jp/favorites,https://review.bussei.jp/favorites,転送
 https://bussei.jp/focus/FePC/2026-05_FePCCu-ductility,https://review.bussei.jp/focus/FePC/2026-05_FePCCu-ductility,転送
 https://bussei.jp/focus/magnon/2026-05-26_magnon-polaron-spin-coupling,https://review.bussei.jp/focus/magnon/2026-05-26_magnon-polaron-spin-coupling,転送
 https://bussei.jp/focus/mbn/2026-05_MBN-DomainWall,https://review.bussei.jp/focus/mbn/2026-05_MBN-DomainWall,転送
-https://bussei.jp/focus/mbn_0/2026-05_mbn-domain-wall-dynamics,https://review.bussei.jp/focus/mbn_0/2026-05_mbn-domain-wall-dynamics,転送
+https://bussei.jp/focus/mbn_0/2026-05_mbn-domain-wall-dynamics,https://review.bussei.jp/focus/mbn/2026-05_MBN-DomainWall,転送
 https://bussei.jp/focus/miura/2026-05_magnetostriction-damping,https://review.bussei.jp/focus/miura/2026-05_magnetostriction-damping,転送
 https://bussei.jp/focus/reservoir/2024-01_task-adaptive-RC,https://review.bussei.jp/focus/reservoir/2024-01_task-adaptive-RC,転送
 https://bussei.jp/,https://review.bussei.jp/,ポータルと共用、直接リンク
@@ -107,7 +107,7 @@ https://bussei.jp/topic/2605/2026-05-09_born-qualified-autonomous-materials,http
 https://bussei.jp/topic/2605/2026-05-09_thermoelectric-GNN-transport,https://review.bussei.jp/topic/2605/2026-05-09_thermoelectric-GNN-transport,転送
 https://bussei.jp/topic/2605/2026-05-10_Li3YCl6-strain-ionic-transport,https://review.bussei.jp/topic/2605/2026-05-10_Li3YCl6-strain-ionic-transport,転送
 https://bussei.jp/topic/2605/2026-05-10_NNP-TBC-Ga2O3-SiC,https://review.bussei.jp/topic/2605/2026-05-10_NNP-TBC-Ga2O3-SiC,転送
-https://bussei.jp/topic/2605/2026-05-10_composition-SR,https://review.bussei.jp/topic/2605/2026-05-10_composition-SR,転送
+https://bussei.jp/topic/2605/2026-05-10_composition-SR,https://review.bussei.jp/topic/2605/2026-05-07_symbolic-regression-materials,転送
 https://bussei.jp/topic/2605/2026-05-10_meta-legnet-interpretable-catalysis,https://review.bussei.jp/topic/2605/2026-05-10_meta-legnet-interpretable-catalysis,転送
 https://bussei.jp/topic/2605/2026-05-10_polarizable-multipole-mlip-spectroscopy,https://review.bussei.jp/topic/2605/2026-05-10_polarizable-multipole-mlip-spectroscopy,転送
 https://bussei.jp/topic/2605/2026-05-14_CrystalREPA,https://review.bussei.jp/topic/2605/2026-05-14_CrystalREPA,転送
@@ -184,7 +184,7 @@ https://bussei.jp/topic/2605/2026-05_MAX-phase-LLM,https://review.bussei.jp/topi
 https://bussei.jp/topic/2605/2026-05_TMD-thermal-transport,https://review.bussei.jp/topic/2605/2026-05_TMD-thermal-transport,転送
 https://bussei.jp/topic/2605/2026-05_ZIF-polymorph-ML,https://review.bussei.jp/topic/2605/2026-05_ZIF-polymorph-ML,転送
 https://bussei.jp/topic/2605/2026-05_altermagnet-quantum-geometry,https://review.bussei.jp/topic/2605/2026-05_altermagnet-quantum-geometry,転送
-https://bussei.jp/topic/2605/2026-05_altermagnetism_quantum_geometry,https://review.bussei.jp/topic/2605/2026-05_altermagnetism_quantum_geometry,転送
+https://bussei.jp/topic/2605/2026-05_altermagnetism_quantum_geometry,https://review.bussei.jp/topic/2605/2026-05_altermagnet-quantum-geometry,転送
 https://bussei.jp/topic/2605/2026-05_bandgap-GNN-benchmark,https://review.bussei.jp/topic/2605/2026-05_bandgap-GNN-benchmark,転送
 https://bussei.jp/topic/2605/2026-05_moire-ballistic-exciton-transport,https://review.bussei.jp/topic/2605/2026-05_moire-ballistic-exciton-transport,転送
 https://bussei.jp/topic/2605/2026-05_optical-phonoelectric,https://review.bussei.jp/topic/2605/2026-05_optical-phonoelectric,転送
@@ -194,7 +194,7 @@ https://bussei.jp/topic/2605/2026-05_transformer-spin-sampler,https://review.bus
 https://bussei.jp/topic/2605/2026-05_vicsek-ml-phase,https://review.bussei.jp/topic/2605/2026-05_vicsek-ml-phase,転送
 https://bussei.jp/topic/2606/2026-06-01_CSP-MACE,https://review.bussei.jp/topic/2606/2026-06-01_CSP-MACE,転送
 https://bussei.jp/topic/2606/2026-06-01_NMC-MACE,https://review.bussei.jp/topic/2606/2026-06-01_NMC-MACE,転送
-https://bussei.jp/topic/2606/2026-06-01_kappa-surrogate,https://review.bussei.jp/topic/2606/2026-06-01_kappa-surrogate,転送
+https://bussei.jp/topic/2606/2026-06-01_kappa-surrogate,https://review.bussei.jp/topic/2605/2026-05-15_kappa-lat-surrogate-benchmark,転送
 https://bussei.jp/topic/2606/2026-06-02_MLEPI,https://review.bussei.jp/topic/2606/2026-06-02_MLEPI,転送
 https://bussei.jp/topic/2606/2026-06-02_broken-scaling-laws-materials,https://review.bussei.jp/topic/2606/2026-06-02_broken-scaling-laws-materials,転送
 https://bussei.jp/topic/2606/2026-06-03_BiMat-ML,https://review.bussei.jp/topic/2606/2026-06-03_BiMat-ML,転送
@@ -316,7 +316,7 @@ https://bussei.wiki/calc/fem-llg,https://notes.bussei.jp/calc/fem-llg,転送
 https://bussei.wiki/calc/llg-derivation,https://notes.bussei.jp/calc/llg-derivation,転送
 https://bussei.wiki/calc/llg,https://notes.bussei.jp/calc/llg,転送
 https://bussei.wiki/calc/mumax3-llg,https://notes.bussei.jp/calc/mumax3-llg,転送
-https://bussei.wiki/calc/md-machine-learning,https://notes.bussei.jp/calc/md-machine-learning,転送
+https://bussei.wiki/calc/md-machine-learning,https://notes.bussei.jp/calc/mlmd,転送
 https://bussei.wiki/calc/mlmd,https://notes.bussei.jp/calc/mlmd,転送
 https://bussei.wiki/calc/hoomd-blue,https://notes.bussei.jp/calc/hoomd-blue,転送
 https://bussei.wiki/calc/md-ase-jax,https://notes.bussei.jp/calc/md-ase-jax,転送
@@ -324,7 +324,7 @@ https://bussei.wiki/calc/md-calc,https://notes.bussei.jp/calc/md-calc,転送
 https://bussei.wiki/calc/md-lammps,https://notes.bussei.jp/calc/md-lammps,転送
 https://bussei.wiki/calc/md-potential,https://notes.bussei.jp/calc/md-potential,転送
 https://bussei.wiki/calc/md,https://notes.bussei.jp/calc/md,転送
-https://bussei.wiki/calc/mc-calc,https://notes.bussei.jp/calc/mc-calc,転送
+https://bussei.wiki/calc/mc-calc,https://notes.bussei.jp/calc/mc,転送
 https://bussei.wiki/calc/mc-cluster,https://notes.bussei.jp/calc/mc-cluster,転送
 https://bussei.wiki/calc/mc-grand-canonical,https://notes.bussei.jp/calc/mc-grand-canonical,転送
 https://bussei.wiki/calc/mc-kinetic,https://notes.bussei.jp/calc/mc-kinetic,転送
@@ -343,7 +343,7 @@ https://bussei.wiki/calc/maxwell,https://notes.bussei.jp/calc/maxwell,転送
 https://bussei.wiki/calc/viscoelasticity,https://notes.bussei.jp/calc/viscoelasticity,転送
 https://bussei.wiki/calc/discontinuous-galerkin,https://notes.bussei.jp/calc/discontinuous-galerkin,転送
 https://bussei.wiki/calc/fdm,https://notes.bussei.jp/calc/fdm,転送
-https://bussei.wiki/calc/fem-calc,https://notes.bussei.jp/calc/fem-calc,転送
+https://bussei.wiki/calc/fem-calc,https://notes.bussei.jp/calc/fem,転送
 https://bussei.wiki/calc/fem-gauss-seidel,https://notes.bussei.jp/calc/fem-gauss-seidel,転送
 https://bussei.wiki/calc/fem-jacobi,https://notes.bussei.jp/calc/fem-jacobi,転送
 https://bussei.wiki/calc/fem,https://notes.bussei.jp/calc/fem,転送
@@ -418,7 +418,7 @@ https://bussei.wiki/data/info,https://notes.bussei.jp/data/info,転送
 https://bussei.wiki/data/materials-informatics-frontiers,https://notes.bussei.jp/data/materials-informatics-frontiers,転送
 https://bussei.wiki/data/materials-informatics,https://notes.bussei.jp/data/materials-informatics,転送
 https://bussei.wiki/data/fine-tuning,https://notes.bussei.jp/data/fine-tuning,転送
-https://bussei.wiki/data/ml-potential-all,https://notes.bussei.jp/data/ml-potential-all,転送
+https://bussei.wiki/data/ml-potential-all,https://notes.bussei.jp/data/ml-potential,転送
 https://bussei.wiki/data/ml-potential-basis,https://notes.bussei.jp/data/ml-potential-basis,転送
 https://bussei.wiki/data/ml-potential,https://notes.bussei.jp/data/ml-potential,転送
 https://bussei.wiki/data/free-energy-principle,https://notes.bussei.jp/data/free-energy-principle,転送
@@ -441,7 +441,7 @@ https://bussei.wiki/data/basis-linear-algebra,https://notes.bussei.jp/data/basis
 https://bussei.wiki/data/basis-multivariate-analysis,https://notes.bussei.jp/data/basis-multivariate-analysis,転送
 https://bussei.wiki/data/basis-optimization,https://notes.bussei.jp/data/basis-optimization,転送
 https://bussei.wiki/data/basis-propability,https://notes.bussei.jp/data/basis-propability,転送
-https://bussei.wiki/data/basis-vector-analysis,https://notes.bussei.jp/data/basis-vector-analysis,転送
+https://bussei.wiki/data/basis-vector-analysis,https://notes.bussei.jp/other/enter-vector,転送
 https://bussei.wiki/data/bayes,https://notes.bussei.jp/data/bayes,転送
 https://bussei.wiki/data/linear-algebra-data-science,https://notes.bussei.jp/data/linear-algebra-data-science,転送
 https://bussei.wiki/data/statistics,https://notes.bussei.jp/data/statistics,転送
