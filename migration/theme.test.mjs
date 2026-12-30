@@ -75,6 +75,18 @@ test('header colors match the accent of each destination', () => {
   }
 })
 
+test('only the current and hovered site links use the accent, without underlines', () => {
+  const css = read(new URL('brand.css',portal))
+  const header = css.slice(css.indexOf('.bussei-strip {'),css.indexOf('.bussei-trail {'))
+  assert.match(header,/color:\s*#000;\s*text-decoration:\s*none;/)
+  for(const selector of ['.bussei-strip > div > a','#bussei-menu > a']){
+    assert.ok(header.includes(selector+':is(:hover,[aria-current="page"])'))
+  }
+  for(const rule of css.matchAll(/(?:\.bussei-strip|#bussei-menu)[^{}]*> a[^{}]*\{([^{}]*)\}/g)){
+    assert.doesNotMatch(rule[1],/text-decoration:\s*underline|linear-gradient\(currentColor/)
+  }
+})
+
 for(const file of ['features-bussei/shared/brand.css','jobs-bussei/shared/brand.css','statics-bussei/web/brand.css']){
   const css=path('../../'+file)
   test(file+' matches the Review hero layout',{skip:!existsSync(css)},()=>{
