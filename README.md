@@ -5,4 +5,4 @@
 Thank you for visiting 'Bussei.jp' (condensed mattter physics) website!
 ## Features（特集）
 
-[企画原簿](portal/src/features/plan.json) の題名と図表案をもとに、[執筆・検証手順](portal/src/features/AGENTS.md) に従って記事を作成します。[一覧](portal/src/features/index.md) は `/features/`、最初の企画はトップにも表示されます。
+[特集サイト](https://features.bussei.jp/) の編集先は [features.bussei](https://github.com/rd070672/features.bussei) です。企画原簿は plan.json、執筆・検証手順は AGENTS.md を参照してください。旧URL /features/ と /en/features/ は各言語の特集一覧に転送します。トップの予告は portal/.vitepress/theme/FeatureCover.vue で変更します。

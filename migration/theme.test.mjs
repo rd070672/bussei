@@ -70,7 +70,7 @@ test('LLM uses current navigation styles without floating question links', {skip
     const nav = html.match(/<nav class="bussei-strip"[^>]*>(.*?)<\/nav>/s)?.[1]
     const links = [...nav.matchAll(/<a href="([^"]+)"/g)].slice(0,9).map(match=>match[1])
     const home='https://bussei.jp/'+prefix
-    assert.deepEqual(links,[home,home+'features/',...['review','notes','tools','ai','llm','jobs','statics'].map(sub=>'https://'+sub+'.bussei.jp/'+prefix)])
+    assert.deepEqual(links,[home,...['features','review','notes','tools','ai','llm','jobs','statics'].map(sub=>'https://'+sub+'.bussei.jp/'+prefix)])
     assert.match(nav,/popovertarget="bussei-menu"/)
     const controls = html.match(/<div class="page-scroll"[^>]*>(.*?)<\/div>/s)?.[1]
     assert.deepEqual([...controls.matchAll(/<button [^>]*id="([^"]+)"/g)].map(m=>m[1]),['up','down'])

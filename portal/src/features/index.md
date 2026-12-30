@@ -1,12 +1,14 @@
 ---
-layout: page
-sidebar: false
-aside: false
+layout: false
 title: 特集
-description: 元素資源、材料の性能、製品、科学史、環境、研究動向をデータと図解で読み解く特集の一覧です。
+head:
+  - - script
+    - {}
+    - |
+      location.replace('https://features.bussei.jp' + (location.pathname.startsWith('/en/') ? '/en/' : '/') + location.search + location.hash)
+  - - meta
+    - name: robots
+      content: noindex,follow
 ---
-<script setup>
-import FeatureIndex from '../../.vitepress/theme/FeatureIndex.vue'
-</script>
 
-<FeatureIndex />
+[特集サイトへ移動する](https://features.bussei.jp/)

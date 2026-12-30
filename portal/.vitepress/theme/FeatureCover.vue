@@ -1,13 +1,8 @@
-<script setup>
-import plan from '../../src/features/plan.json'
-defineProps({ index: Boolean })
-</script>
-
 <template>
-  <component :is="index ? 'section' : 'a'" class="feature-cover" :href="index ? undefined : '/features/'" :target="index ? undefined : '_self'">
+  <a class="feature-cover" href="https://features.bussei.jp/" target="_self">
     <div class="copy">
-      <div class="kicker"><span>{{ index ? '01' : 'Features' }}</span><b>準備中</b></div>
-      <h2>{{ plan[0].topics[0][0] }}</h2>
+      <div class="kicker"><span>Features</span><b>準備中</b></div>
+      <h2>元素資源の世界地図</h2>
       <p>レアメタルや貴金属は、どこで採掘され、どこで精製されるのか？</p>
     </div>
     <svg viewBox="0 0 460 240" aria-hidden="true" fill="none">
@@ -26,13 +21,13 @@ defineProps({ index: Boolean })
         <circle r="132" stroke-dasharray="1 5" stroke-width="3"/>
       </g>
       <path d="M114 93C-73 210 93 239 321 118S436 20 326 69" stroke="#efd094" stroke-width="1.5"/>
-      <g v-for="[label,x,y] of [['Au',84,151],['Nd',327,41],['Pt',353,162]]" :key="label" :transform="'translate('+x+' '+y+')'">
+      <g v-for="[label,x,y] of [['Au',84,151],['Nd',327,61],['Pt',353,162]]" :key="label" :transform="'translate('+x+' '+y+')'">
         <rect x="-25" y="-25" width="50" height="50" fill="#102a43" stroke="#efd094" rx="4"/>
         <text y="8" text-anchor="middle" fill="#ffe0a3" font-size="23" font-weight="600">{{ label }}</text>
       </g>
     </svg>
-    <span v-if="!index" class="all"><span>特集一覧へ</span> <span aria-hidden="true">→</span></span>
-  </component>
+    <span class="all"><span>特集一覧へ</span> <span aria-hidden="true">→</span></span>
+  </a>
 </template>
 
 <style scoped>
@@ -45,24 +40,23 @@ defineProps({ index: Boolean })
 .kicker {display:flex;align-items:center;gap:14px;color:#95e3d9;font-weight:650;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
 b {font-size:12px;color:#ffdc9a;letter-spacing:.08em;font-weight:500;border-left:1px solid #ffffff61;padding-left:14px}
 h2 {font-size:clamp(24px,2.35vw,34px);font-weight:650;line-height:1.35;letter-spacing:.025em;margin:9px 0}
-p {font-size:15px;color:#deecf3;text-wrap:pretty}
+p {font-size:15px;color:#deecf3;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
 svg {position:absolute;z-index:-1;width:39%;max-height:146%;right:10%;top:55%;transform:translateY(-50%)}
-section svg {right:4%}
 .all {margin-left:auto;align-self:flex-end;white-space:nowrap;font-size:14px;font-weight:600}
 .all span:last-child {margin-left:5px;color:#95e3d9}
 a:hover .all,a:focus-visible .all {text-decoration:underline;text-underline-offset:5px}
 a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 @media(max-width:960px){
  .feature-cover {display:block}
- svg,section svg {right:-2%;width:47%}
+ svg {right:-2%;width:47%}
  .all {display:block;margin-top:12px}
 }
 @media(max-width:640px){
  .feature-cover {padding:20px;margin-top:18px}
  .copy {width:100%}
  h2 {font-size:clamp(19px,5vw,24px);max-width:71%;letter-spacing:0;text-wrap:balance}
- p {font-size:13px;width:68%;line-height:1.75}
- svg,section svg {right:-22%;width:64%;top:55%}
+ p {font-size:13px;width:65%;line-height:1.75}
+ svg {right:-25%;width:64%;top:55%}
  .all {font-size:13px}
 }
 </style>
