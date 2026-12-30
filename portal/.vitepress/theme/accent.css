@@ -63,3 +63,15 @@
     padding-block:calc(var(--vp-nav-height) + var(--vp-layout-top-height) + 24px) 32px;
   }
 }
+
+
+/* Keep the active page semantic. Colour is reserved for interaction. */
+:root .bussei-strip{--nav-text:#000;--nav-hover:#11685e}
+:root.dark .bussei-strip{--nav-text:var(--vp-c-text-1);--nav-hover:#9de1d6}
+:root .bussei-strip > div > a[href]:any-link,:root .bussei-strip #bussei-menu > a[href]:any-link{
+  color:var(--nav-text);background-image:none;text-decoration:none
+}
+:root .bussei-strip > div > a[href]:any-link:is(:hover,:focus-visible),
+:root .bussei-strip #bussei-menu > a[href]:any-link:is(:hover,:focus-visible){
+  color:var(--nav-hover);background-image:none;text-decoration:none
+}
