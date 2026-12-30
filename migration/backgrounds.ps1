@@ -9,7 +9,7 @@ $images = @{
 foreach ($name in $images.Keys) {
     $target = Join-Path (Join-Path $root $images[$name]) $name
     if (Test-Path -LiteralPath $target -PathType Leaf) { continue }
-    $source = if ($name -eq 'top21.png') { Join-Path $root $name } else { Join-Path $root "..\website\docs\img\$name" }
+    $source = if ($name -eq 'top21.png') { Join-Path $root "bussei-backgrounds\$name" } else { Join-Path $root "..\website\docs\img\$name" }
     if (!(Test-Path -LiteralPath $source -PathType Leaf) -or
         ((Get-Item -LiteralPath $source).Attributes -band [IO.FileAttributes]::Offline)) {
         Write-Warning "Waiting for local image $name. Keeping current background."
