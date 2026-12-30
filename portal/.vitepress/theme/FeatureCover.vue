@@ -1,9 +1,9 @@
 <template>
-  <a class="feature-cover" href="https://features.bussei.jp/" target="_self">
+  <a class="feature-cover" href="https://features.bussei.jp/atlas/" target="_self">
     <div class="copy">
-      <div class="kicker"><span>Features</span><b>準備中</b></div>
+      <div class="kicker"><span>Features</span><b>01</b></div>
       <h2>元素資源の世界地図</h2>
-      <p>レアメタルや貴金属は、どこで採掘され、どこで精製されるのか？</p>
+      <p>鉱山の所在地と、金属を精製する場所はどれほど違うのか。</p>
     </div>
     <svg viewBox="0 0 460 240" aria-hidden="true" fill="none">
       <defs>
@@ -26,7 +26,7 @@
         <text y="8" text-anchor="middle" fill="#ffe0a3" font-size="23" font-weight="600">{{ label }}</text>
       </g>
     </svg>
-    <span class="all"><span>特集一覧へ</span> <span aria-hidden="true">→</span></span>
+    <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
   </a>
 </template>
 
