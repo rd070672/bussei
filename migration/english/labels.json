@@ -1482,5 +1482,8 @@
   "スピンの重なり": "Spin overlap",
   "熱力学極限": "Thermodynamic limit",
   "ガウス摂動": "Gaussian perturbation",
-  "レプリカ対称性の破れ": "Replica symmetry breaking"
+  "レプリカ対称性の破れ": "Replica symmetry breaking",
+  "射影演算子": "Projection operator",
+  "一様対形成条件": "Uniform pairing condition",
+  "ドリュード重み": "Drude weight"
 }

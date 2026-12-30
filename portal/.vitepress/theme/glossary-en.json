@@ -436,5 +436,8 @@
   "スピンの重なり": "A measure of similarity between two spin configurations, given for Ising spins by the spatial average of the products of corresponding spins.",
   "熱力学極限": "The limit in which the volume and number of degrees of freedom of a system tend to infinity at fixed intensive variables such as particle density.",
   "ガウス摂動": "A random change governed by a Gaussian distribution and applied to a system’s Hamiltonian, model parameters, or other quantities.",
-  "レプリカ対称性の破れ": "A phenomenon in replica theory in which the overlap order parameter ceases to be invariant under arbitrary permutations of the replicas."
+  "レプリカ対称性の破れ": "A phenomenon in replica theory in which the overlap order parameter ceases to be invariant under arbitrary permutations of the replicas.",
+  "射影演算子": "A linear operator that projects vectors onto a specified subspace and leaves the result unchanged upon repeated application.",
+  "一様対形成条件": "A condition requiring the orthogonal projector onto the selected flat bands to have the same positive diagonal element at every participating lattice site and orbital in real space.",
+  "ドリュード重み": "A measure of the strength of the zero-frequency delta function in the real part of the electrical conductivity."
 }
