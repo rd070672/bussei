@@ -28,6 +28,15 @@
     </svg>
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
   </a>
+  <a class="feature-cover nobel-cover" href="https://features.bussei.jp/nobel-materials/" target="_self">
+    <div class="copy">
+      <div class="kicker"><span>Features</span><b>02</b></div>
+      <h2>ノーベル賞特集</h2>
+      <p>結晶から量子の世界へ。材料科学を変えた物理学賞と化学賞をたどる。</p>
+    </div>
+    <img src="./nobel-crystal.svg" width="460" height="240" alt="">
+    <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
+  </a>
 </template>
 
 <style scoped>
@@ -36,6 +45,9 @@
   color:white;background:linear-gradient(110deg,#0d223b 30%,#133c50 71%,#102541);
   padding:28px clamp(24px,3.3vw,46px);margin-top:24px;line-height:1.55
 }
+.nobel-cover {margin-top:16px;background:linear-gradient(110deg,#101c37 30%,#312d4b 71%,#142139)}
+.nobel-cover .kicker,.nobel-cover .all span:last-child {color:#ffda92}
+.nobel-cover img {position:absolute;z-index:-1;width:37%;height:auto;max-height:143%;right:10%;top:50%;transform:translateY(-50%)}
 .copy {width:54%}
 .kicker {display:flex;align-items:center;gap:14px;color:#95e3d9;font-weight:650;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
 b {font-size:12px;color:#ffdc9a;letter-spacing:.08em;font-weight:500;border-left:1px solid #ffffff61;padding-left:14px}
@@ -48,6 +60,7 @@ a:hover .all,a:focus-visible .all {text-decoration:underline;text-underline-offs
 a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 @media(max-width:960px){
  .feature-cover {display:block}
+ .nobel-cover img {right:0;width:45%}
  svg {right:-2%;width:47%}
  .all {display:block;margin-top:12px}
 }
@@ -56,6 +69,8 @@ a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
  .copy {width:100%}
  h2 {font-size:clamp(19px,5vw,24px);max-width:71%;letter-spacing:0;text-wrap:balance}
  p {font-size:13px;width:65%;line-height:1.75}
+ .nobel-cover {margin-top:12px}
+ .nobel-cover img {right:-10%;width:54%}
  svg {right:-25%;width:64%;top:55%}
  .all {font-size:13px}
 }
