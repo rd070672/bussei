@@ -1475,5 +1475,12 @@
   "保存雑音": "Conserved noise",
   "位相すべり": "Phase slip",
   "準長距離秩序": "Quasi-long-range order",
-  "BKT転移": "Berezinskii–Kosterlitz–Thouless transition"
+  "BKT転移": "Berezinskii–Kosterlitz–Thouless transition",
+  "スピングラス": "Spin glass",
+  "イジング模型": "Ising model",
+  "レプリカ": "Replica",
+  "スピンの重なり": "Spin overlap",
+  "熱力学極限": "Thermodynamic limit",
+  "ガウス摂動": "Gaussian perturbation",
+  "レプリカ対称性の破れ": "Replica symmetry breaking"
 }

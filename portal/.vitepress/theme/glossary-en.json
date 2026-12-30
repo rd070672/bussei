@@ -429,5 +429,12 @@
   "保存雑音": "Stochastic forcing that induces local fluctuations while conserving the total value of a physical quantity throughout the system.",
   "位相すべり": "A process in which the phase of an order parameter slips by one full cycle relative to its surroundings, changing the accumulated relative phase by one turn.",
   "準長距離秩序": "A state in which two-point correlations of the order parameter decay algebraically with distance and vanish at infinite separation.",
-  "BKT転移": "A phase transition in two-dimensional systems in which vortex–antivortex pairs unbind and long-distance correlations change from algebraic to exponential decay."
+  "BKT転移": "A phase transition in two-dimensional systems in which vortex–antivortex pairs unbind and long-distance correlations change from algebraic to exponential decay.",
+  "スピングラス": "A magnetic material or phase in which spins freeze in spatially disordered orientations owing to competing magnetic interactions or other sources of frustration.",
+  "イジング模型": "A statistical mechanical model of interacting spins on a lattice, each taking one of two opposite values.",
+  "レプリカ": "An independent equilibrium copy of a system conditional on the same realization of quenched disorder.",
+  "スピンの重なり": "A measure of similarity between two spin configurations, given for Ising spins by the spatial average of the products of corresponding spins.",
+  "熱力学極限": "The limit in which the volume and number of degrees of freedom of a system tend to infinity at fixed intensive variables such as particle density.",
+  "ガウス摂動": "A random change governed by a Gaussian distribution and applied to a system’s Hamiltonian, model parameters, or other quantities.",
+  "レプリカ対称性の破れ": "A phenomenon in replica theory in which the overlap order parameter ceases to be invariant under arbitrary permutations of the replicas."
 }
