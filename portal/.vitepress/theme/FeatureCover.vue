@@ -11,8 +11,8 @@
   <a class="feature-cover nobel-cover" href="https://features.bussei.jp/nobel-materials/" target="_self">
     <div class="copy">
       <div class="kicker"><span>Features</span><b>02</b></div>
-      <h2>ノーベル賞特集</h2>
-      <p>材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。</p>
+      <h2>物質の常識を変えた発見</h2>
+      <p>ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。</p>
     </div>
     <img src="./nobel-cover.webp" width="800" height="1075" alt="">
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
