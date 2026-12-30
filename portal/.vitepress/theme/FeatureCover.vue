@@ -29,22 +29,22 @@
   <div class="teasers">
     <a class="teaser products" href="https://features.bussei.jp/products/" target="_self">
       <div class="kicker"><span>特集 第4回</span><b>予告</b></div>
-      <img src="./products-cover.svg" width="600" height="400" alt="">
+      <img src="./products-cover.webp" width="1500" height="1000" alt="Przemek P · CC BY-SA 3.0">
       <h2>身の回りの製品を<wbr>材料科学で分解する</h2>
       <p>ボールペンの先から水筒の内側まで。いつもの使い心地を、部品の形と材料の性質から解き明かします。</p>
       <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
     </a>
     <a class="teaser discovery" href="https://features.bussei.jp/ai-discovery/" target="_self">
       <div class="kicker"><span>特集 第5回</span><b>予告</b></div>
-      <img src="./discovery-cover.svg" width="600" height="400" alt="">
+      <img src="./discovery-cover.webp" width="514" height="832" alt="N. J. Szymanski et al. · CC BY 4.0">
       <h2>AIは新材料を発見できるのか</h2>
       <p>AIが提案した結晶を、いつ「発見」と呼べるのか。既知物質との照合から合成、構造解析、物性測定までを追います。</p>
       <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
     </a>
     <a class="teaser industry" href="https://features.bussei.jp/industry/" target="_self">
       <div class="kicker"><span>特集 第6回</span><b>予告</b></div>
-      <img src="./industry-cover.svg" width="600" height="400" alt="">
-      <h2>日本の産業を支える材料技術</h2>
+      <img src="./industry-cover.webp" width="1440" height="1080" alt="Kaz Ish · CC BY-SA 3.0">
+      <h2>日本の産業を<wbr>支える材料技術</h2>
       <p>鋼板、シリコンウエハー、炭素繊維。日本のものづくりを支える技術を、工場の工程と製品の品質を結びつけて読み解きます。</p>
       <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
     </a>
@@ -61,15 +61,17 @@
 .nobel-cover .kicker,.nobel-cover .all span:last-child {color:#ffda92}
 .feature-cover img {
   position:absolute;z-index:-1;right:0;top:0;height:100%;width:65%;object-fit:cover;
-  object-position:43% 47%;filter:saturate(.55);opacity:.66;
-  mask-image:linear-gradient(90deg,transparent,#0003 24%,#000 60%,#0002 96%,transparent)
+  object-position:43% 47%;filter:saturate(.88);opacity:.89;
+  mask-image:linear-gradient(90deg,transparent,#0003 28%,#000 65%)
 }
 .nobel-cover img {
-  right:13%;width:min(39%,340px);object-position:50% 4%;opacity:.53;
+  right:13%;width:min(39%,340px);object-position:50% 4%;opacity:.82;
   mask-image:linear-gradient(90deg,transparent,#000 49%,#000 80%,transparent)
 }
 .future-cover .kicker,.future-cover .all span:last-child {color:#ffbb99}
-.future-cover img {object-position:65% 50%;opacity:.72}
+.future-cover img {object-position:65% 50%;opacity:.91}
+.feature-cover .all{position:relative;text-shadow:0 1px 4px #07192b}
+.feature-cover .all:before{content:"";position:absolute;z-index:-1;inset:-36px -60px -44px -64px;background:radial-gradient(ellipse,#071e35dd,transparent 72%)}
 .copy {width:54%;text-shadow:0 1px 4px #081c31}
 .kicker {display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;color:#95e3d9;font-weight:650;font-size:14px;letter-spacing:.025em}
 b {font:inherit;white-space:nowrap}
@@ -93,40 +95,41 @@ a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
  .copy {width:100%}
  h2 {font-size:clamp(19px,5vw,24px);max-width:71%;letter-spacing:0;text-wrap:balance}
  p {font-size:13px;width:65%;line-height:1.75}
- .feature-cover:not(.nobel-cover) p {width:83%}
+ .feature-cover:not(.nobel-cover) p {width:68%}
  .nobel-cover,.future-cover {margin-top:12px}
  .kicker{font-size:13px}
  .future-cover h2{max-width:100%}
  .feature-cover.future-cover p{width:68%}
- .feature-cover img {width:100%;mask-image:linear-gradient(90deg,#0001,#0005 65%,#000b)}
+ .feature-cover img {width:100%;mask-image:linear-gradient(90deg,transparent,#0003 47%,#0006 66%,#000 92%)}
  .future-cover img {object-position:63% 50%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#0007 64%,#000 92%)}
  .nobel-cover img {width:54%;mask-image:linear-gradient(90deg,transparent,#0003 25%,#000 52%)}
  .all {font-size:13px}
 }
 .teasers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.products{--ink:#073342;--tint:#83f2dd}
-.discovery{--ink:#1e1a48;--tint:#d4bcff}
-.industry{--ink:#321d28;--tint:#ffbb84}
-.teaser{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;padding:22px;line-height:1.55}
-.teaser .kicker{flex-direction:column;align-items:flex-start;min-height:92px;color:var(--tint)}
-.teaser img{position:absolute;z-index:-1;right:0;top:0;width:62%;height:108px;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.products{--tint:#83f2dd;--focus:26% 40%}
+.discovery{--tint:#d4bcff;--focus:44% 60%}
+.industry{--tint:#ffbb84;--focus:43% 78%}
+.teaser{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:#0b2138;color:#fff;padding:22px;line-height:1.55;text-shadow:0 1px 4px #071e35}
+.teaser .kicker{color:var(--tint)}
+.teaser img{position:absolute;z-index:-1;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:var(--focus);opacity:.9;mask-image:linear-gradient(90deg,transparent,#0003 37%,#000 82%)}
+.teaser :is(h2,p){width:68%}
+.teaser.discovery img{width:53%;mask-image:linear-gradient(90deg,transparent,#0003 24%,#000 71%)}
 .teaser h2{font-size:clamp(19px,1.65vw,24px);text-wrap:balance;line-break:strict}
-.products h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.products h2:lang(ja),.industry h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .teaser p{font-size:14px;word-break:normal;line-height:1.75;flex:1;text-wrap:pretty}
-.teaser .all{margin-top:14px;color:var(--tint)}
+.teaser .all{margin:14px 0 0;align-self:flex-start;color:var(--tint)}
 .teaser .all span:last-child{color:inherit}
 .teaser:is(:hover,:focus-visible) .all{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:900px){
+@media(max-width:1060px){
  .teasers{grid-template-columns:1fr;gap:12px;margin-top:12px}
  .teaser{padding:20px}
- .teaser .kicker{flex-direction:row;min-height:0}
- .teaser img{top:50%;transform:translateY(-50%);width:39%;height:100%}
- .teaser h2,.teaser p{width:64%;max-width:none}
- .teaser .all{margin-left:0;align-self:flex-start}
+ .teaser :is(h2,p){width:60%;max-width:none}
+ .teaser.discovery img{width:44%;object-position:44% 90%}
 }
 @media(max-width:480px){
- .teaser h2{width:100%;font-size:18px}
- .teaser img{top:63%;width:37%;height:58%}
- .teaser p{width:67%;font-size:13px}
+ .teaser h2{font-size:18px}
+ .teaser :is(h2,p){width:68%}
+ .teaser p{font-size:13px}
+ .teaser.discovery img{width:52%;object-position:var(--focus)}
 }
 </style>
