@@ -1,9 +1,9 @@
 <template>
-  <a class="feature-cover" href="https://features.bussei.jp/atlas/" target="_self">
+  <a class="feature-cover" href="https://features.bussei.jp/materials/" target="_self">
     <div class="copy">
       <div class="kicker"><span>Features</span><b>01</b></div>
-      <h2>元素資源の世界地図</h2>
-      <p>鉱山の所在地と、金属を精製する場所はどれほど違うのか。</p>
+      <h2>金属資源の科学</h2>
+      <p>鉱山から先端材料、そして資源循環へ。金属の供給を左右する技術と経済を、実験と統計から読み解きます。</p>
     </div>
     <img src="./chuquicamata.webp" width="1920" height="754" alt="">
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
@@ -12,7 +12,7 @@
     <div class="copy">
       <div class="kicker"><span>Features</span><b>02</b></div>
       <h2>ノーベル賞特集</h2>
-      <p>結晶から量子の世界へ。材料科学を変えた物理学賞と化学賞をたどる。</p>
+      <p>材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。</p>
     </div>
     <img src="./nobel-cover.webp" width="800" height="1075" alt="">
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
@@ -40,11 +40,14 @@
 .kicker {display:flex;align-items:center;gap:14px;color:#95e3d9;font-weight:650;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
 b {font-size:12px;color:#ffdc9a;letter-spacing:.08em;font-weight:500;border-left:1px solid #ffffff61;padding-left:14px}
 h2 {font-size:clamp(24px,2.35vw,34px);font-weight:650;line-height:1.35;letter-spacing:.025em;margin:9px 0}
-p {font-size:15px;color:#deecf3;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+p {font-size:15px;color:#deecf3;text-wrap:balance;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 .all {margin-left:auto;align-self:flex-end;white-space:nowrap;font-size:14px;font-weight:600}
 .all span:last-child {margin-left:5px;color:#95e3d9}
 a:hover .all,a:focus-visible .all {text-decoration:underline;text-underline-offset:5px}
 a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
+@media(min-width:961px){
+ p:lang(ja) {word-break:keep-all}
+}
 @media(max-width:960px){
  .feature-cover {display:block}
  .feature-cover img {width:75%;mask-image:linear-gradient(90deg,transparent,#0003 35%,#000 74%)}
@@ -56,7 +59,7 @@ a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
  .copy {width:100%}
  h2 {font-size:clamp(19px,5vw,24px);max-width:71%;letter-spacing:0;text-wrap:balance}
  p {font-size:13px;width:65%;line-height:1.75}
- p:lang(ja) {word-break:normal;text-wrap:balance}
+ .feature-cover:not(.nobel-cover) p {width:83%}
  .nobel-cover {margin-top:12px}
  .feature-cover img {width:100%;mask-image:linear-gradient(90deg,#0001,#0005 65%,#000b)}
  .nobel-cover img {width:54%;mask-image:linear-gradient(90deg,transparent,#0003 25%,#000 52%)}
