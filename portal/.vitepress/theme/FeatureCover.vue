@@ -1,5 +1,5 @@
 <template>
-  <a class="feature-cover" href="https://features.bussei.jp/materials/" target="_self">
+  <a class="feature-cover" href="https://features.bussei.jp/metals/" target="_self">
     <div class="copy">
       <div class="kicker"><span>Features</span><b>01</b></div>
       <h2>金属資源の科学</h2>
@@ -8,7 +8,7 @@
     <img src="./chuquicamata.webp" width="1920" height="754" alt="">
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
   </a>
-  <a class="feature-cover nobel-cover" href="https://features.bussei.jp/nobel-materials/" target="_self">
+  <a class="feature-cover nobel-cover" href="https://features.bussei.jp/nobel/" target="_self">
     <div class="copy">
       <div class="kicker"><span>Features</span><b>02</b></div>
       <h2>物質の常識を変えた発見</h2>

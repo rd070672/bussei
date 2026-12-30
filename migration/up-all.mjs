@@ -13,7 +13,7 @@ const statsOnly = args.length===1 && args[0]==='--stats'
 const standalone = {
   'jobs.bussei': {
     css:'shared/brand.css',
-    paths:['.github/workflows/deploy.yml','.gitignore','README.md','package.json','app.mjs','build.mjs',
+    paths:['.github/workflows/deploy.yml','.gitignore','README.md','package.json','app.mjs','build.mjs','analytics.mjs',
       'jobs.mjs','listings.json','sitemap.mjs','spectrum.mjs','style.css','sync.mjs','tests/jobs.test.mjs',
       'shared/brand.css','shared/bussei.svg','shared/contact.txt','shared/ja.html','shared/en.html']
   },
@@ -21,7 +21,7 @@ const standalone = {
     css:'web/brand.css',
     // Keep credentials, private reports and local dashboard files out of GitHub.
     paths:['.github/workflows/pages.yml','.gitignore','build.mjs','catalog.mjs','demo.mjs','google.mjs',
-      'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','sitemap.mjs','web/index.html','web/en/index.html','web/app.js','web/style.css',
+      'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','sitemap.mjs','web/index.html','web/en/index.html','web/measurement.html','web/app.js','web/style.css',
       'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME','public-ranks.json']
   }
 }
