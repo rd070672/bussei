@@ -1,5 +1,5 @@
 <script setup>
-import CrossSearch from './CrossSearch.vue'
+import FeatureCover from './FeatureCover.vue'
 import { computed, ref } from 'vue'
 import review from '../../src/feed-review.json'
 import notes from '../../src/feed-notes.json'
@@ -48,20 +48,13 @@ const visible = computed(() => latest
 
 <template>
   <main class="portal bussei-frame">
-    <CrossSearch />
-    <p class="bussei-intro">
-      <strong>物性（ぶっせい）とは？</strong>
-      <span class="definition">
-        <span>物質がもつ物理的な性質です。</span> <span>硬さや電気の通しやすさは、</span> <span>原子の配列や電子の状態で変わります。</span>
-      </span>
-      <a href="/about#bussei" target="_self">銅線と鉛筆の芯で考える<span aria-hidden="true"> →</span></a>
-    </p>
     <nav class="directory" aria-label="各サイトへの入口">
       <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
         <p>{{ s.label }}</p>
       </a>
     </nav>
+    <FeatureCover />
     <div class="digest">
       <section aria-labelledby="latest">
         <header>
@@ -134,17 +127,6 @@ const visible = computed(() => latest
   --gap:clamp(30px,5vw,80px);
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
   color:var(--ink);
-}
-.bussei-intro {margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px .8em;font-size:15px;line-height:1.7}
-.bussei-intro strong {font-weight:600}
-.bussei-intro .definition {text-wrap:pretty;line-break:strict}
-.bussei-intro:lang(ja) .definition {display:flex;flex-wrap:wrap}
-.bussei-intro:lang(ja) .definition span {max-width:100%;text-wrap:balance}
-.bussei-intro a {color:var(--vp-c-brand-1);text-decoration:underline;text-underline-offset:.2em}
-@media(max-width:759px){
-  .bussei-intro {display:grid;justify-items:start;gap:3px}
-  .bussei-intro strong {font-size:16px}
-  .bussei-intro:lang(ja) .definition {flex-direction:column;align-items:start}
 }
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }

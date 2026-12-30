@@ -9,7 +9,7 @@ const cover = existsSync(new URL('../src/public/images/top27.png', import.meta.u
   ? '/images/top27.png' : '/images/crystal.jpg'
 export default defineConfig(withEnglish({
   buildEnd: indexSites,
-  title:'Bussei.jp', lang:'ja-JP', description, srcDir:'src', cleanUrls:true,
+  title:'Bussei.jp', lang:'ja-JP', description, srcDir:'src', srcExclude:['features/AGENTS.md'], cleanUrls:true,
   lastUpdated: true,
   sitemap:{hostname:origin},
   head:[
