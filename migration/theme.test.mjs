@@ -55,7 +55,27 @@ test('Tools exposes its calculator chat to the shared controls stylesheet', {ski
   } finally { dispose() }
 })
 
-for(const file of ['jobs-bussei/shared/brand.css','statics-bussei/web/brand.css']){
+test('header colors match the accent of each destination', () => {
+  const css = read(new URL('brand.css',portal))
+  const accents = {
+    '': '../portal/.vitepress/theme/accent.css',
+    features: '../../features-bussei/style.css',
+    ...Object.fromEntries(['review','notes','tools','ai'].map(site =>
+      [site, '../../'+site+'-bussei/.vitepress/theme/accent.css'])),
+    llm: '../../llm-bussei/site/site.css',
+    jobs: '../../jobs-bussei/style.css',
+    statics: '../../statics-bussei/web/style.css'
+  }
+  for(const [site,file] of Object.entries(accents)){
+    if(!existsSync(path(file))) continue
+    const url = 'https://'+(site ? site+'.' : '')+'bussei.jp/'
+    const accent = read(path(file)).match(/--accent:\s*(#[0-9a-f]{6})/i)?.[1]
+    const rule = css.split('.bussei-strip a[href^="'+url+'"]')[1]?.split('}')[0]
+    assert.ok(accent && rule?.toLowerCase().includes(accent.toLowerCase()), url)
+  }
+})
+
+for(const file of ['features-bussei/shared/brand.css','jobs-bussei/shared/brand.css','statics-bussei/web/brand.css']){
   const css=path('../../'+file)
   test(file+' matches the Review hero layout',{skip:!existsSync(css)},()=>{
     assert.equal(read(css),read(new URL('brand.css',portal)))
