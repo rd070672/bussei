@@ -439,5 +439,10 @@
   "レプリカ対称性の破れ": "A phenomenon in replica theory in which the overlap order parameter ceases to be invariant under arbitrary permutations of the replicas.",
   "射影演算子": "A linear operator that projects vectors onto a specified subspace and leaves the result unchanged upon repeated application.",
   "一様対形成条件": "A condition requiring the orthogonal projector onto the selected flat bands to have the same positive diagonal element at every participating lattice site and orbital in real space.",
-  "ドリュード重み": "A measure of the strength of the zero-frequency delta function in the real part of the electrical conductivity."
+  "ドリュード重み": "A measure of the strength of the zero-frequency delta function in the real part of the electrical conductivity.",
+  "ポリアモルフィズム": "The existence of multiple amorphous phases of the same chemical composition with distinct local structures or densities.",
+  "四面体秩序度": "A measure of how closely the bond angles formed by a central atom and its four nearest neighbors approach those of an ideal tetrahedral arrangement.",
+  "相関長": "A characteristic length scale over which spatial correlations of a physical quantity decay.",
+  "体積弾性率": "The ratio of an infinitesimal increase in hydrostatic pressure to the resulting fractional decrease in volume.",
+  "負の熱膨張": "A decrease in the volume or length along a particular direction of a material as its temperature increases at constant pressure."
 }

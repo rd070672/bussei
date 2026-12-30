@@ -23,7 +23,26 @@ for(const site of ['review','notes','tools','ai']){
         site+' differs in '+name+'. Compare with node migration/sync.mjs from bussei.')
     }
   })
+  test(site+' renders breadcrumbs above its content layouts', {skip:!existsSync(theme)}, ()=>{
+    const layout = read(new URL('index.ts',theme))
+    const slots = ['doc-before']
+    if(site==='tools' || site==='ai') slots.push('page-top')
+    for(const slot of slots) assert.ok(layout.includes(`'${slot}': () => h(Bussei, {area:'trail'})`))
+  })
 }
+
+const notes = path('../../notes-bussei/')
+test('Notes article links lead back to the field and existing topic headings', {skip:!existsSync(notes)}, async ()=>{
+  const {readCatalog} = await import(new URL('.vitepress/theme/catalog.mjs', notes))
+  const index = new URL('src/index.md',notes)
+  const catalog = readCatalog(index)
+  const summaries = new Set([...read(index).matchAll(/<summary id="([^"]+)">/g)].map(m=>'/#'+m[1]))
+  for(const {link,field} of catalog.articles.values()){
+    const [section,topic] = catalog.parents.get(link)
+    assert.deepEqual(section,catalog.nav.find(s=>s.text===field),link)
+    if(topic) assert.ok(summaries.has(topic.link),link)
+  }
+})
 
 test('only Data & AI uses the shared launcher and panel', ()=>{
   const controls = read(new URL('components/PageScroll.vue',portal))
@@ -80,10 +99,16 @@ test('only the current and hovered site links use the accent, without underlines
   const header = css.slice(css.indexOf('.bussei-strip {'),css.indexOf('.bussei-trail {'))
   assert.match(header,/color:\s*#000;\s*text-decoration:\s*none;/)
   for(const selector of ['.bussei-strip > div > a','#bussei-menu > a']){
-    assert.ok(header.includes(selector+':is(:hover,[aria-current="page"])'))
+    assert.ok(header.includes(selector+':is(:hover,:focus-visible,[aria-current="page"])'))
   }
   for(const rule of css.matchAll(/(?:\.bussei-strip|#bussei-menu)[^{}]*> a[^{}]*\{([^{}]*)\}/g)){
     assert.doesNotMatch(rule[1],/text-decoration:\s*underline|linear-gradient\(currentColor/)
+  }
+})
+
+test('local styles do not replace destination colors with a single hover color', () => {
+  for(const file of [new URL('accent.css',portal),path('../../features-bussei/style.css')]){
+    if(existsSync(file)) assert.doesNotMatch(read(file), /(?:\.bussei-strip|#bussei-menu)[^{}]*:hover[^{}]*\{[^{}]*\bcolor\s*:/)
   }
 })
 

@@ -1485,5 +1485,10 @@
   "レプリカ対称性の破れ": "Replica symmetry breaking",
   "射影演算子": "Projection operator",
   "一様対形成条件": "Uniform pairing condition",
-  "ドリュード重み": "Drude weight"
+  "ドリュード重み": "Drude weight",
+  "ポリアモルフィズム": "Polyamorphism",
+  "四面体秩序度": "Tetrahedral order parameter",
+  "相関長": "Correlation length",
+  "体積弾性率": "Bulk modulus",
+  "負の熱膨張": "Negative thermal expansion"
 }
