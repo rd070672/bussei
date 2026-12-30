@@ -26,6 +26,29 @@
     <img src="./west-cover.jpg" width="1280" height="853" alt="WEST · Christophe Roux / IRFM · CC BY 4.0">
     <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
   </a>
+  <div class="teasers">
+    <a class="teaser products" href="https://features.bussei.jp/products/" target="_self">
+      <div class="kicker"><span>特集 第4回</span><b>予告</b></div>
+      <img src="./products-cover.svg" width="600" height="400" alt="">
+      <h2>身の回りの製品を<wbr>材料科学で分解する</h2>
+      <p>ボールペンの先から水筒の内側まで。いつもの使い心地を、部品の形と材料の性質から解き明かします。</p>
+      <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="teaser discovery" href="https://features.bussei.jp/ai-discovery/" target="_self">
+      <div class="kicker"><span>特集 第5回</span><b>予告</b></div>
+      <img src="./discovery-cover.svg" width="600" height="400" alt="">
+      <h2>AIは新材料を発見できるのか</h2>
+      <p>AIが提案した結晶を、いつ「発見」と呼べるのか。既知物質との照合から合成、構造解析、物性測定までを追います。</p>
+      <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="teaser industry" href="https://features.bussei.jp/industry/" target="_self">
+      <div class="kicker"><span>特集 第6回</span><b>予告</b></div>
+      <img src="./industry-cover.svg" width="600" height="400" alt="">
+      <h2>日本の産業を支える材料技術</h2>
+      <p>鋼板、シリコンウエハー、炭素繊維。日本のものづくりを支える技術を、工場の工程と製品の品質を結びつけて読み解きます。</p>
+      <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
 </template>
 
 <style scoped>
@@ -79,5 +102,31 @@ a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
  .future-cover img {object-position:63% 50%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#0007 64%,#000 92%)}
  .nobel-cover img {width:54%;mask-image:linear-gradient(90deg,transparent,#0003 25%,#000 52%)}
  .all {font-size:13px}
+}
+.teasers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.products{--ink:#073342;--tint:#83f2dd}
+.discovery{--ink:#1e1a48;--tint:#d4bcff}
+.industry{--ink:#321d28;--tint:#ffbb84}
+.teaser{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;padding:22px;line-height:1.55}
+.teaser .kicker{flex-direction:column;align-items:flex-start;min-height:92px;color:var(--tint)}
+.teaser img{position:absolute;z-index:-1;right:0;top:0;width:62%;height:108px;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.teaser h2{font-size:clamp(19px,1.65vw,24px);text-wrap:balance;line-break:strict}
+.products h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.teaser p{font-size:14px;word-break:normal;line-height:1.75;flex:1;text-wrap:pretty}
+.teaser .all{margin-top:14px;color:var(--tint)}
+.teaser .all span:last-child{color:inherit}
+.teaser:is(:hover,:focus-visible) .all{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .teasers{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .teaser{padding:20px}
+ .teaser .kicker{flex-direction:row;min-height:0}
+ .teaser img{top:50%;transform:translateY(-50%);width:39%;height:100%}
+ .teaser h2,.teaser p{width:64%;max-width:none}
+ .teaser .all{margin-left:0;align-self:flex-start}
+}
+@media(max-width:480px){
+ .teaser h2{width:100%;font-size:18px}
+ .teaser img{top:63%;width:37%;height:58%}
+ .teaser p{width:67%;font-size:13px}
 }
 </style>
