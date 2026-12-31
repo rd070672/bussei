@@ -70,8 +70,8 @@ b {font:inherit;white-space:nowrap}
 h3 {font-size:clamp(24px,2.35vw,34px);font-weight:650;line-height:1.35;letter-spacing:.025em;margin:9px 0}
 p {font-size:15px;color:#deecf3;text-wrap:balance;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 .all {margin-left:auto;align-self:flex-end;white-space:nowrap;font-size:14px;font-weight:600}
-.all span:last-child {margin-left:5px;color:var(--tint)}
-a:is(:hover,:focus-visible) :is(.all,.kicker,h3){color:var(--tint)}
+.all span:last-child {margin-left:5px}
+h3,.all,a:is(:hover,:focus-visible) .kicker{color:var(--tint)}
 a:is(:hover,:focus-visible) .all{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 @media(min-width:961px){
