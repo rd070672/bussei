@@ -10,9 +10,9 @@
     "detail": "15材種の実測値と鉄損予測"
   },
   {
-    "title": "Fe・Mn K端のXANES",
+    "title": "実測XANESの比較・解析",
     "path": "/xanes",
-    "detail": "標準試料と手元の測定を比較"
+    "detail": "18元素・140件の実測値と手元のCSVを比較"
   },
   {
     "title": "二元系状態図",

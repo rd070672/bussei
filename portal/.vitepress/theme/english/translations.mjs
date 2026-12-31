@@ -72,7 +72,7 @@ export default {
  "新着情報はサイトの構築時に取得しています。": "The latest information is obtained at the time of construction of the site.",
  "日本語": "Japanese",
  "東北大学のスーパーコンピュータ MASAMUNE-弐の使い方": "Using Tohoku University’s MASAMUNE-2 supercomputer",
- "標準試料と手元の測定を比較": "Compare your measurements with reference spectra",
+ "18元素・140件の実測値と手元のCSVを比較": "Compare your CSV with 140 spectra across 18 elements",
  "機械学習ポテンシャルの数理と汎用モデル": "Mathematical foundations of general-purpose machine learning potentials",
  "機械学習原子間ポテンシャル（MLIP）の基盤モデルに残る6つの課題": "Six Open Problems for Machine Learning Interatomic Potentials",
  "温度応答から熱の通り道は何段まで分かるか": "How Many Layers Can a Thermal Response Resolve?",
