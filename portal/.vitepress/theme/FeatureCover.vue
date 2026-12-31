@@ -7,22 +7,22 @@ import image5 from './discovery-cover.webp'
 import image6 from './industry-cover.webp'
 
 const features = [
-  { id:'metals', label:'特集 第1回 16テーマ', title:'金属資源の科学',
+  { id:'metals', label:'特集 第1回', date:'2026-12-30', title:'金属資源の科学',
     subtitle:'鉱山から先端材料へ。金属の供給と資源循環を追います。',
     image:image1, width:1920, height:754, credit:'Berg2 · CC BY-SA 4.0' },
-  { id:'nobel', label:'特集 第2回 12テーマ', title:'物質の常識を変えた発見',
+  { id:'nobel', label:'特集 第2回', date:'2026-12-31', title:'物質の常識を変えた発見',
     subtitle:'ノーベル賞につながった発見を、原著論文の図と実験からたどります。',
     image:image2, width:800, height:1075, credit:'' },
-  { id:'future', label:'特集 第3回 12テーマ', title:'未来の技術を阻む材料の壁',
+  { id:'future', label:'特集 第3回', date:'2026-12-31', title:'未来の技術を阻む材料の壁',
     subtitle:'核融合炉から金星探査機まで、材料が耐えられる条件を探ります。',
     image:image3, width:1280, height:853, credit:'WEST · Christophe Roux / IRFM · CC BY 4.0' },
-  { id:'products', label:'特集 第4回 15テーマ', title:'身近な製品の材料科学',
+  { id:'products', label:'特集 第4回', date:'2026-12-31', title:'身近な製品の材料科学',
     subtitle:'ボールペンやスマートフォンを分解し、使い心地を決める材料の性質を探ります。',
     image:image4, width:1500, height:1000, credit:'Przemek P · CC BY-SA 3.0' },
-  { id:'ai-discovery', label:'特集 第5回 12テーマ', title:'AIは新材料を発見できるのか',
+  { id:'ai-discovery', label:'特集 第5回', title:'AIは新材料を発見できるのか',
     subtitle:'AIが提案した結晶を、合成と物性測定でどう確かめるのでしょうか。',
     image:image5, width:514, height:832, credit:'N. J. Szymanski et al. · CC BY 4.0' },
-  { id:'industry', label:'特集 第6回 12テーマ', title:'日本の産業を支える材料技術',
+  { id:'industry', label:'特集 第6回', title:'日本の産業を支える材料技術',
     subtitle:'鋼板、シリコンウエハー、炭素繊維。製造工程と品質の関係を読み解きます。',
     image:image6, width:1440, height:1080, credit:'Kaz Ish · CC BY-SA 3.0' }
 ]
@@ -33,7 +33,10 @@ const features = [
     <a v-for="f in features" :key="f.id" class="feature-cover" :class="f.id"
        :href="'https://features.bussei.jp/'+f.id+'/'" target="_self">
       <img :src="f.image" :width="f.width" :height="f.height" :alt="f.credit">
-      <div class="kicker">{{ f.label }}</div>
+      <div class="kicker">
+        <span class="issue">{{ f.label }}</span>
+        <span v-if="f.date" class="issue-date"><span>掲載日</span> <time :datetime="f.date">{{ f.date.replaceAll('-','.') }}</time></span>
+      </div>
       <h3>{{ f.title }}</h3>
       <p>{{ f.subtitle }}</p>
       <span class="all"><span>目次を見る</span> <span aria-hidden="true">→</span></span>
@@ -62,8 +65,9 @@ img{
 }
 .metals img{width:75%;mask-image:linear-gradient(90deg,transparent,#0004 26%,#000 67%)}
 .nobel img,.ai-discovery img{width:49%;mask-image:linear-gradient(90deg,transparent,#0003 27%,#000 70%)}
-.kicker{font-size:14px;font-weight:600;color:#e2e8ef}
-.kicker::before{content:"";display:inline-block;width:1.15em;height:3px;background:var(--tint);vertical-align:.3em;margin-right:.6em}
+.kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:600;color:#e2e8ef}
+.issue-date{font-size:13px;color:#d1deec;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.issue::before{content:"";display:inline-block;width:1.15em;height:3px;background:var(--tint);vertical-align:.3em;margin-right:.6em}
 h3,p{width:var(--copy);text-wrap:balance;line-break:strict;overflow-wrap:anywhere}
 h3{font-size:clamp(20px,1.65vw,24px);font-weight:650;line-height:1.4;margin:9px 0}
 h3:lang(ja),p:lang(ja){word-break:auto-phrase}
