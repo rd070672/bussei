@@ -654,5 +654,6 @@
   "元素・組成・熱力学": "Elements, composition and thermodynamics",
   "結晶構造・回折": "Crystal structure and diffraction",
   "材料シミュレーション": "Materials simulation",
-  "実験データと組成ごとの推定": "Experimental data and predictions by composition"
+  "実験データと組成ごとの推定": "Experimental data and predictions by composition",
+  "リチウムイオン電池の充電波形は、表し方で最適な条件の見つけやすさが変わる": "How the choice of waveform representation affects the search for optimal lithium-ion battery charging protocols"
 }
