@@ -6,7 +6,7 @@ const query = ref('')
 const rows = ref(null)
 const failed = ref(false)
 const limit = ref(10)
-const sites = {review:'Review', notes:'Notes', tools:'Tools', ai:'Data & AI', llm:'LLM'}
+const sites = {features:'Features', review:'Review', notes:'Notes', tools:'Tools', ai:'Data & AI', llm:'LLM'}
 onMounted(() => { en.value = document.documentElement.lang === 'en' })
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[–—−]/g,'-')
 let loading
@@ -72,7 +72,7 @@ const matches=computed(()=>{
 
 <template>
   <section class="site-search" role="search" translate="no">
-    <label for="site-query">{{ en ? 'Search all five sites' : '5サイト横断検索' }}</label>
+    <label for="site-query">{{ en ? 'Search all six sites' : '6サイト横断検索' }}</label>
     <input id="site-query" type="search" autocomplete="off" v-model="query"
            :placeholder="en ? 'Search titles and text, e.g. XAFS' : 'タイトル・本文を検索　例：磁化、XAFS'"
            @input="limit=10; load()" @focus="load" @keydown.esc="query=''">

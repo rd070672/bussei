@@ -37,7 +37,7 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Install dependencies
         run: npm ci
-      - name: Refresh news, titles and full-text search from the four published sites
+      - name: Refresh news, titles and full-text search from the five published sites
         env:
           BEFORE: ${{ github.event.before }}
         run: node refresh.mjs

@@ -1,4 +1,6 @@
 <script setup>
+import CrossSearch from './CrossSearch.vue'
+import featuresFeed from '../../src/feed-features.json'
 import FeatureCover from './FeatureCover.vue'
 import { computed, ref } from 'vue'
 import review from '../../src/feed-review.json'
@@ -6,6 +8,7 @@ import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
 import datasets from '../../src/feed-ai.json'
 
+const features = { name:'Features', label:'材料科学の特集', archive:'#catalog', url:'https://features.bussei.jp/' }
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
@@ -23,7 +26,7 @@ function articles(items, site) {
   })
 }
 // 同日の記事は各サイトの掲載順を保って交互に並べる。
-const latest = [...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
+const latest = [...articles(featuresFeed,features), ...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
   b.date.localeCompare(a.date) || a.index-b.index)
 // 各サイトから届く項目と、ポータルで紹介したい機能を重複なく並べる。
 function highlights(picks, feed) {
@@ -49,18 +52,19 @@ const visible = computed(() => latest
 <template>
   <main class="portal bussei-frame">
     <nav class="directory" aria-label="各サイトへの入口">
-      <a v-for="s in sites" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
+      <a v-for="s in [features,...sites]" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
         <p>{{ s.label }}</p>
       </a>
     </nav>
+    <CrossSearch />
     <FeatureCover />
     <div class="digest">
       <section aria-labelledby="latest">
         <header>
           <h2 id="latest">新着記事</h2>
           <div role="group" aria-label="掲載サイトで絞り込む">
-            <button v-for="name in ['すべて','Review','Notes']" :key="name" type="button"
+            <button v-for="name in ['すべて','Features','Review','Notes']" :key="name" type="button"
                     :aria-pressed="filter===name" @click="filter=name">{{ name }}</button>
           </div>
         </header>
@@ -68,7 +72,7 @@ const visible = computed(() => latest
           <li v-for="a in visible" :key="a.url">
             <a class="entry" :class="a.source" :href="a.url" :title="a.title">
               <div class="meta">
-                <time :datetime="a.date">{{ a.source==='Review'?'記事公開日':'記事更新日' }} {{ a.date }}</time>
+                <time :datetime="a.date">{{ a.source!=='Notes'?'記事公開日':'記事更新日' }} {{ a.date }}</time>
                 <span class="source">{{ a.source }}</span>
                 <span class="field">{{ a.field }}</span>
               </div>
@@ -77,7 +81,7 @@ const visible = computed(() => latest
           </li>
         </ul>
         <nav class="archives" aria-label="各サイトの記事一覧">
-          <template v-for="s in sites.slice(0,2)" :key="s.name">
+          <template v-for="s in [features,...sites.slice(0,2)]" :key="s.name">
             <a v-if="filter==='すべて' || filter===s.name" :class="s.name==='Data & AI'?'AI':s.name" :href="s.url+s.archive">
               {{ s.name }} の記事一覧へ <span aria-hidden="true">→</span>
             </a>
@@ -128,6 +132,7 @@ const visible = computed(() => latest
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
   color:var(--ink);
 }
+.Features { --tone:var(--vp-c-brand-1) }
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
 .Tools  { --tone:#7044ae }
@@ -149,7 +154,7 @@ aside .AI {margin-top:16px}
 :global(.dark .portal .Tools)  { --tone:#c0a6ff }
 .directory,.digest { display:grid; gap:var(--gap) }
 .directory {
-  grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;
+  grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;
   border-bottom:1px solid var(--rule);
 }
 .landing {
@@ -230,7 +235,6 @@ header button:hover {color:var(--ink)}
   .archives a {font-size:13px}
 }
 @media(max-width:759px){
-  .directory .landing.LLM {grid-column:1/-1}
   .directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .landing + .landing::before {left:0}
   .landing:nth-child(odd)::before {display:none}
@@ -254,13 +258,19 @@ header button:hover {color:var(--ink)}
   .directory:lang(ja) .landing + .landing::before{left:-8px}
 }
 @media(min-width:760px) and (max-width:1099px){
-  .directory:lang(ja){grid-template-columns:.9fr 1fr 1.36fr 1.08fr 1.08fr}
+  .directory:lang(ja),.directory:lang(en){grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+  .directory .landing:nth-child(4)::before{display:none}
   .directory:lang(ja) .landing p{font-size:min(14px,1.45vw);letter-spacing:0}
 }
 @media(max-width:1300px){
   .directory .landing.Tools:lang(ja) p{font-size:min(14px,7.45cqi)}
 }
 .directory .landing{justify-content:flex-start}
+@media(min-width:760px){
+  .directory:lang(en){--gap:16px}
+  .directory:lang(en) .landing h2{white-space:nowrap;font-size:clamp(23px,2.1vw,32px)}
+  .directory:lang(en) .landing + .landing::before{left:-8px}
+}
 .portal .digest .headline,.portal .digest .field,.portal .instruments .meta{
   white-space:normal;overflow:visible;overflow-wrap:anywhere;display:block;
   -webkit-line-clamp:unset;text-wrap:pretty
@@ -268,5 +278,5 @@ header button:hover {color:var(--ink)}
 .portal .digest .meta{flex-wrap:wrap;row-gap:2px}
 .portal .digest .entry{min-width:0}
 :global(html[lang=en] .portal .digest .headline){font-size:clamp(15px,1.2vw,17px);line-height:1.45;letter-spacing:normal}
-@media(max-width:420px){.portal header{flex-wrap:wrap;column-gap:10px;row-gap:4px}}
+@media(max-width:580px){.portal header{flex-wrap:wrap;column-gap:10px;row-gap:4px}}
 </style>

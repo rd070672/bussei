@@ -195,6 +195,11 @@ export function withEnglish(config){
  const memory=fs.existsSync(cache)?JSON.parse(read(cache).slice(prefix.length)):{}
  const active=new Set(),missing=new Set(),ui=new Set()
  const catalogTitles=JSON.parse(read(path.join(dir,'catalog-titles.json')))
+ // Feature article titles are maintained in both languages at the source.
+ if(fs.existsSync('src/public/search-index.json')){
+   for(const [,ja,en] of JSON.parse(read('src/public/search-index.json')).features||[])
+     if(en)catalogTitles[ja]=en
+ }
  const dict=Object.assign(Object.create(null),memory,glossary,catalogTitles)
  const track=k=>{if(!Object.hasOwn(glossary,k))active.add(k)}
 
@@ -241,7 +246,7 @@ export function withEnglish(config){
      .replace(/([a-zA-Z]<\/a>)([a-zA-Z])/g,'$1 $2')
    // These interactive controls are marked translate=no. Render English
    // before hydration as well, including pages viewed without JavaScript.
-   if(url==='/')out=out.replace('5サイト横断検索</label>','Search all five sites</label>')
+   if(url==='/')out=out.replace('6サイト横断検索</label>','Search all six sites</label>')
      .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and text, e.g. XAFS"')
    if(url==='/glossary'){
      const terms=withBasics(JSON.parse(read(path.join(dir,'glossary.json'))))

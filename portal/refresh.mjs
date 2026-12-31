@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
-const sites=['review','notes','tools','ai']
+const sites=['features','review','notes','tools','ai']
 const indexPath = 'src/public/search-index.json'
 const index = JSON.parse(readFileSync(indexPath,'utf8'))
 
@@ -43,7 +43,7 @@ async function news(name){
     if (!Array.isArray(items) || !items.length || !items.every(x =>
       typeof x.title==='string' && typeof x.detail==='string' && /^\/(?:[A-Za-z0-9_-][A-Za-z0-9_./-]*)?(?:#[a-z0-9-]+)?$/.test(x.path) && !x.path.includes('..')
     )) throw Error('不正な形式')
-    const limit = ['review','notes'].includes(name) ? 30 : 5
+    const limit = ['features','review','notes'].includes(name) ? 30 : 5
     const unique = [...new Map(items.map(item=>[item.path,item])).values()]
     // 公開切替時に旧版（3件）がキャッシュから返っても、同梱した一覧を縮めない。
     if (unique.length < Math.min(limit,20)) throw Error('配信件数不足のため同梱版を使用')

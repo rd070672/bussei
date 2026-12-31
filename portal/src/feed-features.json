@@ -1,0 +1,152 @@
+[
+  {
+    "title": "台所でたどる熱の通り道",
+    "path": "/products/kitchen/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "書く、消す。線はどこへ行くのか",
+    "path": "/products/writing/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "金星の地表で、電子回路は何日動くか",
+    "path": "/future/venus/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "月の砂は、宇宙服をどれだけすり減らすか",
+    "path": "/future/moon/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "宇宙船の耐熱材は、なぜ予想外に剥がれたか",
+    "path": "/future/orion/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "光でチップをつなぐと、電力はどれだけ減るか",
+    "path": "/future/photonics/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "量子ビットの情報は、どこへ逃げるのか",
+    "path": "/future/quantum/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "チップに水路を刻むと、どれだけ冷えるか",
+    "path": "/future/cooling/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "超電導送電は、冷却を含めても省エネか",
+    "path": "/future/cable/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "天然ガスの配管で水素を運べるか",
+    "path": "/future/pipeline/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "全固体電池は、強く押さえなくても動くか",
+    "path": "/future/solid-cell/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "水素をつくる触媒は、どこまで減らせるか",
+    "path": "/future/electrolysis/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "太陽電池の一部が影に入ると、どこが傷むか",
+    "path": "/future/tandem/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "核融合炉の壁は、何回の加熱に耐えられるか",
+    "path": "/future/fusion/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "核融合炉から金星まで、材料は何に耐えるのか",
+    "path": "/future/introduction/",
+    "detail": "2026年12月31日 ・ 未来の技術を阻む材料の壁"
+  },
+  {
+    "title": "量子ドットはなぜ粒径によって色が変わるのか？",
+    "path": "/nobel/quantum-dot-colour/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "顕微鏡の明るい点は原子なのか？",
+    "path": "/nobel/imaging-atoms/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "結晶には必ず繰り返しがあるのか？",
+    "path": "/nobel/crystals-and-quasicrystals/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "金属有機構造体の吸着性能をどう測るか？",
+    "path": "/nobel/mof-adsorption/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "高分子に電流を流すには何を変えるか？",
+    "path": "/nobel/conducting-polymers/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "フラーレンとグラフェン、同じ炭素で何が違う？",
+    "path": "/nobel/carbon-cages-and-sheets/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "銅酸化物の超伝導をどう確かめるか？",
+    "path": "/nobel/cuprate-superconductivity/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "ノーベル物理学賞でたどる量子トンネル効果",
+    "path": "/nobel/quantum-tunneling/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "半導体の接合からヘテロ構造へ",
+    "path": "/nobel/semiconductor-heterostructures/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "磁化の向きでなぜ抵抗が変わるのか？",
+    "path": "/nobel/giant-magnetoresistance/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "リチウムイオン電池の電圧を決めるのは何か？",
+    "path": "/nobel/lithium-ion-voltage/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "なぜ青色LEDは難しかったのか？",
+    "path": "/nobel/blue-led/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "ノーベル賞を12の実験で読む",
+    "path": "/nobel/introduction/",
+    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
+  },
+  {
+    "title": "AIデータセンターはなぜ大量の銅を必要とするのか？",
+    "path": "/metals/data-centre-copper/",
+    "detail": "2026年12月30日 ・ 金属資源の科学"
+  },
+  {
+    "title": "電池材料の進化は資源制約を解消できるか？",
+    "path": "/metals/battery-mineral-demand/",
+    "detail": "2026年12月30日 ・ 金属資源の科学"
+  }
+]

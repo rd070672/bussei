@@ -8,7 +8,7 @@ export async function indexSites(site){
  if(!index)throw Error(errors.join('\n'))
  try{
   let count=0
-  for(const host of ['review','notes','tools','ai']){
+  for(const host of ['features','review','notes','tools','ai']){
    const file=['.vitepress/cache/federated/'+host+'.json','../../'+host+'-bussei/.vitepress/dist/search-content.json'].find(existsSync)
    if(!file){console.warn('Title search only: '+host);continue}
    const catalog=new Set(read('src/public/search-index.json')[host].map(row=>row[0]))
