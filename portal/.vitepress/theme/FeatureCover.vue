@@ -19,10 +19,10 @@ const features = [
   { id:'products', label:'特集 第4回', date:'2026-12-31', title:'身近な製品の材料科学',
     subtitle:'ボールペンやスマートフォンを分解し、使い心地を決める材料の性質を探ります。',
     image:image4, width:1500, height:1000, credit:'Przemek P · CC BY-SA 3.0' },
-  { id:'ai-discovery', label:'特集 第5回', title:'AIは新材料を発見できるのか',
+  { id:'ai-discovery', label:'特集 第5回', date:'2026-12-31', title:'AIは新材料を発見できるのか',
     subtitle:'AIが提案した結晶を、合成と物性測定でどう確かめるのでしょうか。',
     image:image5, width:514, height:832, credit:'N. J. Szymanski et al. · CC BY 4.0' },
-  { id:'industry', label:'特集 第6回', title:'日本の産業を支える材料技術',
+  { id:'industry', label:'特集 第6回', date:'2026-12-31', title:'日本の産業を支える材料技術',
     subtitle:'鋼板、シリコンウエハー、炭素繊維。製造工程と品質の関係を読み解きます。',
     image:image6, width:1440, height:1080, credit:'Kaz Ish · CC BY-SA 3.0' }
 ]

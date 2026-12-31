@@ -19,7 +19,7 @@ const standalone = {
       'plan.json',':(top,glob)*-plan.json',':(top,glob)future-chapter-*.json','copper-archive.json',
       'countries.json','en.json','land.json','learn.json','minerals.json','light-loss.json','ore-to-port.json',
       'shared/brand.css','shared/bussei.svg','shared/ja.html','shared/en.html','cards/*.png',
-      'products/*.txt','products/*.svg','products/*.figures.json','scripts/cards.cjs',
+      'introductions/*.json','products/*.txt','products/*.svg','products/*.figures.json','scripts/cards.cjs',
       'editorial/materials-review.md','editorial/nobel-1901-2026.csv','tests/*.test.mjs']
   },
   'jobs.bussei': {
