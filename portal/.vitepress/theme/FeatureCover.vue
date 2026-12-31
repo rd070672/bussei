@@ -30,8 +30,8 @@
     <a class="teaser products" href="https://features.bussei.jp/products/" target="_self">
       <div class="kicker"><span>特集 第4回</span><b>予告</b></div>
       <img src="./products-cover.webp" width="1500" height="1000" alt="Przemek P · CC BY-SA 3.0">
-      <h2>身の回りの製品を<wbr>材料科学で分解する</h2>
-      <p>ボールペンの先から水筒の内側まで。いつもの使い心地を、部品の形と材料の性質から解き明かします。</p>
+      <h2>身近な製品の材料科学</h2>
+      <p>ボールペンからスマートフォンまで、身近な製品を分解し、使い心地を決める部品の形と材料の性質を探ります。</p>
       <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
     </a>
     <a class="teaser discovery" href="https://features.bussei.jp/ai-discovery/" target="_self">
@@ -115,7 +115,8 @@ a:focus-visible {outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 .teaser :is(h2,p){width:68%}
 .teaser.discovery img{width:53%;mask-image:linear-gradient(90deg,transparent,#0003 24%,#000 71%)}
 .teaser h2{font-size:clamp(19px,1.65vw,24px);text-wrap:balance;line-break:strict}
-.products h2:lang(ja),.industry h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.products h2:lang(ja){word-break:auto-phrase}
+.industry h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .teaser p{font-size:14px;word-break:normal;line-height:1.75;flex:1;text-wrap:pretty}
 .teaser .all{margin:14px 0 0;align-self:flex-start;color:var(--tint)}
 .teaser .all span:last-child{color:inherit}
