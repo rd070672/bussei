@@ -453,5 +453,8 @@
   "分極勾配エネルギー": "A contribution to the free energy that depends on spatial gradients of the electric polarization vector.",
   "動的フェーズフィールド法": "A computational method that simulates structural evolution by numerically solving equations of motion for continuous fields describing local material states.",
   "脱分極場": "An electric field arising from bound charges associated with polarization divergence or discontinuities at surfaces and interfaces that tends to suppress polarization.",
-  "衛星ピーク": "An additional diffraction peak appearing near a main reflection due to a periodic modulation of the underlying crystal structure."
+  "衛星ピーク": "An additional diffraction peak appearing near a main reflection due to a periodic modulation of the underlying crystal structure.",
+  "電子密度": "The expected number of electrons per unit volume at each point in space.",
+  "ニューラル作用素": "A neural network that learns a mapping between function spaces from data.",
+  "正規化平均絶対誤差": "A dimensionless error metric obtained by dividing the mean absolute error by a specified reference quantity of the same dimension."
 }
