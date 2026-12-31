@@ -28,11 +28,11 @@
   </a>
   <div class="teasers">
     <a class="teaser products" href="https://features.bussei.jp/products/" target="_self">
-      <div class="kicker"><span>特集 第4回</span><b>予告</b></div>
+      <div class="kicker"><span>特集 第4回</span><b>第1・2章公開中</b></div>
       <img src="./products-cover.webp" width="1500" height="1000" alt="Przemek P · CC BY-SA 3.0">
       <h2>身近な製品の材料科学</h2>
       <p>ボールペンからスマートフォンまで、身近な製品を分解し、使い心地を決める部品の形と材料の性質を探ります。</p>
-      <span class="all"><span>予告を見る</span> <span aria-hidden="true">→</span></span>
+      <span class="all"><span>特集を読む</span> <span aria-hidden="true">→</span></span>
     </a>
     <a class="teaser discovery" href="https://features.bussei.jp/ai-discovery/" target="_self">
       <div class="kicker"><span>特集 第5回</span><b>予告</b></div>
