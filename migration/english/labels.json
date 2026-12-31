@@ -1502,5 +1502,14 @@
   "衛星ピーク": "Satellite peak",
   "電子密度": "Electron density",
   "ニューラル作用素": "Neural operator",
-  "正規化平均絶対誤差": "Normalized mean absolute error"
+  "正規化平均絶対誤差": "Normalized mean absolute error",
+  "トポロジカル秩序": "Topological order",
+  "カイラルスピン液体": "Chiral spin liquid",
+  "エニオン": "Anyon",
+  "フィボナッチエニオン": "Fibonacci anyon",
+  "セミオン": "Semion",
+  "エニオン凝縮": "Anyon condensation",
+  "基底状態の縮退": "Ground-state degeneracy",
+  "最小もつれ状態": "Minimally entangled state",
+  "モジュラーS行列": "Modular S matrix"
 }

@@ -456,5 +456,14 @@
   "衛星ピーク": "An additional diffraction peak appearing near a main reflection due to a periodic modulation of the underlying crystal structure.",
   "電子密度": "The expected number of electrons per unit volume at each point in space.",
   "ニューラル作用素": "A neural network that learns a mapping between function spaces from data.",
-  "正規化平均絶対誤差": "A dimensionless error metric obtained by dividing the mean absolute error by a specified reference quantity of the same dimension."
+  "正規化平均絶対誤差": "A dimensionless error metric obtained by dividing the mean absolute error by a specified reference quantity of the same dimension.",
+  "トポロジカル秩序": "Order characterized by long-range quantum entanglement in the ground state of a many-body system.",
+  "カイラルスピン液体": "A quantum spin liquid that lacks conventional long-range magnetic order and breaks time-reversal symmetry.",
+  "エニオン": "A particle or quasiparticle in two dimensions with exchange statistics distinct from Bose or Fermi statistics.",
+  "フィボナッチエニオン": "A non-Abelian anyon for which two identical particles can fuse into either the vacuum or another anyon of the same type.",
+  "セミオン": "An Abelian anyon whose counterclockwise exchange with an identical anyon gives the wavefunction a positive quarter-cycle phase shift.",
+  "エニオン凝縮": "A phenomenon in which bosonic anyons become identified with the vacuum of a new phase, reorganizing quasiparticle types and statistics.",
+  "基底状態の縮退": "The existence of multiple linearly independent quantum states sharing the lowest energy of a system.",
+  "最小もつれ状態": "A quantum state that locally minimizes entanglement entropy within a specified subspace for a fixed bipartition of the system.",
+  "モジュラーS行列": "A matrix representing on the ground-state space the transformation that exchanges the two fundamental cycles of a torus and reverses the orientation of one."
 }
