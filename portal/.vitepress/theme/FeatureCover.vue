@@ -6,6 +6,9 @@ import image4 from './products-cover.webp'
 import image5 from './discovery-cover.webp'
 import image6 from './industry-cover.webp'
 
+import catalogue from '../../src/public/search-index.json'
+const showRecording = !catalogue.features.some(([url])=>url==='/industry/heat-assisted-recording/')
+
 const features = [
   { id:'metals', label:'特集 第1回', date:'2026-11-27', title:'金属資源の科学',
     subtitle:'鉱山から先端材料へ。金属の供給と資源循環を追います。',
@@ -29,6 +32,14 @@ const features = [
 </script>
 
 <template>
+  <a v-if="showRecording" class="recording-cover" href="https://features.bussei.jp/industry/#recording">
+    <div class="recording-copy">
+      <div class="recording-when"><span>特集 第6回 ｜ 第7章</span><time datetime="2027-01-08">2027年1月8日 公開予定</time></div>
+      <strong>記録デバイスと材料設計</strong>
+      <span>電源を切ったあと、情報は物質のどこに残るのでしょうか。</span>
+      <b><span>全5記事の題目を見る</span> →</b>
+    </div>
+  </a>
   <div class="feature-grid">
     <a v-for="f in features" :key="f.id" class="feature-cover" :class="f.id"
        :href="'https://features.bussei.jp/'+f.id+'/'" target="_self">
@@ -87,5 +98,23 @@ a:focus-visible{outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
   h3{font-size:clamp(18px,5vw,21px)}
   p{font-size:14px}
   .all{margin-top:12px}
+}
+.recording-cover{
+ display:block;isolation:isolate;position:relative;margin:22px 0 0;overflow:hidden;color:#fff;
+ background:#102039;line-height:1.6;text-align:left;text-shadow:0 1px 3px #071932
+}
+.recording-cover:after{content:"";position:absolute;z-index:-1;inset:0 0 0 36%;background:url('./recording-banner.jpg') 50% 50%/cover no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#0004 30%,#000c 66%,#000 100%)}
+.recording-copy{display:grid;justify-items:start;gap:6px;padding:clamp(18px,2.6vw,34px);width:68%;box-sizing:border-box;font-size:clamp(14px,1.2vw,17px);text-wrap:pretty}
+.recording-copy :is(strong,h2){color:#fff;font-size:clamp(21px,2.5vw,33px);font-weight:700;line-height:1.4;letter-spacing:.01em;margin:2px 0;padding:0;border:0;text-wrap:balance}
+.recording-when{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:clamp(13px,1.1vw,15px);color:#ffda86;font-weight:650}
+.recording-when time{color:#ecf3ff;font-size:inherit}
+.recording-copy b{margin-top:6px;color:#ffda86;font-size:14px;font-weight:600}
+.recording-cover:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){
+ .recording-copy{width:100%;padding-right:15%;line-height:1.6}
+ .recording-cover:after{inset:0 0 0 25%;mask-image:linear-gradient(90deg,transparent,#0003 62%,#0009)}
+ .recording-copy :is(strong,h2){font-size:clamp(17px,4.85vw,24px)}
+ .recording-when{gap:1px 14px}
 }
 </style>
