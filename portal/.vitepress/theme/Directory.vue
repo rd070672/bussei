@@ -14,7 +14,7 @@ const sites = [
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
   { name:'Tools', label:'物性計算のためのツール', url:'https://tools.bussei.jp/' },
   { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' },
-  { name:'LLM', label:'物性理解のAIサポート（開発中）', url:'https://llm.bussei.jp/' }
+  { name:'LLM', label:'生成AIによるサポート', url:'https://llm.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -54,13 +54,13 @@ const visible = computed(() => latest
 
 <template>
   <main class="portal bussei-frame">
+    <CrossSearch />
     <nav class="directory" aria-label="各サイトへの入口">
       <a v-for="s in [features,...sites]" :key="s.name" :href="s.url" class="landing" :class="s.name==='Data & AI'?'AI':s.name">
         <h2>{{ s.name }}</h2>
         <p>{{ s.label }}</p>
       </a>
     </nav>
-    <CrossSearch />
     <section class="feature-section" aria-labelledby="special-features">
       <header>
         <h2 id="special-features">特集記事</h2>
@@ -178,7 +178,7 @@ aside .AI {margin-top:16px}
 .directory,.digest { display:grid; gap:var(--gap) }
 .directory {
   grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;
-  border-bottom:1px solid var(--rule);
+  border-block:1px solid var(--rule);
 }
 .landing {
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -292,6 +292,8 @@ header button:hover {color:var(--ink)}
   .directory:lang(ja) .landing p{font-size:min(14px,1.45vw);letter-spacing:0}
 }
 .directory .landing{justify-content:flex-start}
+.directory .landing.LLM:lang(ja) p{white-space:nowrap;letter-spacing:0}
+@media(max-width:370px){.directory .landing.LLM:lang(ja) p{font-size:min(12px,3.6vw)}}
 @media(min-width:760px){
   .directory:lang(en){--gap:16px}
   .directory:lang(en) .landing h2{white-space:nowrap;font-size:clamp(23px,2.1vw,32px)}

@@ -93,7 +93,7 @@ const matches=computed(()=>{
 </template>
 
 <style scoped>
-.site-search {margin:22px 0 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center}
+.site-search {margin:22px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center}
 label {font-size:15px;font-weight:650}
 input {width:100%;padding:10px 16px;font:inherit;font-size:16px;line-height:1.5;background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);border-radius:8px}
 input:focus-visible {outline:2px solid var(--vp-c-brand-1)}
