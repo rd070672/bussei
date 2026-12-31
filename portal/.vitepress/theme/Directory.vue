@@ -18,16 +18,19 @@ const sites = [
 ]
 
 function articles(items, site) {
-  return items.map(({ title, path, detail }, index) => {
+  return items.map(({ title, path, detail }) => {
     const [stamp, field] = detail.split(/\s+・\s+/)
     const date = stamp.replace(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/, (_,y,m,d) =>
       [y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'))
-    return {title, field, date, index, source:site.name, url:site.url.slice(0,-1) + path}
-  })
+    return {title, field, date, source:site.name, url:site.url.slice(0,-1) + path}
+  }).sort((a,b) => b.date.localeCompare(a.date))
 }
-// 同日の記事は各サイトの掲載順を保って交互に並べる。
-const latest = [...articles(featuresFeed,features), ...articles(review,sites[0]), ...articles(notes,sites[1])].sort((a,b) =>
-  b.date.localeCompare(a.date) || a.index-b.index)
+// 同日は掲載順を保ち、各サイトの新着を1件ずつ取り出す。件数の少ないサイトは途中から飛ばす。
+const feeds = [articles(featuresFeed,features), articles(review,sites[0]), articles(notes,sites[1])]
+const latest = []
+for (let i = 0; feeds.some(feed => i < feed.length); i++) {
+  for (const feed of feeds) if (feed[i]) latest.push(feed[i])
+}
 // 各サイトから届く項目と、ポータルで紹介したい機能を重複なく並べる。
 function highlights(picks, feed) {
   const paths = new Set(picks.map(item => item.path))
@@ -58,7 +61,13 @@ const visible = computed(() => latest
       </a>
     </nav>
     <CrossSearch />
-    <FeatureCover />
+    <section class="feature-section" aria-labelledby="special-features">
+      <header>
+        <h2 id="special-features">特集記事</h2>
+        <a class="Features" :href="features.url">特集一覧へ <span aria-hidden="true">→</span></a>
+      </header>
+      <FeatureCover />
+    </section>
     <div class="digest">
       <section aria-labelledby="latest">
         <header>
@@ -132,21 +141,35 @@ const visible = computed(() => latest
   --rule:color-mix(in srgb, var(--ink) 20%, transparent);
   color:var(--ink);
 }
-.Features { --tone:var(--vp-c-brand-1) }
+.Features { --tone:#936300 }
 .Review { --tone:#285cad }
 .Notes  { --tone:#087b74 }
 .Tools  { --tone:#7044ae }
-.LLM { --tone:#ac7608 }
-:global(.dark .portal .LLM) { --tone:#dec89c }
+.LLM { --tone:#702D61 }
+:global(.dark .portal .Features) { --tone:#f5cf74 }
+:global(.dark .portal .LLM) { --tone:#e8b1d8 }
 .AI { --tone:#b94709 }
 aside {min-width:0}
 aside .AI {margin-top:16px}
 @media(min-width:760px){
-  /* 2列のときは折り返しで生じる高さの差を各行の余白に分配する。 */
+  /* subgrid 非対応時も左右の一覧の下端をそろえる。 */
   .digest > section, aside, .instruments, .digest ul {display:flex;flex-direction:column}
   .instruments, .digest ul {flex:1 0 auto}
   .digest li {display:flex;flex:1 0 auto}
   .digest .entry {flex:1;min-width:0}
+  .source {min-width:4.5em}
+  @supports (grid-template-rows:subgrid){
+    /* 右欄は「見出し＋7件＋一覧リンク」が2組。左の8件目が両組の境目の2行に対応する。 */
+    .portal .digest {grid-template-rows:repeat(18,auto);row-gap:0}
+    .digest > section, aside, .instruments, .digest ul {
+      display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)
+    }
+    .digest > section, aside {grid-row:1 / -1}
+    .instruments {grid-row:span 9}
+    .digest ul {grid-row:2 / -2}
+    #recent-articles li:nth-child(8) {grid-row:span 2}
+    #recent-articles .entry {padding-block:6px}
+  }
 }
 :global(.dark .portal .AI) { --tone:#ffaf79 }
 :global(.dark .portal .Review) { --tone:#96bfff }
@@ -166,6 +189,7 @@ aside .AI {margin-top:16px}
   border-left:1px solid var(--rule)
 }
 .landing h2 {
+  color:var(--ink);
   font-size:clamp(26px,2.5vw,34px);font-weight:650;line-height:1.25;
   letter-spacing:-.025em;
 }
@@ -174,6 +198,9 @@ aside .AI {margin-top:16px}
 header {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--ink)}
 header h2 {font-size:21px;font-weight:600;letter-spacing:.08em}
 header div {display:flex;gap:24px}
+.feature-section {margin-top:18px}
+.feature-section header a {font-size:14px;color:var(--muted);padding:12px 0}
+.feature-section header a:is(:hover,:focus-visible) {color:var(--tone)}
 header button {font-size:14px;line-height:1.6;padding:14px 0;color:var(--muted)}
 header button {position:relative}
 header button[aria-pressed="true"] {color:var(--ink);font-weight:600}
@@ -197,7 +224,9 @@ time {font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .archives a {display:inline-block;font-size:14px;padding:10px 0}
 .archives a:hover,.entry:hover .more {text-decoration:underline;text-underline-offset:4px}
 a:focus-visible,button:focus-visible {outline:2px solid currentColor;outline-offset:4px}
-.landing:is(:hover,:focus-visible) h2,.entry:is(:hover,:focus-visible) .headline {color:var(--tone)}
+.landing:is(:hover,:focus-visible) {text-decoration:none}
+.landing:is(:hover,:focus-visible) h2 {color:var(--tone)}
+.entry:is(:hover,:focus-visible) .headline {color:var(--tone)}
 header button:hover {color:var(--ink)}
 @media(prefers-reduced-motion:no-preference) {
   .more span,.archives span {transition:transform .2s ease}

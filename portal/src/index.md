@@ -14,3 +14,16 @@ import Directory from '../.vitepress/theme/Directory.vue'
 </script>
 
 <Directory />
+
+<style>
+@media (width < 768px) {
+  /* スマホではスクロール開始後もヘッダーが表紙の画像に重なる。 */
+  .series-entrance .VPNavBar.home:not(.screen-open) {
+    --vp-c-text-1:#fff;
+    --vp-c-text-2:#fff;
+  }
+  .series-entrance .VPNavBar.home:not(.screen-open) .VPNavBarTitle > .title::before {
+    background:var(--bussei-action-bg);
+  }
+}
+</style>
