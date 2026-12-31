@@ -11,6 +11,17 @@ const jaOnly = args.length===1 && args[0]==='--ja'
 const checkOnly = args.length===1 && args[0]==='--check'
 const statsOnly = args.length===1 && args[0]==='--stats'
 const standalone = {
+  'features.bussei': {
+    css:'shared/brand.css',
+    // Both languages are generated together. Keep local drafts and preview HTML out of Git.
+    paths:['.github/workflows/deploy.yml','.gitattributes','.gitignore','README.md','SOURCES.md','CNAME',
+      ':(top,glob)*.mjs','site.js',':(top,glob)*.css',':(top,glob)*.svg',':(top,glob)*.webp',':(top,glob)*.jpg',
+      'plan.json',':(top,glob)*-plan.json',':(top,glob)future-chapter-*.json','copper-archive.json',
+      'countries.json','en.json','land.json','learn.json','minerals.json','light-loss.json','ore-to-port.json',
+      'shared/brand.css','shared/bussei.svg','shared/ja.html','shared/en.html','cards/*.png',
+      'products/*.txt','products/*.svg','products/*.figures.json','scripts/cards.cjs',
+      'editorial/materials-review.md','editorial/nobel-1901-2026.csv','tests/*.test.mjs']
+  },
   'jobs.bussei': {
     css:'shared/brand.css',
     paths:['.github/workflows/deploy.yml','.gitignore','README.md','package.json','app.mjs','build.mjs','analytics.mjs',
@@ -31,7 +42,7 @@ const targets = statsOnly ? [['statics-bussei','statics.bussei']] : [
   ['tools-bussei','tools.bussei'],
   ['ai-bussei','ai.bussei'],
   ['llm-bussei/site','llm.bussei'],
-  ...(jaOnly ? [] : [['jobs-bussei','jobs.bussei'],['statics-bussei','statics.bussei']]),
+  ...(jaOnly ? [] : [['features-bussei','features.bussei'],['jobs-bussei','jobs.bussei'],['statics-bussei','statics.bussei']]),
   ['bussei','bussei']
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
@@ -239,6 +250,7 @@ try {
     console.log(repo+'  '+head.slice(0,7)+'  '+seconds(start)+'  https://github.com/rd070672/'+repo+'/actions')
     // Keep local editorial inputs and test fixtures out of the publication report.
     const local={
+      'features.bussei':['AGENTS.md','editorial/','scripts/'],
       'review.bussei':['AUTOMATION.md','Start-Arxiv.cmd','daily.json','scripts/','tests/','src/ARTICLE_GUIDE.md'],
       'notes.bussei':['tests/'],
       'tools.bussei':['data-sources/','scripts/'],
@@ -261,8 +273,11 @@ try {
   }
   // The portal push notifies Actions even when only an article changed.
   folder=join(base,'bussei')
-  const versions=Object.fromEntries(['review','notes','tools','ai'].map(name=>[name,remotes.get(name+'.bussei')]))
   const marker=join(folder,'portal/.vitepress/source-revisions.json')
+  const versions=Object.fromEntries(['review','notes','tools','ai'].map(name=>[name,remotes.get(name+'.bussei')]))
+  // A Japanese-only run must keep the last bilingual Features revision.
+  const features=remotes.get('features.bussei') ?? (existsSync(marker) && JSON.parse(readFileSync(marker,'utf8')).features)
+  if(features)versions.features=features
   const text=JSON.stringify(versions,null,2)+'\n'
   if(!existsSync(marker)||readFileSync(marker,'utf8').replaceAll('\r\n','\n')!==text)writeFileSync(marker,text)
   await publish(targets.at(-1))

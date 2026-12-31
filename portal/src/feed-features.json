@@ -10,6 +10,51 @@
     "detail": "2026年12月31日 ・ 数字で読む物質・材料研究"
   },
   {
+    "title": "グラファイトシートはなぜ厚さ方向より面内に熱を伝えやすいのか",
+    "path": "/products/graphite-sheet/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "タッチパネルの透明電極はどうやって指の位置を捉えるのか",
+    "path": "/products/touch-panel/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "カバーガラスはイオン交換でなぜ割れにくくなるのか",
+    "path": "/products/cover-glass/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "スマホの画面から指紋を拭き取れるのはなぜか",
+    "path": "/products/smudge/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "タオルは糸の間にどう水を吸い上げるのか",
+    "path": "/products/towel/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "傘の上で水滴が転がるのはなぜか",
+    "path": "/products/umbrella/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "眼鏡のつるは曲げてもなぜ元に戻るのか",
+    "path": "/products/temple/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "自転車のタイヤに繊維を入れるのはなぜか",
+    "path": "/products/casing/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "靴底の泡は着地の衝撃をどう和らげるのか",
+    "path": "/products/sole/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
     "title": "台所でたどる熱の通り道",
     "path": "/products/kitchen/",
     "detail": "2026年12月31日 ・ 身近な製品の材料科学"
@@ -17,6 +62,11 @@
   {
     "title": "書く、消す。線はどこへ行くのか",
     "path": "/products/writing/",
+    "detail": "2026年12月31日 ・ 身近な製品の材料科学"
+  },
+  {
+    "title": "牛乳パックはなぜ片側だけ開けやすいのか",
+    "path": "/products/introduction/",
     "detail": "2026年12月31日 ・ 身近な製品の材料科学"
   },
   {
@@ -97,56 +147,6 @@
   {
     "title": "結晶には必ず繰り返しがあるのか？",
     "path": "/nobel/crystals-and-quasicrystals/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "金属有機構造体の吸着性能をどう測るか？",
-    "path": "/nobel/mof-adsorption/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "高分子に電流を流すには何を変えるか？",
-    "path": "/nobel/conducting-polymers/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "フラーレンとグラフェン、同じ炭素で何が違う？",
-    "path": "/nobel/carbon-cages-and-sheets/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "銅酸化物の超伝導をどう確かめるか？",
-    "path": "/nobel/cuprate-superconductivity/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "ノーベル物理学賞でたどる量子トンネル効果",
-    "path": "/nobel/quantum-tunneling/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "半導体の接合からヘテロ構造へ",
-    "path": "/nobel/semiconductor-heterostructures/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "磁化の向きでなぜ抵抗が変わるのか？",
-    "path": "/nobel/giant-magnetoresistance/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "リチウムイオン電池の電圧を決めるのは何か？",
-    "path": "/nobel/lithium-ion-voltage/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "なぜ青色LEDは難しかったのか？",
-    "path": "/nobel/blue-led/",
-    "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "ノーベル賞を12の実験で読む",
-    "path": "/nobel/introduction/",
     "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
   }
 ]

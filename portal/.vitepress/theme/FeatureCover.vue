@@ -1,6 +1,6 @@
 <template>
   <a class="feature-cover products" href="https://features.bussei.jp/products/" target="_self">
-      <div class="copy"><div class="kicker"><span>特集 第4回</span><b>序章＋全5章・15テーマ</b><b>第1・2章公開中</b></div>
+      <div class="copy"><div class="kicker"><span>特集 第4回</span><b>序章＋全5章・15テーマ</b><b>全章公開中</b></div>
       <img src="./products-cover.webp" width="1500" height="1000" alt="Przemek P · CC BY-SA 3.0">
       <h3>身近な製品の材料科学</h3>
       <p>ボールペンからスマートフォンまで、身近な製品を分解し、使い心地を決める部品の形と材料の性質を探ります。</p></div>

@@ -14,7 +14,7 @@ test('Standalone sitemaps list only published, indexable pages on their own host
   put('index.html','<head></head>')
   put('en/index.html','<head><meta name="robots" content="noindex,follow"></head>')
   put('panel.html','<head></head>')
-  for(const site of ['jobs','statics','llm']){
+  for(const site of ['jobs','statics','llm','features']){
     const host=site+'.bussei.jp'
     put('CNAME',host+'\n')
     writeSitemap(dir,['index.html','en/index.html','index.html'])
