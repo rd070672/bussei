@@ -1511,5 +1511,10 @@
   "エニオン凝縮": "Anyon condensation",
   "基底状態の縮退": "Ground-state degeneracy",
   "最小もつれ状態": "Minimally entangled state",
-  "モジュラーS行列": "Modular S matrix"
+  "モジュラーS行列": "Modular S matrix",
+  "充電率": "State of charge (SOC)",
+  "リチウム析出": "Lithium plating",
+  "電気的に孤立したリチウム": "Electrically isolated lithium",
+  "パレート前線": "Pareto front",
+  "超体積": "Hypervolume indicator"
 }

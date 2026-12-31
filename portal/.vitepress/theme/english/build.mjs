@@ -1,5 +1,6 @@
 import {social} from './social.mjs'
 import {alphabet,letterIndex,withBasics} from './glossary-index.mjs'
+import {titleLabels} from './titles.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -194,13 +195,11 @@ export function withEnglish(config){
  const prefix='export default '
  const memory=fs.existsSync(cache)?JSON.parse(read(cache).slice(prefix.length)):{}
  const active=new Set(),missing=new Set(),ui=new Set()
- const catalogTitles=JSON.parse(read(path.join(dir,'catalog-titles.json')))
- // Feature article titles are maintained in both languages at the source.
- if(fs.existsSync('src/public/search-index.json')){
-   for(const [,ja,en] of JSON.parse(read('src/public/search-index.json')).features||[])
-     if(en)catalogTitles[ja]=en
- }
- const dict=Object.assign(Object.create(null),memory,glossary,catalogTitles)
+ const searchTitles=JSON.parse(read('src/public/search-index.json'))
+ const feeds=Object.fromEntries(fs.readdirSync('src').filter(f=>/^feed-.*\.json$/.test(f))
+   .map(f=>[f.slice(5,-5),JSON.parse(read('src/'+f))]))
+ const dict=Object.assign(Object.create(null),memory,glossary)
+ Object.assign(dict,titleLabels(searchTitles,feeds,JSON.parse(read(path.join(dir,'catalog-titles.json'))),dict))
  const track=k=>{if(!Object.hasOwn(glossary,k))active.add(k)}
 
  const sync=process.env.BUSSEI_EN_PY
@@ -212,9 +211,10 @@ export function withEnglish(config){
  function collectUI(){
    const add=makeEnglish(dict,k=>{missing.add(k);active.add(k);ui.add(k)},k=>{ui.add(k);track(k)})
    for(const key of controls(path.dirname(dir)))add(key)
-   if(fs.existsSync('src/feed-review.json')){
-    for(const f of fs.readdirSync('src').filter(k=>/^feed-.*json$/.test(k)))
-     for(const r of JSON.parse(read('src/'+f)))add(r.title)
+   for(const [site,items] of Object.entries(feeds))for(const {title,detail} of items){
+     add(title)
+     const field=['tools','ai'].includes(site)?detail:detail.split(/\s+・\s+/)[1]
+     if(field)add(field)
    }
  }
  function render(html,file,ctx){
@@ -354,10 +354,9 @@ export function withEnglish(config){
    const dest=site.outDir
    for(const [name,svg] of diagrams)write(path.join(dest,'en/assets',name),localizeDiagram(svg,translateSVG))
    // A translated search label does not imply an English edition exists.
-   const searchTitles=JSON.parse(read('src/public/search-index.json'))
    const titleFor=makeEnglish(dict)
    for(const rows of Object.values(searchTitles))for(const row of rows){
-     const label=catalogTitles[row[1]]||row[2]||titleFor(row[1])
+     const label=dict[normalize(row[1])]||row[2]||titleFor(row[1])
      if(japanese.test(label))missing.add(row[1])
      row.push(japanese.test(label)?'Article in Japanese':label)
    }

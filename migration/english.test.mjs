@@ -4,8 +4,25 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import {mergeEnglish} from '../portal/.vitepress/theme/english/preserve.mjs'
+import {titleLabels} from '../portal/.vitepress/theme/english/titles.mjs'
 import {makeEnglish,configureArticles,localizeLink} from './english/words.mjs'
 const labels=JSON.parse(fs.readFileSync(new URL('./english/labels.json',import.meta.url)))
+test('English digests resolve short headings by site and path without inventing an English edition',()=>{
+ const index={
+   notes:[['/calc/berry','ベリー位相とトポロジカル応答の計算','']],
+   tools:[['/calc/berry','計算ツール','Berry phase calculator'],['/tools/md','分子動力学シミュレーション','Molecular dynamics simulation']]
+ }
+ const feeds={
+   notes:[{path:'/calc/berry',title:'ベリー位相とトポロジカル応答'}],
+   tools:[{path:'/calc/berry/#start',title:'計算する'},{path:'/tools/md',title:'分子動力学シミュレーション'}]
+ }
+ const reviewed={'ベリー位相とトポロジカル応答の計算':'Calculating Berry phases and topological responses'}
+ const en=makeEnglish(titleLabels(index,feeds,reviewed,{}))
+ assert.equal(en(feeds.notes[0].title),reviewed[index.notes[0][1]])
+ assert.equal(en(feeds.tools[0].title),'Berry phase calculator')
+ assert.equal(en(feeds.tools[1].title),'Molecular dynamics simulation')
+ assert.equal(index.notes[0][2],'')
+})
 test('dynamic labels preserve values',()=>{
  const en=makeEnglish(labels)
  assert.equal(en('表示中の1,081件をCSVで保存'),'Export 1,081 rows as CSV')
