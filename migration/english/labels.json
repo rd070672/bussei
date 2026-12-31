@@ -1494,5 +1494,10 @@
   "探索と活用": "Exploration and exploitation",
   "固体電解質": "Solid electrolyte",
   "平均最小距離": "Average minimum distances (AMD)",
-  "ネルンスト・アインシュタインの関係": "Nernst–Einstein relation"
+  "ネルンスト・アインシュタインの関係": "Nernst–Einstein relation",
+  "分極渦": "Polarization vortex",
+  "分極勾配エネルギー": "Polarization gradient energy",
+  "動的フェーズフィールド法": "Dynamic phase-field method",
+  "脱分極場": "Depolarization field",
+  "衛星ピーク": "Satellite peak"
 }

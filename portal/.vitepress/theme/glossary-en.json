@@ -448,5 +448,10 @@
   "探索と活用": "The decision problem of allocating limited trials between gathering information about unfamiliar options and using existing knowledge to obtain rewards.",
   "固体電解質": "A solid material in which ionic conductivity greatly exceeds electronic conductivity.",
   "平均最小距離": "A structural descriptor of a periodic point set consisting of distances to neighboring points averaged over reference points separately for each neighbor rank.",
-  "ネルンスト・アインシュタインの関係": "A relation linking electrical conductivity to the number density, charge, and self-diffusion coefficient of each species and the absolute temperature when correlations between particle motions are negligible."
+  "ネルンスト・アインシュタインの関係": "A relation linking electrical conductivity to the number density, charge, and self-diffusion coefficient of each species and the absolute temperature when correlations between particle motions are negligible.",
+  "分極渦": "A spatial configuration in which the electric polarization direction rotates continuously around a vortex core.",
+  "分極勾配エネルギー": "A contribution to the free energy that depends on spatial gradients of the electric polarization vector.",
+  "動的フェーズフィールド法": "A computational method that simulates structural evolution by numerically solving equations of motion for continuous fields describing local material states.",
+  "脱分極場": "An electric field arising from bound charges associated with polarization divergence or discontinuities at surfaces and interfaces that tends to suppress polarization.",
+  "衛星ピーク": "An additional diffraction peak appearing near a main reflection due to a periodic modulation of the underlying crystal structure."
 }
