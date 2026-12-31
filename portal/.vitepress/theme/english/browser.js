@@ -47,7 +47,7 @@ function activate(){
    if(!node.isConnected)return
    if(node.nodeType===3){
      const text=node.data
-     if(!japanese.test(text)&&!['Favorite','DOI：'].includes(text.trim()))return
+     if(!needsTranslation(text))return
      if(node.parentElement?.closest(exclude))return
      const value=localText(node)
      if(value!==text)node.data=value
@@ -57,7 +57,7 @@ function activate(){
      while(iter.nextNode()){
        const el=iter.currentNode
        if(el.nodeType===1)change(el)
-       else if(japanese.test(el.data)||['Favorite','DOI：'].includes(el.data.trim())){
+       else if(needsTranslation(el.data)){
          const value=localText(el)
          if(value!==el.data)el.data=value
        }

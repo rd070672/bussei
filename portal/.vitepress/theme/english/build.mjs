@@ -5,7 +5,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import {Parser} from 'htmlparser2'
-import {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize} from './words.mjs'
+import {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize,needsTranslation} from './words.mjs'
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')
 const write=(file,text)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -22,7 +22,7 @@ function walk(html,visit,open=()=>{}){
     if(!skip||a.hreflang||tag==='textarea') open(tag,a,parser.startIndex,parser.endIndex)
   },
   ontext(t){
-    if(!skip&&(japanese.test(t)||['Favorite','DOI：'].includes(t.trim())))visit(t,parser.startIndex,parser.endIndex,sample)
+    if(!skip&&needsTranslation(t))visit(t,parser.startIndex,parser.endIndex,sample)
   },
   onclosetag(){[skip,sample]=stack.pop()||[0,false]}
  },{decodeEntities:false})
@@ -246,8 +246,8 @@ export function withEnglish(config){
      .replace(/([a-zA-Z]<\/a>)([a-zA-Z])/g,'$1 $2')
    // These interactive controls are marked translate=no. Render English
    // before hydration as well, including pages viewed without JavaScript.
-   if(url==='/')out=out.replace('6サイト横断検索</label>','Search all six sites</label>')
-     .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and text, e.g. XAFS"')
+   if(url==='/')out=out.replace('サイト横断検索</label>','Search across sites</label>')
+     .replace('placeholder="タイトル・本文を検索　例：磁化、XAFS"','placeholder="Search titles and full text, e.g. XAFS"')
    if(url==='/glossary'){
      const terms=withBasics(JSON.parse(read(path.join(dir,'glossary.json'))))
      const definitions=JSON.parse(read(path.join(dir,'../glossary-en.json')))

@@ -65,16 +65,16 @@ watch([query,limit],([value],_,cleanup)=>{
 })
 const matches=computed(()=>{
   const map=new Map(titles.value.map(item=>[item.url,item]))
-  for(const hit of hits.value)map.set(hit.url,hit)
+  for(const hit of hits.value)map.set(hit.url,{...hit,...map.get(hit.url)})
   return [...map.values()]
 })
 </script>
 
 <template>
   <section class="site-search" role="search" translate="no">
-    <label for="site-query">{{ en ? 'Search all six sites' : '6サイト横断検索' }}</label>
+    <label for="site-query">{{ en ? 'Search across sites' : 'サイト横断検索' }}</label>
     <input id="site-query" type="search" autocomplete="off" v-model="query"
-           :placeholder="en ? 'Search titles and text, e.g. XAFS' : 'タイトル・本文を検索　例：磁化、XAFS'"
+           :placeholder="en ? 'Search titles and full text, e.g. XAFS' : 'タイトル・本文を検索　例：磁化、XAFS'"
            @input="limit=10; load()" @focus="load" @keydown.esc="query=''">
     <div v-if="query.trim()" class="results">
       <small v-if="titleOnly">{{ en?"Title search only":"タイトル検索のみ利用できます" }}</small>

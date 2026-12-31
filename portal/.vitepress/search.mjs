@@ -9,13 +9,17 @@ export async function indexSites(site){
  try{
   let count=0
   for(const host of ['features','review','notes','tools','ai']){
-   const file=['.vitepress/cache/federated/'+host+'.json','../../'+host+'-bussei/.vitepress/dist/search-content.json'].find(existsSync)
-   if(!file){console.warn('Title search only: '+host);continue}
-   const catalog=new Set(read('src/public/search-index.json')[host].map(row=>row[0]))
-   for(const [path,lang,title,content] of read(file)){
-    if(!catalog.has(path)||!['en','ja'].includes(lang)||!title||!content)continue
+   const files=['.vitepress/cache/federated/'+host+'.json','../../'+host+'-bussei/.vitepress/dist/search-content.json'].filter(existsSync)
+   if(!files.length){console.warn('Title search only: '+host);continue}
+   const catalog=new Map(read('src/public/search-index.json')[host].map(([path,ja,en])=>[path,{ja,en}]))
+   // A cached excerpt may predate a renamed page. Only index matching editions.
+   for(const file of files)for(const [path,lang,title,content] of read(file)){
+    const entry=catalog.get(path)
+    if(!['en','ja'].includes(lang)||!title||!content||entry?.[lang]!==title)continue
+    delete entry[lang]
     const url='https://'+host+'.bussei.jp'+(lang==='en'?'/en':'')+path
-    const result=await index.addCustomRecord({url,language:lang,content:title+' '+content,meta:{title,host,path}})
+    const body=content.startsWith(title)?content.slice(title.length).trimStart():content
+    const result=await index.addCustomRecord({url,language:lang,content:title+' '+body,meta:{title,host,path}})
     if(result.errors?.length)throw Error(result.errors.join('\n'))
     count++
    }

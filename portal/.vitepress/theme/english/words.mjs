@@ -4,12 +4,14 @@ function normalize(s){return s.trim().replace(/\s+/g,' ').replace(/&amp;/g,'&').
 function pieces(s){
  return normalize(s).split(/(?<=[。！？])\s*/u).flatMap(x=>x.length>360?x.split(/(?<=、)/):[x])
 }
+const fixedLabels={'Favorite':'Favorites','Statics':'Statistics','Bussei Statics':'Bussei Statistics','DOI：':'DOI · '}
+const needsTranslation=s=>japanese.test(s)||Object.hasOwn(fixedLabels,s.trim())
 function makeEnglish(dict,missing=()=>{},found=()=>{}){
  function phrase(key){
    if(key.match(/^arXiv 投稿日：/))return key.replace('arXiv 投稿日：','Submitted to arXiv · ')
    if(key.match(/^記事公開日 \d{4}-/))return key.replace('記事公開日','Published')
-   if(key==='DOI：')return 'DOI · '
-   if(!japanese.test(key))return key==='Favorite'?'Favorites':key
+   if(Object.hasOwn(fixedLabels,key))return fixedLabels[key]
+   if(!japanese.test(key))return key
    if(key.startsWith('/ '))return '/ '+translate(key.slice(2))
    let m
    if(m=key.match(/^記事更新日? (\d{4}-\d\d-\d\d)$/))return 'Updated '+m[1]
@@ -64,7 +66,7 @@ function makeEnglish(dict,missing=()=>{},found=()=>{}){
    return key
  }
  function translate(s){
-   if(!japanese.test(s)&&!['Favorite','DOI：'].includes(s.trim()))return s
+   if(!needsTranslation(s))return s
    let key=normalize(s)
    let value=Object.hasOwn(dict,key)||key.startsWith('/ ')?phrase(key):pieces(key).map(phrase).join(' ')
    value=value.replace(/\s+([.,;])/g,'$1')
@@ -88,4 +90,4 @@ function localizeLink(href){
 }
 
 // exports
-export {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize}
+export {configureArticles,hasEnglish,makeEnglish,localizeLink,japanese,normalize,needsTranslation}

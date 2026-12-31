@@ -8,13 +8,13 @@ import notes from '../../src/feed-notes.json'
 import tools from '../../src/feed-tools.json'
 import datasets from '../../src/feed-ai.json'
 
-const features = { name:'Features', label:'材料科学の特集', archive:'#catalog', url:'https://features.bussei.jp/' }
+const features = { name:'Features', label:'物質・材料の特集', archive:'', url:'https://features.bussei.jp/' }
 const sites = [
   { name:'Review', label:'新着論文の紹介', archive:'#articles', url:'https://review.bussei.jp/' },
   { name:'Notes', label:'理論と実験の解説', archive:'#最新記事', url:'https://notes.bussei.jp/' },
-  { name:'Tools', label:'物性計算とシミュレーション', url:'https://tools.bussei.jp/' },
+  { name:'Tools', label:'物性計算のためのツール', url:'https://tools.bussei.jp/' },
   { name:'Data & AI', label:'材料データと物性予測', url:'https://ai.bussei.jp/' },
-  { name:'LLM', label:'物性計算の質問と回答', url:'https://llm.bussei.jp/' }
+  { name:'LLM', label:'物性理解のAIサポート（開発中）', url:'https://llm.bussei.jp/' }
 ]
 
 function articles(items, site) {
@@ -278,9 +278,9 @@ header button:hover {color:var(--ink)}
   .archives {column-gap:12px}
 }
 .directory .landing p{white-space:normal;text-align:center;text-wrap:balance;word-break:keep-all;max-width:100%}
-.directory .landing.Tools:lang(ja){container-type:inline-size}
-.directory .landing.Tools:lang(ja) p{
-  white-space:nowrap;letter-spacing:0;font-size:min(15px,7.45cqi)
+@media(min-width:1100px){
+  .directory .landing:is(.Tools,.LLM):lang(ja){container-type:inline-size}
+  .directory .landing:is(.Tools,.LLM):lang(ja) p{letter-spacing:0;font-size:min(15px,8.8cqi)}
 }
 @media(min-width:760px){
   .directory:lang(ja){--gap:16px;column-gap:var(--gap)}
@@ -290,9 +290,6 @@ header button:hover {color:var(--ink)}
   .directory:lang(ja),.directory:lang(en){grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
   .directory .landing:nth-child(4)::before{display:none}
   .directory:lang(ja) .landing p{font-size:min(14px,1.45vw);letter-spacing:0}
-}
-@media(max-width:1300px){
-  .directory .landing.Tools:lang(ja) p{font-size:min(14px,7.45cqi)}
 }
 .directory .landing{justify-content:flex-start}
 @media(min-width:760px){
