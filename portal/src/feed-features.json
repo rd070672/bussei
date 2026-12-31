@@ -1,5 +1,15 @@
 [
   {
+    "title": "銅はなぜ精鉱のまま海を渡るのか？",
+    "path": "/materials/ore-to-port/",
+    "detail": "2026年12月31日 ・ 数字で読む物質・材料研究"
+  },
+  {
+    "title": "光ファイバーの中心をなぜ空洞にするのか？",
+    "path": "/materials/light-loss/",
+    "detail": "2026年12月31日 ・ 数字で読む物質・材料研究"
+  },
+  {
     "title": "台所でたどる熱の通り道",
     "path": "/products/kitchen/",
     "detail": "2026年12月31日 ・ 身近な製品の材料科学"
@@ -138,15 +148,5 @@
     "title": "ノーベル賞を12の実験で読む",
     "path": "/nobel/introduction/",
     "detail": "2026年12月31日 ・ 物質の常識を変えた発見"
-  },
-  {
-    "title": "AIデータセンターはなぜ大量の銅を必要とするのか？",
-    "path": "/metals/data-centre-copper/",
-    "detail": "2026年12月30日 ・ 金属資源の科学"
-  },
-  {
-    "title": "電池材料の進化は資源制約を解消できるか？",
-    "path": "/metals/battery-mineral-demand/",
-    "detail": "2026年12月30日 ・ 金属資源の科学"
   }
 ]
