@@ -444,5 +444,9 @@
   "四面体秩序度": "A measure of how closely the bond angles formed by a central atom and its four nearest neighbors approach those of an ideal tetrahedral arrangement.",
   "相関長": "A characteristic length scale over which spatial correlations of a physical quantity decay.",
   "体積弾性率": "The ratio of an infinitesimal increase in hydrostatic pressure to the resulting fractional decrease in volume.",
-  "負の熱膨張": "A decrease in the volume or length along a particular direction of a material as its temperature increases at constant pressure."
+  "負の熱膨張": "A decrease in the volume or length along a particular direction of a material as its temperature increases at constant pressure.",
+  "探索と活用": "The decision problem of allocating limited trials between gathering information about unfamiliar options and using existing knowledge to obtain rewards.",
+  "固体電解質": "A solid material in which ionic conductivity greatly exceeds electronic conductivity.",
+  "平均最小距離": "A structural descriptor of a periodic point set consisting of distances to neighboring points averaged over reference points separately for each neighbor rank.",
+  "ネルンスト・アインシュタインの関係": "A relation linking electrical conductivity to the number density, charge, and self-diffusion coefficient of each species and the absolute temperature when correlations between particle motions are negligible."
 }
