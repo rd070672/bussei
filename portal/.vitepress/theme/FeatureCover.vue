@@ -15,7 +15,7 @@ const features = [
   { id:'memory', label:'第7回', date:'2027-01-01', title:'1ビットの材料科学',
     subtitle:'半導体メモリから磁気記録まで、材料が情報を記憶する仕組みを探ります。',
     image:image7, width:2544, height:1760, credit:'Vidar Løkken · Public domain' },
-  { id:'cold-fusion', label:'第8回', title:'常温核融合の現在地',
+  { id:'cold-fusion', label:'第8回', date:'2027-01-02', title:'常温核融合の現在地',
     subtitle:'金属と水素の実験を手がかりに、常温核融合の論争と世界の研究開発をたどります。',
     image:image8, width:960, height:640, credit:'' }
 ].slice(-4).reverse()
