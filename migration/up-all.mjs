@@ -10,6 +10,7 @@ const args = process.argv.slice(2)
 const jaOnly = args.length===1 && args[0]==='--ja'
 const checkOnly = args.length===1 && args[0]==='--check'
 const statsOnly = args.length===1 && args[0]==='--stats'
+const glossaryOnly = args.length===1 && args[0]==='--glossary'
 const standalone = {
   'features.bussei': {
     css:'shared/brand.css',
@@ -33,7 +34,7 @@ const standalone = {
     // Keep credentials, private reports and local dashboard files out of GitHub.
     paths:['.github/workflows/pages.yml','.gitignore','build.mjs','catalog.mjs','demo.mjs','google.mjs',
       'instrument.mjs','layout.mjs','report.mjs','report.test.mjs','sitemap.mjs','web/index.html','web/en/index.html','web/measurement.html','web/app.js','web/style.css',
-      'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME','public-ranks.json']
+      'web/brand.css','web/particles.png','web/bussei.svg','web/CNAME',...(statsOnly?['public-ranks.json']:[])]
   }
 }
 const targets = statsOnly ? [['statics-bussei','statics.bussei']] : [
@@ -46,8 +47,8 @@ const targets = statsOnly ? [['statics-bussei','statics.bussei']] : [
   ['bussei','bussei']
 ]
 const base = fileURLToPath(new URL('../../',import.meta.url))
-if(args.length && !jaOnly && !checkOnly && !statsOnly){
-  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja、統計のみの公開は .\\up-all --stats、接続確認は .\\up-all --check を使ってください。')
+if(args.length && !jaOnly && !checkOnly && !statsOnly && !glossaryOnly){
+  console.error('日英の公開は .\\up-all、日本語のみの公開は .\\up-ja、統計のみの公開は .\\up-all --stats、用語集の強制同期は ./up-all --glossary、接続確認は .\\up-all --check を使ってください。')
   process.exit(2)
 }
 process.env.BUSSEI_JA_ONLY=jaOnly?'1':'0'
@@ -144,11 +145,6 @@ function syncHeader(folder,repo){
 function refreshRankings(folder){
   // Only the aggregation process reads the local .env. Git and the other builds never load it.
   const local=existsSync(join(folder,'.env'))
-  if(!local && !process.env.GA4_PROPERTY_ID && !statsOnly){
-    if(git(folder,'status','--porcelain','--','public-ranks.json'))throw Error('未検証の公開順位があります。GA4 の接続設定を確認してください。')
-    console.log('statics.bussei  GA4 のローカル設定なし。保存済みの公開順位を維持します。')
-    return
-  }
   run(folder,process.execPath,['catalog.mjs'])
   run(folder,process.execPath,['report.test.mjs'])
   run(folder,process.execPath,[...(local?['--env-file=.env']:[]),'build.mjs','--snapshot'])
@@ -186,6 +182,13 @@ async function publishStatic(folder,repo,remote){
 
 let folder=base
 try {
+  if(glossaryOnly){
+    // Local only. No Git fetch, draft import, publication or GA4 refresh.
+    folder=join(base,'review-bussei')
+    run(folder,process.env.ComSpec || 'cmd.exe',['/d','/c','.\\up.cmd','--glossary-only'])
+    console.log('用語集の同期完了。GitHubへの送信はありません。')
+    process.exit(0)
+  }
   // 全サイトの送信先と履歴を確認してから公開を始める。
   const start=performance.now()
   await Promise.all(targets.map(prepare))
@@ -200,14 +203,12 @@ try {
     reconcile(folder,repo,remotes.get(repo))
     if(repo==='llm.bussei'||standalone[repo])syncSitemap(folder)
   }
-  if(!jaOnly){
+  if(statsOnly){
     folder=join(base,'statics-bussei')
     refreshRankings(folder)
-    if(statsOnly){
-      await publish(targets[0])
-      console.log('統計のみ更新しました。')
-      process.exit(0)
-    }
+    await publish(targets[0])
+    console.log('統計のみ更新しました。')
+    process.exit(0)
   }
   for(const [name,repo] of targets){
     folder=join(base,name)
