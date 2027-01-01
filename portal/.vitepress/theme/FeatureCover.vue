@@ -2,7 +2,7 @@
 import image5 from './discovery-cover.webp'
 import image6 from './industry-cover.webp'
 import image7 from './recording-banner.jpg'
-import image8 from './cold-fusion.svg'
+import image8 from './palladium-crystals.jpg'
 
 // Keep issue data in publication order. Only the four newest covers belong here.
 const features = [
@@ -15,9 +15,9 @@ const features = [
   { id:'memory', label:'第7回', date:'2027-01-01', title:'1ビットの材料科学',
     subtitle:'半導体メモリから磁気記録まで、材料が情報を記憶する仕組みを探ります。',
     image:image7, width:2544, height:1760, credit:'Vidar Løkken · Public domain' },
-  { id:'cold-fusion', label:'第8回', date:'2027-01-02', title:'常温核融合の現在地',
+  { id:'cold-fusion', label:'第8回', date:'2027-01-02', title:'常温核融合は起こるのか',
     subtitle:'金属と水素をめぐる論争から、世界の研究開発をたどります。',
-    image:image8, width:960, height:640, credit:'' }
+    image:image8, width:1004, height:1004, credit:'Palladium crystals · Hi-Res Images of Chemical Elements · Wikimedia Commons · CC BY 3.0' }
 ].slice(-4).reverse()
 </script>
 
@@ -46,7 +46,7 @@ const features = [
   isolation:isolate;position:relative;overflow:hidden;padding:clamp(18px,1.65vw,24px);
   color:white;background:#102039;line-height:1.55;text-shadow:0 1px 4px #071e35
 }
-.cold-fusion{--tint:#ffd18c;--focus:62% 45%}
+.cold-fusion{--tint:#ffd18c;--focus:50% 48%}
 .memory{--tint:#8ce6cf;--focus:50% 50%}
 .ai-discovery{--tint:#bad9ff;--focus:44% 74%}
 .industry{--focus:43% 78%}
@@ -60,7 +60,9 @@ img{
 h3,p{width:var(--copy);text-wrap:balance;line-break:strict;overflow-wrap:anywhere}
 h3{font-size:clamp(20px,1.65vw,24px);font-weight:650;line-height:1.4;margin:9px 0}
 h3:lang(ja),p:lang(ja){word-break:auto-phrase}
-.cold-fusion p:lang(ja){word-break:keep-all;line-break:strict}
+.cold-fusion :is(h3,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
+.cold-fusion img{mask-image:linear-gradient(90deg,transparent,#0002 40%,#000b 78%,#000e)}
+.cold-fusion h3:lang(ja){width:100%}
 p{flex:1;font-size:clamp(14px,1.05vw,15px);color:#e0eaf1;line-height:1.65}
 .all{margin-top:16px;white-space:nowrap;font-size:14px;font-weight:600}
 .all span:last-child{margin-left:5px}
