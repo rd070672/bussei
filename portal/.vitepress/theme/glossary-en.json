@@ -477,5 +477,12 @@
   "全編み込み": "An operation consisting of two successive exchanges of two anyons in the same sense, topologically equivalent to winding one around the other once.",
   "動力学的位相": "The component of the phase acquired during quantum evolution equal to the negative time integral of the energy expectation value divided by the reduced Planck constant.",
   "断熱近似": "An approximation that neglects transitions between distinct instantaneous energy eigenspaces when the Hamiltonian varies sufficiently slowly.",
-  "幾何学的位相": "The phase remaining after subtraction of the dynamical phase, determined by the geometry of the path in projective Hilbert space."
+  "幾何学的位相": "The phase remaining after subtraction of the dynamical phase, determined by the geometry of the path in projective Hilbert space.",
+  "ジョセフソン接合": "A weak link between two superconductors that carries a supercurrent dependent on the phase difference between their superconducting order parameters.",
+  "ジョセフソンダイオード効果": "A phenomenon in which the magnitudes of the positive and negative critical currents of a Josephson junction differ.",
+  "臨界電流": "The limiting current that a superconductor or superconducting junction can sustain in a steady state without developing a voltage under specified conditions.",
+  "電流位相関係": "The relation expressing the supercurrent through a Josephson junction as a function of the gauge-invariant phase difference across it.",
+  "フラウンホーファー干渉パターン": "A single-slit-like diffraction pattern in the magnetic flux dependence of the critical current arising from interference of supercurrents across a Josephson junction.",
+  "シャピロステップ": "Constant-voltage steps in the current–voltage characteristic of an AC-driven Josephson junction arising from phase locking to the external drive.",
+  "磁気共鳴": "A phenomenon in which periodic driving of magnetic moments or magnetization enhances the oscillation amplitude or energy absorption near a natural frequency."
 }

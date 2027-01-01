@@ -1523,5 +1523,12 @@
   "全編み込み": "Full braid",
   "動力学的位相": "Dynamical phase",
   "断熱近似": "Adiabatic approximation",
-  "幾何学的位相": "Geometric phase"
+  "幾何学的位相": "Geometric phase",
+  "ジョセフソン接合": "Josephson junction",
+  "ジョセフソンダイオード効果": "Josephson diode effect",
+  "臨界電流": "Critical current",
+  "電流位相関係": "Current–phase relation",
+  "フラウンホーファー干渉パターン": "Fraunhofer interference pattern",
+  "シャピロステップ": "Shapiro steps",
+  "磁気共鳴": "Magnetic resonance"
 }
