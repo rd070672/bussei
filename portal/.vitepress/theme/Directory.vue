@@ -258,6 +258,8 @@ header button:hover {color:var(--ink)}
 }
 @media(max-width:759px){
   .digest {grid-template-columns:minmax(0,1fr);gap:36px;margin-top:26px}
+  .digest:lang(ja) {margin-inline:-8px}
+  .digest .headline:lang(ja) {letter-spacing:normal}
   .meta {font-size:12px;gap:12px}
   .instruments .entry {padding:10px 0}
   .archives {gap:6px 18px}
@@ -305,6 +307,7 @@ header button:hover {color:var(--ink)}
 }
 .portal .digest .meta{flex-wrap:wrap;row-gap:2px}
 .portal .digest .entry{min-width:0}
+.portal .digest .headline:lang(ja){word-break:auto-phrase;line-break:strict}
 :global(html[lang=en] .portal .digest .headline){font-size:clamp(15px,1.2vw,17px);line-height:1.45;letter-spacing:normal}
 @media(max-width:580px){.portal header{flex-wrap:wrap;column-gap:10px;row-gap:4px}}
 </style>
