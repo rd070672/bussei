@@ -26,7 +26,27 @@ export default {
     "/topic/2612/2026-12-31_minimal-quantum-metric-disordered-flat-bands",
     "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
     "/topic/2612/2026-12-30_phase-slips-destroy-xy-order",
-    "/topic/2612/2026-12-30_piezoelectric-shear-in2se3-electronic-instability"
+    "/topic/2612/2026-12-30_piezoelectric-shear-in2se3-electronic-instability",
+    "/topic/2612/2026-12-30_magnon-dispersion-and-entanglement-depth",
+    "/topic/2612/2026-12-30_crystal-structure-recovery-powder-diffraction",
+    "/topic/2612/2026-12-29_quantum-annealing-coherent-core-correlations",
+    "/topic/2612/2026-12-29_equivariant-hamiltonians-million-atom-magnets",
+    "/topic/2612/2026-12-29_mechanical-memory-kovacs-effect",
+    "/topic/2612/2026-12-29_bilayer-nickelate-orbital-mott-localization",
+    "/topic/2612/2026-12-28_bilayer-mote2-coherent-hexcitons",
+    "/topic/2612/2026-12-28_transcorrelated-hubbard-quantum-diagonalization",
+    "/topic/2612/2026-12-28_rhombohedral-graphene-spin-gap-splitting",
+    "/topic/2612/2026-12-27_majorana-vortex-states-in-k2cr3as3",
+    "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+    "/topic/2612/2026-12-27_scaling-laws-for-atomistic-modeling",
+    "/topic/2612/2026-12-27_majorana-pulses-critical-ising-chain",
+    "/topic/2612/2026-12-26_nonlinear-active-bath-cooling",
+    "/topic/2612/2026-12-26_hybridization-planckian-metallicity-cecoin5",
+    "/topic/2612/2026-12-27_spin-triplet-pz-wave-chain-superconductor",
+    "/topic/2612/2026-12-25_clogging-free-lateral-particle-separation",
+    "/topic/2612/2026-12-29_geometric-magic-angles-in-heterobilayers",
+    "/topic/2612/2026-12-24_polarization-stacking-chiral-phonons-nbocl2",
+    "/topic/2612/2026-12-24_quantum-vortex-instability-random-matrices"
   ],
   "https://notes.bussei.jp": [
     "/elem/15-p",
@@ -119,6 +139,13 @@ export default {
     "/data/cnn",
     "/data/importance",
     "/data/persistent",
-    "/data/doe"
+    "/data/doe",
+    "/exp/pvd",
+    "/exp/xps",
+    "/calc/localized-electron-magnetism",
+    "/data/bo",
+    "/exp/vsm",
+    "/exp/tem",
+    "/data/bayes"
   ]
 }
