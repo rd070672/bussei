@@ -6,9 +6,6 @@ import image4 from './products-cover.webp'
 import image5 from './discovery-cover.webp'
 import image6 from './industry-cover.webp'
 
-import catalogue from '../../src/public/search-index.json'
-const showRecording = !catalogue.features.some(([url])=>url.startsWith('/memory/'))
-
 const features = [
   { id:'metals', label:'特集 第1回', date:'2026-11-27', title:'金属資源の科学',
     subtitle:'鉱山から先端材料へ。金属の供給と資源循環を追います。',
@@ -32,12 +29,12 @@ const features = [
 </script>
 
 <template>
-  <a v-if="showRecording" class="recording-cover" href="https://features.bussei.jp/memory/">
+  <a class="recording-cover" href="https://features.bussei.jp/memory/">
     <div class="recording-copy">
-      <div class="recording-when"><span>特集 第7回</span><span>公開日未定</span></div>
+      <div class="recording-when"><span>特集 第7回</span><span><span>掲載日</span> <time datetime="2027-01-01">2027.01.01</time></span></div>
       <strong>記録デバイスと材料設計</strong>
       <span>スマホからAIサーバーまで、情報を記憶する材料とその仕組みをたどります。</span>
-      <b><span>取り上げるテーマを見る</span> →</b>
+      <b><span>目次を見る</span> →</b>
     </div>
   </a>
   <div class="feature-grid">
