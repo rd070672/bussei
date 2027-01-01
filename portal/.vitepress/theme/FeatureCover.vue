@@ -32,8 +32,8 @@ const features = [
   <a class="recording-cover" href="https://features.bussei.jp/memory/">
     <div class="recording-copy">
       <div class="recording-when"><span>特集 第7回</span><span><span>掲載日</span> <time datetime="2027-01-01">2027.01.01</time></span></div>
-      <strong>記録デバイスと材料設計</strong>
-      <span>スマホからAIサーバーまで、情報を記憶する材料とその仕組みをたどります。</span>
+      <strong>1ビットの材料科学</strong>
+      <span>半導体メモリから磁気記録、次世代の情報処理まで、デジタル情報を支える材料の世界を探ります。</span>
       <b><span>目次を見る</span> →</b>
     </div>
   </a>
@@ -103,6 +103,7 @@ a:focus-visible{outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 .recording-cover:after{content:"";position:absolute;z-index:-1;inset:0 0 0 36%;background:url('./recording-banner.jpg') 50% 50%/cover no-repeat;
  mask-image:linear-gradient(90deg,transparent,#0004 30%,#000c 66%,#000 100%)}
 .recording-copy{display:grid;justify-items:start;gap:6px;padding:clamp(18px,2.6vw,34px);width:68%;box-sizing:border-box;font-size:clamp(14px,1.2vw,17px);text-wrap:pretty}
+.recording-copy>span:lang(ja){text-wrap:balance;word-break:auto-phrase}
 .recording-copy :is(strong,h2){color:#fff;font-size:clamp(21px,2.5vw,33px);font-weight:700;line-height:1.4;letter-spacing:.01em;margin:2px 0;padding:0;border:0;text-wrap:balance}
 .recording-when{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:clamp(13px,1.1vw,15px);color:#ffda86;font-weight:650}
 .recording-when span+span{color:#ecf3ff;font-size:inherit}
