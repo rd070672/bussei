@@ -688,5 +688,6 @@
   "軸受鋼の介在物をどこまで小さくできるか": "How small can inclusions in bearing steel be made?",
   "良いコードを書くために": "Writing Clear, Maintainable Code",
   "マテリアルズ・インフォマティクスの基礎": "Fundamentals of Materials Informatics",
-  "振動試料型磁力計（VSM）による磁化測定の基礎": "Measuring Magnetization with a Vibrating Sample Magnetometer (VSM)"
+  "振動試料型磁力計（VSM）による磁化測定の基礎": "Measuring Magnetization with a Vibrating Sample Magnetometer (VSM)",
+  "量子ドットでマヨラナ交換の測定結果を補正する": "Correcting Majorana braiding measurements with quantum dots"
 }
