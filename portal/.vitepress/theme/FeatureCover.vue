@@ -16,7 +16,7 @@ const features = [
     subtitle:'半導体メモリから磁気記録まで、材料が情報を記憶する仕組みを探ります。',
     image:image7, width:2544, height:1760, credit:'Vidar Løkken · Public domain' },
   { id:'cold-fusion', label:'第8回', date:'2027-01-02', title:'常温核融合の現在地',
-    subtitle:'金属と水素の実験を手がかりに、常温核融合の論争と世界の研究開発をたどります。',
+    subtitle:'金属と水素をめぐる論争から、世界の研究開発をたどります。',
     image:image8, width:960, height:640, credit:'' }
 ].slice(-4).reverse()
 </script>
@@ -60,6 +60,7 @@ img{
 h3,p{width:var(--copy);text-wrap:balance;line-break:strict;overflow-wrap:anywhere}
 h3{font-size:clamp(20px,1.65vw,24px);font-weight:650;line-height:1.4;margin:9px 0}
 h3:lang(ja),p:lang(ja){word-break:auto-phrase}
+.cold-fusion p:lang(ja){word-break:keep-all;line-break:strict}
 p{flex:1;font-size:clamp(14px,1.05vw,15px);color:#e0eaf1;line-height:1.65}
 .all{margin-top:16px;white-space:nowrap;font-size:14px;font-weight:600}
 .all span:last-child{margin-left:5px}
