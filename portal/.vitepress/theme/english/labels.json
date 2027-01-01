@@ -1,9 +1,9 @@
 {
-  "特集 第6回 ｜ 第7章": "Feature 6 · Chapter 7",
-  "2027年1月8日 公開予定": "Coming 8 January 2027",
+  "特集 第7回": "Feature 7",
+  "公開日未定": "Release date to be announced",
   "記録デバイスと材料設計": "Materials Design for Data Storage",
-  "電源を切ったあと、情報は物質のどこに残るのでしょうか。": "Where does information stay when the power goes off?",
-  "全5記事の題目を見る": "See all five topics",
+  "スマホからAIサーバーまで、情報を記憶する材料とその仕組みをたどります。": "From smartphones to AI servers, explore the materials that store information and how they work.",
+  "取り上げるテーマを見る": "Explore the topics",
   "掲載日": "Published",
   "生成AIによるサポート": "Generative AI support",
   "日本の産業を支える材料技術": "Materials Behind Japanese Industry",
@@ -1584,5 +1584,12 @@
   "リチウム析出": "Lithium plating",
   "充電率": "State of charge (SOC)",
   "超体積": "Hypervolume indicator",
-  "電気的に孤立したリチウム": "Electrically isolated lithium"
+  "電気的に孤立したリチウム": "Electrically isolated lithium",
+  "幾何学的位相": "Geometric phase",
+  "全編み込み": "Full braid",
+  "断熱近似": "Adiabatic approximation",
+  "動力学的位相": "Dynamical phase",
+  "編み込み": "Braiding",
+  "融合チャネル": "Fusion channel",
+  "量子ドット": "Quantum dot"
 }

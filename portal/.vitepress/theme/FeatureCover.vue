@@ -7,7 +7,7 @@ import image5 from './discovery-cover.webp'
 import image6 from './industry-cover.webp'
 
 import catalogue from '../../src/public/search-index.json'
-const showRecording = !catalogue.features.some(([url])=>url==='/industry/heat-assisted-recording/')
+const showRecording = !catalogue.features.some(([url])=>url.startsWith('/memory/'))
 
 const features = [
   { id:'metals', label:'特集 第1回', date:'2026-11-27', title:'金属資源の科学',
@@ -32,12 +32,12 @@ const features = [
 </script>
 
 <template>
-  <a v-if="showRecording" class="recording-cover" href="https://features.bussei.jp/industry/#recording">
+  <a v-if="showRecording" class="recording-cover" href="https://features.bussei.jp/memory/">
     <div class="recording-copy">
-      <div class="recording-when"><span>特集 第6回 ｜ 第7章</span><time datetime="2027-01-08">2027年1月8日 公開予定</time></div>
+      <div class="recording-when"><span>特集 第7回</span><span>公開日未定</span></div>
       <strong>記録デバイスと材料設計</strong>
-      <span>電源を切ったあと、情報は物質のどこに残るのでしょうか。</span>
-      <b><span>全5記事の題目を見る</span> →</b>
+      <span>スマホからAIサーバーまで、情報を記憶する材料とその仕組みをたどります。</span>
+      <b><span>取り上げるテーマを見る</span> →</b>
     </div>
   </a>
   <div class="feature-grid">
@@ -108,7 +108,7 @@ a:focus-visible{outline:3px solid var(--vp-c-brand-1);outline-offset:4px}
 .recording-copy{display:grid;justify-items:start;gap:6px;padding:clamp(18px,2.6vw,34px);width:68%;box-sizing:border-box;font-size:clamp(14px,1.2vw,17px);text-wrap:pretty}
 .recording-copy :is(strong,h2){color:#fff;font-size:clamp(21px,2.5vw,33px);font-weight:700;line-height:1.4;letter-spacing:.01em;margin:2px 0;padding:0;border:0;text-wrap:balance}
 .recording-when{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:clamp(13px,1.1vw,15px);color:#ffda86;font-weight:650}
-.recording-when time{color:#ecf3ff;font-size:inherit}
+.recording-when span+span{color:#ecf3ff;font-size:inherit}
 .recording-copy b{margin-top:6px;color:#ffda86;font-size:14px;font-weight:600}
 .recording-cover:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:650px){

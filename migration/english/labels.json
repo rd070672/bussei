@@ -1516,5 +1516,12 @@
   "リチウム析出": "Lithium plating",
   "電気的に孤立したリチウム": "Electrically isolated lithium",
   "パレート前線": "Pareto front",
-  "超体積": "Hypervolume indicator"
+  "超体積": "Hypervolume indicator",
+  "量子ドット": "Quantum dot",
+  "融合チャネル": "Fusion channel",
+  "編み込み": "Braiding",
+  "全編み込み": "Full braid",
+  "動力学的位相": "Dynamical phase",
+  "断熱近似": "Adiabatic approximation",
+  "幾何学的位相": "Geometric phase"
 }

@@ -470,5 +470,12 @@
   "リチウム析出": "An electrochemical reaction in which lithium ions gain electrons and deposit as metallic lithium on an electrode surface.",
   "電気的に孤立したリチウム": "Metallic lithium that has lost electronic contact with the electrode and can no longer participate in electrode-mediated redox reactions.",
   "パレート前線": "The set of objective vectors of feasible solutions for which no objective can be improved without worsening at least one other objective.",
-  "超体積": "The volume of the region in objective space dominated by at least one objective vector in a solution set and bounded by a reference point."
+  "超体積": "The volume of the region in objective space dominated by at least one objective vector in a solution set and bounded by a reference point.",
+  "量子ドット": "A small system in which confinement of electrons or holes in all three spatial dimensions gives rise to discrete energy levels.",
+  "融合チャネル": "A sector of the quantum state space distinguished by a possible total topological charge resulting from the fusion of anyons.",
+  "編み込み": "An operation that transforms a quantum state by moving excitations such as anyons along trajectories that form a braid in spacetime.",
+  "全編み込み": "An operation consisting of two successive exchanges of two anyons in the same sense, topologically equivalent to winding one around the other once.",
+  "動力学的位相": "The component of the phase acquired during quantum evolution equal to the negative time integral of the energy expectation value divided by the reduced Planck constant.",
+  "断熱近似": "An approximation that neglects transitions between distinct instantaneous energy eigenspaces when the Hamiltonian varies sufficiently slowly.",
+  "幾何学的位相": "The phase remaining after subtraction of the dynamical phase, determined by the geometry of the path in projective Hilbert space."
 }
