@@ -1,14 +1,11 @@
 <script setup>
-import image5 from './discovery-cover.webp'
+import image9 from './r4000-die.jpg'
 import image6 from './industry-cover.webp'
 import image7 from './recording-banner.jpg'
 import image8 from './palladium-crystals.jpg'
 
 // Keep issue data in publication order. Only the four newest covers belong here.
 const features = [
-  { id:'ai-discovery', label:'第5回', date:'2026-12-25', title:'AIは新材料を発見できるのか',
-    subtitle:'AIが提案した結晶を合成と物性測定で検証します。',
-    image:image5, width:514, height:832, credit:'N. J. Szymanski et al. · CC BY 4.0' },
   { id:'industry', label:'第6回', date:'2027-01-01', title:'日本の産業を支える材料技術',
     subtitle:'鋼板や炭素繊維の品質を左右する製造工程を追います。',
     image:image6, width:1440, height:1080, credit:'Kaz Ish · CC BY-SA 3.0' },
@@ -17,7 +14,10 @@ const features = [
     image:image7, width:2544, height:1760, credit:'Vidar Løkken · Public domain' },
   { id:'cold-fusion', label:'第8回', date:'2027-01-02', title:'常温核融合は起こるのか',
     subtitle:'金属と水素をめぐる論争から、世界の研究開発をたどります。',
-    image:image8, width:1004, height:1004, credit:'Palladium crystals · Hi-Res Images of Chemical Elements · Wikimedia Commons · CC BY 3.0' }
+    image:image8, width:1004, height:1004, credit:'Palladium crystals · Hi-Res Images of Chemical Elements · Wikimedia Commons · CC BY 3.0' },
+  { id:'semiconductors', label:'第9回', date:'2027-01-08', title:'半導体はどこまで進化するのか ― 2 nmの先へ',
+    subtitle:'トランジスタの微細化から、世界の企業が競う立体集積と光電融合までを追います。',
+    image:image9, width:1280, height:979, credit:'MIPS R4000 · Pauli Rautakorpi · Wikimedia Commons · CC BY 3.0' }
 ].slice(-4).reverse()
 </script>
 
@@ -46,15 +46,15 @@ const features = [
   isolation:isolate;position:relative;overflow:hidden;padding:clamp(18px,1.65vw,24px);
   color:white;background:#102039;line-height:1.55;text-shadow:0 1px 4px #071e35
 }
+.semiconductors{--tint:#8fe6ff;--focus:62% 50%}
+.semiconductors h3{width:92%;text-shadow:0 1px 5px #071e35}
 .cold-fusion{--tint:#ffd18c;--focus:50% 48%}
 .memory{--tint:#8ce6cf;--focus:50% 50%}
-.ai-discovery{--tint:#bad9ff;--focus:44% 74%}
 .industry{--focus:43% 78%}
 img{
   position:absolute;z-index:-1;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;
   object-position:var(--focus);opacity:.9;mask-image:linear-gradient(90deg,transparent,#0003 40%,#000 82%)
 }
-.ai-discovery img{width:49%;mask-image:linear-gradient(90deg,transparent,#0003 27%,#000 70%)}
 .kicker{display:flex;align-items:baseline;white-space:nowrap;gap:12px;font-size:14px;font-weight:600;color:#e2e8ef}
 .issue-date{font-size:13px;color:#d1deec;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
 h3,p{width:var(--copy);text-wrap:balance;line-break:strict;overflow-wrap:anywhere}
